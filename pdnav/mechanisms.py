@@ -24,10 +24,10 @@ def mechanism(mid, name, description, pattern, agents="", kind="mechanism"):
 TAXONOMY = (
     mechanism("asyn_aggregation","α-Synuclein aggregation & spread","Studies of protein misfolding, aggregation and propagation.",
               r"(?:α|alpha)[ -]?synuclein.{0,35}?(?:aggregat\w*|spread|fibril\w*|misfold\w*|propagat\w*)",
-              "minzasolmin|UCB0599|anle138b|buntanetap"),
+              "minzasolmin|UCB0599|anle138b|buntanetap|posiphen|ANVS401"),
     mechanism("asyn_immunity","α-Synuclein immunotherapy","Antibodies and vaccines targeting α-synuclein.",
               r"(?:α|alpha)[ -]?synuclein.{0,30}?(?:immunotherap\w*|vaccin\w*|antibod\w*)",
-              "prasinezumab|PRX002|cinpanemab|BIIB054|UB-312|ACI-7104"),
+              "prasinezumab|PRX002|RO7046015|cinpanemab|BIIB054|UB-312|ACI-7104"),
     mechanism("lrrk2","LRRK2 kinase / LRRK2 lowering","Inhibiting LRRK2 activity or lowering its expression.",r"\bLRRK2\b|leucine.rich repeat kinase 2","BIIB122|DNL151|BIIB094|ION859"),
     mechanism("lysosome","GBA1 / lysosome / autophagy","Lysosomal function and cellular waste clearance.",r"\bGBA1?\b|lysosom\w*|autophag\w*|glucocerebrosidase","ambroxol|venglustat|BIA 28-6156"),
     mechanism("mitochondria","Mitochondria & PINK1–Parkin","Mitochondrial quality control and mitophagy.",r"mitochondri\w*|mitophag\w*|\b(?:PINK1|Parkin|PRKN)\b"),
@@ -42,7 +42,7 @@ TAXONOMY = (
     mechanism("genetics","Genetics","Inherited variants and genetic architecture.",r"\b(?:LRRK2|GBA1?|PRKN|SNCA|PINK1|PARK7|VPS35)\b|genetic\w*"),
     mechanism("biomarkers","Biomarkers & early diagnosis","Markers of disease and early detection.",r"biomarker\w*|seed amplification assay|DaTscan|\bNfL\b|neurofilament light|skin biops\w*",kind="biomarker"),
     mechanism("symptomatic","Symptomatic, device & rehabilitation","Medicines, devices and rehabilitation for symptoms.",r"\blevodopa\b|dopamine agonist\w*|MAO[- ]?B|COMT inhibitor\w*|\bDBS\b|deep brain stimulation|focused ultrasound|exercise|physiotherap\w*",
-              "foslevodopa|foscarbidopa|ND0612|apomorphine|istradefylline|tavapadon",kind="symptomatic"),
+              "ABBV-951|foslevodopa|foscarbidopa|ND0612|apomorphine|istradefylline|KW-6002|tavapadon|PF-06649751|CVL-751",kind="symptomatic"),
 )
 BY_ID = {m.id:m for m in TAXONOMY}
 

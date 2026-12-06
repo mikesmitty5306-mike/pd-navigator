@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS articles (
     evidence TEXT,
     is_preprint INTEGER NOT NULL DEFAULT 0,
     cited_by INTEGER,
+    outcome TEXT GENERATED ALWAYS AS (json_extract(data,'$.outcome')) STORED,
+    kind TEXT GENERATED ALWAYS AS (json_extract(data,'$.kind')) STORED,
+    sources TEXT GENERATED ALWAYS AS (json_extract(data,'$.sources')) STORED,
     data TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
@@ -127,11 +130,15 @@ class Store:
 
     def search_articles(self, q: str | None = None, mechanism: str | None = None, year_from: int | None = None,
                         category: str | None = None, evidence: str | None = None, preprints: bool | None = None,
-                        limit: int = 50, offset: int = 0) -> tuple[list[Article], int]:
+                        limit: int = 50, offset: int = 0, kind=None, outcome=None) -> tuple[list[Article], int]:
         where, args = [], []
         for term in (q or "").split():
             where.append("(title LIKE ? OR abstract LIKE ?)")
             args += [f"%{term}%", f"%{term}%"]
+        for column, value in (("kind",kind),("outcome",outcome)):
+            if value:
+                where.append(column+" = ?")
+                args.append(value)
         if mechanism:
             where.append("uid IN (SELECT item_id FROM tags WHERE item_type='article' AND mechanism_id=?)")
             args.append(mechanism)

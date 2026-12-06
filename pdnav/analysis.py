@@ -1,0 +1,217 @@
+"""Mechanism ranking, trial filtering and enrollment helpers."""
+
+from __future__ import annotations
+
+import math
+import re
+import urllib.parse
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Any
+
+from . import mechanisms as mech
+from . import config
+from .models import Trial
+from .storage import Store
+
+def parse_age_years(value: str | None) -> float | None:
+    if not value:
+        return None
+    m = re.match(r"\s*(\d+(?:\.\d+)?)\s*(year|month|week|day)", value, re.I)
+    if not m:
+        return None
+    n, unit = float(m.group(1)), m.group(2).lower()
+    return n / {"year": 1, "month": 12, "week": 52, "day": 365}[unit]
+
+
+def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(a))
+
+
+def _site_is_open(trial: Trial, loc: dict[str, Any]) -> bool:
+    status = loc.get("status")
+    return status in ("RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION") or (not status and trial.is_open)
+
+
+def sites(trial: Trial, lat: float | None = None, lon: float | None = None, open_only: bool = True) -> list[dict]:
+    out = []
+    for loc in trial.locations:
+        if open_only and not _site_is_open(trial, loc):
+            continue
+        site = dict(loc)
+        if lat is not None and lon is not None and loc.get("lat") is not None and loc.get("lon") is not None:
+            site["distance_km"] = haversine_km(lat, lon, loc["lat"], loc["lon"])
+        out.append(site)
+    out.sort(key=lambda s: (s.get("distance_km") is None, s.get("distance_km") or 0, s.get("country", "")))
+    return out
+
+
+def filter_trials(trials: list[Trial], *, status: str = "open", country: str | None = None,
+                  fit: str | None = None, age: float | None = None, sex: str | None = None,
+                  mechanism_ids: dict[str, list[str]] | None = None, mechanism: str | None = None,
+                  lat: float | None = None, lon: float | None = None, study_type=None, max_km=None) -> list[tuple[Trial, int | None]]:
+    """Return (trial, nearest open site km) pairs matching the filters."""
+    out = []
+    for t in trials:
+        if status == "recruiting" and t.status != "RECRUITING":
+            continue
+        if status == "closed" and t.status == "RECRUITING":
+            continue
+        if study_type and t.study_type != study_type:
+            continue
+        if status == "open" and not t.is_open:
+            continue
+        if status == "active" and not t.is_active:
+            continue
+        if fit and t.fit != fit:
+            continue
+        if mechanism and mechanism not in (mechanism_ids or {}).get(t.nct_id, []):
+            continue
+        if age is not None:
+            lo, hi = parse_age_years(t.min_age), parse_age_years(t.max_age)
+            if (lo is not None and age < lo) or (hi is not None and age > hi):
+                continue
+        if sex and t.sex and t.sex not in ("ALL", sex.upper()):
+            continue
+        open_sites = sites(t, lat, lon, open_only=status == "open")
+        if country and not any(country.lower() == (s.get("country") or "").lower() for s in open_sites):
+            continue
+        dists = [s["distance_km"] for s in open_sites if "distance_km" in s]
+        if max_km is not None and (not dists or min(dists)>max_km):
+            continue
+        out.append((t, min(dists) if dists else None))
+    out.sort(key=lambda p: (p[1] is None, p[1] or 0, -p[0].max_phase, p[0].nct_id))
+    return out
+
+
+def criteria_list(block: str) -> list[str]:
+    items = []
+    for line in block.splitlines():
+        line = re.sub(r"^\s*(?:[*\-•]|\d+[.)])\s*", "", line).strip()
+        if line and not re.fullmatch(r"(?:inclusion|exclusion) criteria\s*:?", line, re.I):
+            items.append(line)
+    return items
+
+
+def enrollment_info(trial: Trial, lat: float | None = None, lon: float | None = None, profile=None) -> dict[str, Any]:
+    """Everything a person needs to contact a study team about joining."""
+    inclusion, exclusion = mech.split_eligibility(trial.eligibility)
+    open_sites = sites(trial, lat, lon, open_only=False)
+    p = config.profile() if profile is None else profile
+    def blank(key):
+        return p[key] if config.known(p.get(key)) else ""
+    contacts = [c for c in trial.central_contacts if c.get("email") or c.get("phone")]
+    if not contacts:
+        contacts = [c for s in open_sites[:3] for c in s.get("contacts", []) if c.get("email") or c.get("phone")]
+    email = next((c["email"] for c in contacts if c.get("email")), None)
+    mailto = None
+    if email:
+        subject = f"Inquiry about participating in {trial.nct_id}"
+        body = (
+            f"Hello,\n\nI am interested in learning whether I may be eligible for the study "
+            f"\"{trial.title}\" ({trial.nct_id}, {trial.url}).\n\n"
+            "About me:\n- Diagnosis: Parkinson’s disease\n"
+            f"- Diagnosis year: {blank('diagnosis_year')}\n- Age: {blank('age')}\n- City: {blank('home_city')}\n"
+            f"- Treating neurologist: {blank('treating_neurologist')}\n\n"
+            "Could you tell me about next steps for screening?\n\nThank you,\n"
+        )
+        mailto = f"mailto:{email}?subject={urllib.parse.quote(subject)}&body={urllib.parse.quote(body)}"
+    return {
+        "registry_url": trial.url,
+        "accepting": trial.is_open,
+        "status": trial.status_label,
+        "fit": mech.FIT_LABELS.get(trial.fit, trial.fit),
+        "contacts": contacts,
+        "sites": open_sites,
+        "mailto": mailto,
+        "age_range": f"{trial.min_age or 'no minimum'} – {trial.max_age or 'no maximum'}",
+        "sex": (trial.sex or "ALL").title(),
+        "inclusion": criteria_list(inclusion),
+        "exclusion": criteria_list(exclusion),
+    }
+
+
+@dataclass
+class Grade:
+    mechanism: mech.Mechanism
+    clinical: Counter = field(default_factory=Counter)
+    lab: Counter = field(default_factory=Counter)
+    trial_ids: list = field(default_factory=list)
+    active: int = 0
+    phase: float = 0
+    stopped: list = field(default_factory=list)
+    recent: int = 0
+    prior: int = 0
+
+    @staticmethod
+    def support(counts):
+        # Two neutral pseudo-observations shrink very small samples.
+        n = counts["positive"] + counts["negative"] + counts["mixed"]
+        return 100*(1+counts["positive"]+0.5*counts["mixed"])/(2+n) if n else 0
+
+    def summary(self):
+        c,p = self.support(self.clinical), self.support(self.lab)
+        t = max(0,min(100,20*self.phase + 5*min(self.active,4) - 12*len(self.stopped)))
+        score = round(.5*c+.25*p+.25*t,2)
+        n = sum(self.clinical.values())+sum(self.lab.values())
+        interpretable = sum(self.clinical[k] for k in ("positive","mixed","negative"))
+        return dict(id=self.mechanism.id,name=self.mechanism.name,kind=self.mechanism.kind,
+                    description=self.mechanism.description,clinSupport=round(c,2),preSupport=round(p,2),
+                    trialRecord=dict(score=t,phase=self.phase,active=self.active,stopped=self.stopped),
+                    success=score,grade="n/a" if self.mechanism.kind=="biomarker" else
+                    "A" if score>=65 else "B" if score>=55 else "C" if score>=45 else "D",
+                    limited=interpretable<3,articles=n,clinical=dict(self.clinical),lab=dict(self.lab),
+                    momentum=round(self.recent/self.prior,2) if self.prior else None,
+                    trials=len(self.trial_ids))
+
+
+def rank_mechanisms(store: Store, today=None, kinds=None):
+    scores = {m.id:Grade(m) for m in mech.TAXONOMY}
+    y = (today or date.today()).year
+    rows=store.conn.execute("""SELECT mechanism_id,kind,outcome,count(*) n,
+        sum(year BETWEEN ? AND ?) recent,sum(year BETWEEN ? AND ?) prior
+        FROM tags JOIN articles ON uid=item_id WHERE item_type='article' GROUP BY mechanism_id,kind,outcome""",
+        (y-2,y,y-5,y-3))
+    for mid,kind,outcome,n,recent,prior in rows:
+        s=scores[mid]
+        getattr(s,kind)[outcome]+=n
+        s.recent+=recent or 0
+        s.prior+=prior or 0
+    tags=store.all_tags("trial")
+    for t in store.iter_trials():
+        for mid in tags.get(t.nct_id,[]):
+            s=scores[mid]
+            s.trial_ids.append(t.nct_id)
+            if t.study_type!="INTERVENTIONAL":
+                continue
+            s.phase=max(s.phase,t.max_phase)
+            s.active+=int(t.is_active)
+            if t.status in ("SUSPENDED","WITHDRAWN","TERMINATED") and re.search(r"futil|safety|toxic|adverse|lack of efficacy",t.why_stopped,re.I):
+                s.stopped.append(dict(id=t.nct_id,reason=t.why_stopped))
+    return sorted((s for s in scores.values() if not kinds or s.mechanism.kind in kinds),
+                  key=lambda s:(s.mechanism.kind!="biomarker",s.summary()["success"]),reverse=True)
+
+
+def rank_trials(trials, tags, grades, open_to_me=True):
+    lookup={g["id"]:g for g in grades}
+    result=[]
+    for t in trials:
+        if t.status!="RECRUITING" or t.study_type!="INTERVENTIONAL" or t.design.get("primaryPurpose")!="TREATMENT":
+            continue
+        if open_to_me and t.fit=="likely_excluded":
+            continue
+        mids=tags.get(t.nct_id,[])
+        values=[lookup[m]["success"] for m in mids if m in lookup and lookup[m]["grade"]!="n/a"]
+        design=(int(t.design.get("allocation")=="RANDOMIZED")+
+                int(t.design.get("maskingInfo",{}).get("masking","NONE")!="NONE")+
+                min(1,(t.enrollment or 0)/100))/3
+        target=1 if re.search(r"disease.modif|slow.{0,12}progression|neuroprotect",t.title+" "+t.summary,re.I) else .5 if "symptomatic" in mids else .25
+        parts=dict(mechanism=round(.35*max(values,default=0),2),phase=round(25*min(1,t.max_phase/3),2),
+                   design=round(15*design,2),target=round(15*target,2),
+                   fit={"likely_eligible":10,"check_with_team":5,"likely_excluded":0}[t.fit])
+        result.append(dict(id=t.nct_id,title=t.title,fit=t.fit,parts=parts,score=round(sum(parts.values()),2)))
+    return sorted(result,key=lambda r:(-r["score"],r["id"]))
