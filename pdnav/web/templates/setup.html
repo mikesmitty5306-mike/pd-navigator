@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Connect your phone · PD Navigator{% endblock %}
+{% block content %}
+<h1>Connect your phone</h1>
+{% if topic %}
+<p>Install ntfy on your phone, scan the code with your camera, and tap Subscribe.</p>
+<img width="280" height="280" alt="Private ntfy subscription QR code" style="background:white" src="{{ image }}">
+<details><summary>Enter the subscription manually</summary><p>{{ topic }}</p></details>
+<form method="post" action="/setup/test"><button>Send a test notification</button></form>
+{% else %}
+<p>Create a private subscription to display your phone’s QR code.</p>
+<form method="post" action="/setup/start"><button>Create my private subscription</button></form>
+{% endif %}
+<h2>Alert delivery</h2><p>Quiet hours and the daily limit apply automatically.</p>
+<div class="filters"><form method="post" action="/setup/pause"><button>Pause alerts</button></form>
+<form method="post" action="/setup/resume"><button>Resume alerts</button></form></div>
+{% endblock %}

@@ -15,7 +15,7 @@
       <span class="badge">{{ EVID.get(a.evidence, a.evidence) }}</span>
       <span class="badge">{{ a.kind }} · {{ a.outcome }}</span>
       {% if a.outcome_text %}<details><summary>Outcome evidence</summary>{{ a.outcome_text }}</details>{% endif %}
-      <small>{{ a.evidence_text }} · {{ a.category }}</small>
+      <small>{{ a.evidence_text }} · {{ a.category }}{% if a.category_text %} · {{ a.category_text }}{% endif %}</small>
       {% for mid, snippets in tags.items() %}<small>{{ MECH[mid].name }} · {{ snippets|join(', ') }}</small>{% endfor %}
       {% if a.category == 'genetic_pd' %}<span class="badge fit-includes_genetic_pd">Genetic PD</span>{% endif %}
       {% for mid in tags %}<a class="chip" href="{{ url_for('mechanism_page', mid=mid) }}">{{ MECH[mid].name }}</a>{% endfor %}

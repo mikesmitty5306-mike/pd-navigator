@@ -30,6 +30,11 @@ CREATE INDEX IF NOT EXISTS idx_articles_year ON articles(year);
 CREATE INDEX IF NOT EXISTS idx_articles_category ON articles(category);
 
 CREATE INDEX IF NOT EXISTS idx_doi ON articles(lower(json_extract(data, '$.doi')));
+CREATE INDEX IF NOT EXISTS idx_outcome_facts ON articles(uid, kind, outcome, year, cited_by);
+CREATE INDEX IF NOT EXISTS idx_sources ON articles(sources);
+CREATE INDEX IF NOT EXISTS idx_evidence ON articles(evidence);
+CREATE INDEX IF NOT EXISTS idx_year_category ON articles(year,category);
+CREATE INDEX IF NOT EXISTS idx_new_results ON articles(updated_at) WHERE evidence='clinical' AND outcome!='unclear';
 CREATE TABLE IF NOT EXISTS ingest_state (source TEXT PRIMARY KEY, watermark TEXT, full_date TEXT);
 CREATE TABLE IF NOT EXISTS source_trials (id TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY,value TEXT);
@@ -70,7 +75,7 @@ class Store:
     def __init__(self, path: str | Path):
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(path))
+        self.conn = sqlite3.connect(str(path), timeout=60)
         self.conn.row_factory = sqlite3.Row
         if str(path) != ":memory:":
             self.conn.execute("PRAGMA journal_mode=WAL")
@@ -92,7 +97,8 @@ class Store:
 
     def tags_for(self, item_type: str, item_id: str) -> dict[str, list[str]]:
         rows = self.conn.execute(
-            "SELECT mechanism_id, matches FROM tags WHERE item_type=? AND item_id=?", (item_type, item_id))
+            "SELECT mechanism_id, matches FROM tags WHERE item_type=? AND item_id=?", (item_type, item_id)
+        )
         return {r["mechanism_id"]: json.loads(r["matches"]) for r in rows}
 
     def all_tags(self, item_type: str) -> dict[str, list[str]]:
@@ -107,6 +113,10 @@ class Store:
         row = self.conn.execute("SELECT data FROM articles WHERE uid=?", (uid,)).fetchone()
         return Article.from_dict(json.loads(row["data"])) if row else None
 
+    def delete_article(self, uid: str) -> None:
+        self.conn.execute("DELETE FROM articles WHERE uid=?", (uid,))
+        self._set_tags("article", uid, {})
+
     def put_article(self, a: Article, tags: dict[str, list[str]]) -> None:
         self.conn.execute(
             """INSERT INTO articles(uid,title,abstract,year,category,evidence,is_preprint,cited_by,data,updated_at)
@@ -115,8 +125,18 @@ class Store:
                  year=excluded.year, category=excluded.category, evidence=excluded.evidence,
                  is_preprint=excluded.is_preprint, cited_by=excluded.cited_by, data=excluded.data,
                  updated_at=excluded.updated_at""",
-            (a.uid, a.title, a.abstract, a.year, a.category, a.evidence, int(a.is_preprint), a.cited_by,
-             json.dumps(a.to_dict()), _now()),
+            (
+                a.uid,
+                a.title,
+                a.abstract,
+                a.year,
+                a.category,
+                a.evidence,
+                int(a.is_preprint),
+                a.cited_by,
+                json.dumps(a.to_dict()),
+                _now(),
+            ),
         )
         self._set_tags("article", a.uid, tags)
 
@@ -128,16 +148,38 @@ class Store:
         """Lightweight rows for scoring without JSON decoding."""
         return self.conn.execute("SELECT uid, year, category, evidence, is_preprint FROM articles").fetchall()
 
-    def search_articles(self, q: str | None = None, mechanism: str | None = None, year_from: int | None = None,
-                        category: str | None = None, evidence: str | None = None, preprints: bool | None = None,
-                        limit: int = 50, offset: int = 0, kind=None, outcome=None) -> tuple[list[Article], int]:
+    def search_articles(
+        self,
+        q: str | None = None,
+        mechanism: str | None = None,
+        year_from: int | None = None,
+        category: str | None = None,
+        evidence: str | None = None,
+        preprints: bool | None = None,
+        limit: int = 50,
+        offset: int = 0,
+        kind=None,
+        outcome=None,
+        matching_profile=None,
+    ) -> tuple[list[Article], int]:
         where, args = [], []
+        if matching_profile is not None:
+            from .mechanisms import matches_profile
+
+            self.conn.create_function(
+                "profile_match",
+                1,
+                lambda blob: int(matches_profile(Article.from_dict(json.loads(blob)), matching_profile)),
+            )
+            where.append(
+                "(category='general_pd' OR (category IN ('early_onset','genetic_pd') AND profile_match(data)))"
+            )
         for term in (q or "").split():
             where.append("(title LIKE ? OR abstract LIKE ?)")
             args += [f"%{term}%", f"%{term}%"]
-        for column, value in (("kind",kind),("outcome",outcome)):
+        for column, value in (("kind", kind), ("outcome", outcome)):
             if value:
-                where.append(column+" = ?")
+                where.append(column + " = ?")
                 args.append(value)
         if mechanism:
             where.append("uid IN (SELECT item_id FROM tags WHERE item_type='article' AND mechanism_id=?)")
@@ -158,7 +200,8 @@ class Store:
         total = self.conn.execute(f"SELECT COUNT(*) FROM articles {clause}", args).fetchone()[0]
         rows = self.conn.execute(
             f"SELECT data FROM articles {clause} ORDER BY year DESC, cited_by DESC LIMIT ? OFFSET ?",
-            [*args, limit, offset])
+            [*args, limit, offset],
+        )
         return [Article.from_dict(json.loads(r["data"])) for r in rows], total
 
     # ------------------------------------------------------------ trials
@@ -185,14 +228,17 @@ class Store:
 
     # ------------------------------------------------------------ runs & stats
     def start_run(self, source: str) -> int:
-        cur = self.conn.execute("INSERT INTO ingest_runs(source, started_at, status) VALUES (?,?,'running')",
-                                (source, _now()))
+        cur = self.conn.execute(
+            "INSERT INTO ingest_runs(source, started_at, status) VALUES (?,?,'running')", (source, _now())
+        )
         self.conn.commit()
         return cur.lastrowid
 
     def finish_run(self, run_id: int, n_items: int, status: str, message: str = "") -> None:
-        self.conn.execute("UPDATE ingest_runs SET finished_at=?, n_items=?, status=?, message=? WHERE id=?",
-                          (_now(), n_items, status, message, run_id))
+        self.conn.execute(
+            "UPDATE ingest_runs SET finished_at=?, n_items=?, status=?, message=? WHERE id=?",
+            (_now(), n_items, status, message, run_id),
+        )
         self.conn.commit()
 
     def recent_runs(self, limit: int = 10) -> list[sqlite3.Row]:
@@ -205,6 +251,8 @@ class Store:
             "genetic_articles": q("SELECT COUNT(*) FROM articles WHERE category='genetic_pd'"),
             "preprints": q("SELECT COUNT(*) FROM articles WHERE is_preprint=1"),
             "trials": q("SELECT COUNT(*) FROM trials"),
-            "open_trials": q("SELECT COUNT(*) FROM trials WHERE status IN "
-                             "('RECRUITING','NOT_YET_RECRUITING','ENROLLING_BY_INVITATION','AVAILABLE')"),
+            "open_trials": q(
+                "SELECT COUNT(*) FROM trials WHERE status IN "
+                "('RECRUITING','NOT_YET_RECRUITING','ENROLLING_BY_INVITATION','AVAILABLE')"
+            ),
         }

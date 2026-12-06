@@ -8,3 +8,4 @@ __pycache__/
 *.log
 *.bundle
 *.sqlite3*
+profile.toml.lock

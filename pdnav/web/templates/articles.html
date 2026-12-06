@@ -15,6 +15,9 @@
   <label>Preprints <select name="preprints">
     {% for v, l in [('', 'Include'), ('exclude', 'Exclude'), ('only', 'Only preprints')] %}
     <option value="{{ v }}" {{ 'selected' if args.get('preprints','') == v }}>{{ l }}</option>{% endfor %}</select></label>
+  <label>Kind <select name="kind"><option value="">Any</option>{% for k in ["clinical","lab"] %}<option {{ "selected" if args.get("kind")==k }}>{{ k }}</option>{% endfor %}</select></label>
+  <label>Outcome <select name="outcome"><option value="">Any</option>{% for k in ["positive","mixed","negative","safety","unclear"] %}<option {{ "selected" if args.get("outcome")==k }}>{{ k }}</option>{% endfor %}</select></label>
+  <label><input type="checkbox" name="match" value="1" {{ "checked" if args.get("match")=="1" }}>Matches my profile</label>
   <button type="submit">Search</button>
 </form>
 <p class="meta">{{ total }} results</p>

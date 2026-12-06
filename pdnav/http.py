@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
+import gzip
+import http.client
 import json
 import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from typing import Any
 
 from . import config
@@ -20,7 +25,7 @@ _MIN_INTERVAL = {
     "www.ebi.ac.uk": 0.15,
     "clinicaltrials.gov": 0.25,
 }
-_RETRY_STATUS = {429, 500, 502, 503, 504}
+_RETRY_STATUS = {429, *range(500, 600)}
 _last_request: dict[str, float] = {}
 _lock = threading.Lock()
 
@@ -44,19 +49,41 @@ def get(url: str, params: dict[str, Any] | None = None, *, timeout: float = 60, 
     host = urllib.parse.urlsplit(url).hostname or ""
     for attempt in range(retries + 1):
         _throttle(host)
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read()
+                payload = resp.read()
+                return gzip.decompress(payload) if resp.headers.get("Content-Encoding") == "gzip" else payload
         except urllib.error.HTTPError as exc:
             if exc.code in _RETRY_STATUS and attempt < retries:
                 retry_after = exc.headers.get("Retry-After", "")
-                time.sleep(float(retry_after) if retry_after.isdigit() else 2 ** attempt)
+                delay = 2**attempt
+                if retry_after.isdigit():
+                    delay = int(retry_after)
+                elif retry_after:
+                    try:
+                        delay = max(
+                            0,
+                            (parsedate_to_datetime(retry_after) - datetime.now(timezone.utc)).total_seconds(),
+                        )
+                    except (TypeError, ValueError):
+                        pass
+                if delay > 120:
+                    raise FetchError(f"{host} requested a longer retry interval ({delay:.0f}s)") from exc
+                time.sleep(delay)
                 continue
             raise FetchError(f"HTTP {exc.code} from {host}") from exc
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            ConnectionError,
+            http.client.IncompleteRead,
+            EOFError,
+            gzip.BadGzipFile,
+            zlib.error,
+        ) as exc:
             if attempt < retries:
-                time.sleep(2 ** attempt)
+                time.sleep(2**attempt)
                 continue
             raise FetchError(f"Network error contacting {host}: {exc}") from exc
     raise FetchError(f"Exhausted retries for {host}")  # pragma: no cover

@@ -12,24 +12,45 @@ from ..models import Trial
 STUDIES = "https://clinicaltrials.gov/api/v2/studies"
 
 
-def search(condition: str = config.CTGOV_CONDITION, *, max_results: int | None = None,
-           since: date | None = None, page_size: int = 100) -> Iterator[Trial]:
+def search(
+    condition: str = config.CTGOV_CONDITION,
+    *,
+    max_results: int | None = None,
+    since: date | None = None,
+    page_size: int = 100,
+) -> Iterator[Trial]:
     token, produced = None, 0
+    tokens = set()
+    expected = None
     while True:
-        params = {"query.cond": condition, "pageSize": page_size, "format": "json", "fields": "ProtocolSection,HasResults"}
+        params = {
+            "query.cond": condition,
+            "pageSize": page_size,
+            "format": "json",
+            "fields": "ProtocolSection,HasResults",
+        }
         if since:
             params["filter.advanced"] = f"AREA[LastUpdatePostDate]RANGE[{since.isoformat()},MAX]"
         if token:
             params["pageToken"] = token
+        else:
+            params["countTotal"] = "true"
         data = get_json(STUDIES, params)
-        for study in data.get("studies", []):
+        if expected is None and "totalCount" in data:
+            expected = int(data["totalCount"])
+        for study in data["studies"]:
             yield parse_study(study)
             produced += 1
             if max_results is not None and produced >= max_results:
                 return
         token = data.get("nextPageToken")
         if not token:
+            if expected is not None and produced < expected:
+                raise ValueError(f"Registry cursor ended after {produced} of {expected} studies")
             return
+        if token in tokens:
+            raise ValueError("Registry cursor repeated before end of results")
+        tokens.add(token)
 
 
 def fetch(nct_id: str) -> Trial:
@@ -54,27 +75,35 @@ def parse_study(study: dict[str, Any]) -> Trial:
     locations = []
     for loc in cl.get("locations", []):
         geo = loc.get("geoPoint") or {}
-        locations.append({
-            "facility": loc.get("facility", ""),
-            "city": loc.get("city", ""),
-            "state": loc.get("state", ""),
-            "zip": loc.get("zip", ""),
-            "country": loc.get("country", ""),
-            "status": loc.get("status", ""),
-            "lat": geo.get("lat"),
-            "lon": geo.get("lon"),
-            "contacts": [_contact(c) for c in loc.get("contacts", [])],
-        })
+        locations.append(
+            {
+                "facility": loc.get("facility", ""),
+                "city": loc.get("city", ""),
+                "state": loc.get("state", ""),
+                "zip": loc.get("zip", ""),
+                "country": loc.get("country", ""),
+                "status": loc.get("status", ""),
+                "lat": geo.get("lat"),
+                "lon": geo.get("lon"),
+                "contacts": [_contact(c) for c in loc.get("contacts", [])],
+            }
+        )
     return Trial(
         nct_id=ident.get("nctId", ""),
         title=ident.get("briefTitle", ""),
         official_title=ident.get("officialTitle", ""),
+        acronym=ident.get("acronym", ""),
         status=status.get("overallStatus", "UNKNOWN"),
         phases=design.get("phases", []) or [],
         study_type=design.get("studyType", ""),
         conditions=p.get("conditionsModule", {}).get("conditions", []),
         interventions=[
-            {"type": i.get("type", ""), "name": i.get("name", ""), "description": i.get("description", ""), "aliases": i.get("otherNames", [])}
+            {
+                "type": i.get("type", ""),
+                "name": i.get("name", ""),
+                "description": i.get("description", ""),
+                "aliases": i.get("otherNames", []),
+            }
             for i in p.get("armsInterventionsModule", {}).get("interventions", [])
         ],
         summary=p.get("descriptionModule", {}).get("briefSummary", ""),

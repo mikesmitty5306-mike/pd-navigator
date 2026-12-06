@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
@@ -28,8 +29,14 @@ def _auth() -> dict[str, str]:
 
 def _esearch(query: str, mindate: date, maxdate: date) -> dict:
     params = {
-        "db": "pubmed", "term": query, "retmode": "json", "retmax": 0, "usehistory": "y",
-        "datetype": "edat", "mindate": mindate.strftime("%Y/%m/%d"), "maxdate": maxdate.strftime("%Y/%m/%d"),
+        "db": "pubmed",
+        "term": query,
+        "retmode": "json",
+        "retmax": _MAX_WINDOW,
+        "usehistory": "y",
+        "datetype": "edat",
+        "mindate": mindate.strftime("%Y/%m/%d"),
+        "maxdate": maxdate.strftime("%Y/%m/%d"),
         **_auth(),
     }
     return get_json(ESEARCH, params)["esearchresult"]
@@ -43,7 +50,7 @@ def _windows(query: str, mindate: date, maxdate: date) -> Iterator[dict]:
         return
     if mindate == maxdate:
         # Split an unusually large single day by disjoint PMID ranges.
-        yield from _id_windows(query, mindate, 1, 2**31-1)
+        yield from _id_windows(query, mindate, 1, 2**31 - 1)
         return
     mid = mindate + (maxdate - mindate) / 2
     yield from _windows(query, mindate, mid)
@@ -55,16 +62,26 @@ def _id_windows(query, day, low, high):
     if int(res["count"]) <= _MAX_WINDOW:
         yield res
     else:
+        if low >= high:
+            raise ValueError("PubMed could not subdivide the query")
         mid = (low + high) // 2
         yield from _id_windows(query, day, low, mid)
         yield from _id_windows(query, day, mid + 1, high)
 
 
-def search(query: str = config.PUBMED_QUERY, *, since: date | None = None,
-           max_results: int | None = None, batch: int = 200) -> Iterator[Article]:
+def search(
+    query: str = config.PUBMED_QUERY,
+    *,
+    since: date | None = None,
+    max_results: int | None = None,
+    batch: int = 400,
+    until: date | None = None,
+) -> Iterator[Article]:
+    if config.YEAR_FROM or config.YEAR_TO:
+        query = f"({query}) AND {config.YEAR_FROM or 1000}:{config.YEAR_TO or 3000}[pdat]"
     mindate = since or date(1800, 1, 1)
     produced = 0
-    for res in _windows(query, mindate, date.today()):
+    for res in _windows(query, mindate, until or date.today()):
         count = int(res["count"])
         for start in range(0, count, batch):
             size = min(batch, count - start)
@@ -72,11 +89,33 @@ def search(query: str = config.PUBMED_QUERY, *, since: date | None = None,
                 size = min(size, max_results - produced)
                 if size <= 0:
                     return
-            xml = get(EFETCH, {
-                "db": "pubmed", "WebEnv": res["webenv"], "query_key": res["querykey"],
-                "retstart": start, "retmax": size, "retmode": "xml", **_auth(),
-            })
-            for article in parse_efetch(xml):
+            xml = get(
+                EFETCH,
+                {
+                    "db": "pubmed",
+                    "WebEnv": res["webenv"],
+                    "query_key": res["querykey"],
+                    "retstart": start,
+                    "retmax": size,
+                    "retmode": "xml",
+                    **_auth(),
+                },
+            )
+            expected = res["idlist"][start : start + size]
+            try:
+                parsed = list(parse_efetch(xml))
+            except (ET.ParseError, ValueError):
+                parsed = []
+            by_id = {a.pmid: a for a in parsed}
+            missing = [pmid for pmid in expected if pmid not in by_id]
+            for offset in range(0, len(missing), 100):
+                chunk = missing[offset : offset + 100]
+                direct = get(EFETCH, {"db": "pubmed", "id": ",".join(chunk), "retmode": "xml", **_auth()})
+                by_id.update((a.pmid, a) for a in parse_efetch(direct))
+            if len(expected) != size or any(pmid not in by_id for pmid in expected):
+                raise ValueError("PubMed returned an incomplete batch; watermark held for retry")
+            parsed = [by_id[pmid] for pmid in expected]
+            for article in parsed:
                 yield article
                 produced += 1
 
@@ -96,6 +135,24 @@ def _year(article: ET.Element) -> int | None:
 
 def parse_efetch(xml_bytes: bytes) -> Iterator[Article]:
     root = ET.fromstring(xml_bytes)
+    if root.tag != "PubmedArticleSet":
+        raise ValueError("Unexpected PubMed XML response")
+    for book in root.findall("PubmedBookArticle/BookDocument"):
+        pmid = book.findtext("PMID")
+        title = _text(book.find("ArticleTitle")) or _text(book.find("Book/BookTitle"))
+        year = book.findtext("Book/PubDate/Year", "")
+        doi = book.findtext("ArticleIdList/ArticleId[@IdType='doi']")
+        yield Article(
+            Article.make_uid(pmid, doi, "book:" + hashlib.sha256(title.encode()).hexdigest()),
+            title=title,
+            abstract=_text(book.find("Abstract")),
+            pmid=pmid,
+            doi=doi,
+            year=int(year) if year.isdigit() else None,
+            journal=_text(book.find("Book/BookTitle")),
+            sources=["pubmed"],
+            pub_types=["Book"],
+        )
     for pa in root.iter("PubmedArticle"):
         mc = pa.find("MedlineCitation")
         art = mc.find("Article") if mc is not None else None
@@ -106,19 +163,29 @@ def parse_efetch(xml_bytes: bytes) -> Iterator[Article]:
         for ab in art.findall("Abstract/AbstractText"):
             label, body = ab.get("Label"), _text(ab)
             abstract_parts.append(f"{label}: {body}" if label else body)
-        ids = {i.get("IdType"): (i.text or "").strip() for i in pa.findall("PubmedData/ArticleIdList/ArticleId")}
+        ids = {
+            i.get("IdType"): (i.text or "").strip() for i in pa.findall("PubmedData/ArticleIdList/ArticleId")
+        }
         authors = []
         for au in art.findall("AuthorList/Author"):
-            name = " ".join(filter(None, [au.findtext("LastName"), au.findtext("Initials")])) or au.findtext("CollectiveName")
+            name = " ".join(filter(None, [au.findtext("LastName"), au.findtext("Initials")])) or au.findtext(
+                "CollectiveName"
+            )
             if name:
                 authors.append(name)
         ad = art.find("ArticleDate")
         pub_date = None
         if ad is not None and ad.findtext("Year"):
-            pub_date = "-".join(x for x in (ad.findtext("Year"), ad.findtext("Month"), ad.findtext("Day")) if x)
+            pub_date = "-".join(
+                x for x in (ad.findtext("Year"), ad.findtext("Month"), ad.findtext("Day")) if x
+            )
         doi = ids.get("doi") or None
         yield Article(
-            uid=Article.make_uid(pmid, doi, f"pubmed:{pmid}"),
+            uid=Article.make_uid(
+                pmid,
+                doi,
+                "pubmed:" + hashlib.sha256(ET.tostring(art)).hexdigest() if not pmid and not doi else "",
+            ),
             title=_text(art.find("ArticleTitle")),
             abstract="\n".join(abstract_parts),
             pmid=pmid,

@@ -8,7 +8,7 @@ from datetime import date
 from typing import Any, Iterator
 
 from .. import config
-from ..http import get_json
+from ..http import FetchError, get_json
 from ..models import Article
 
 SEARCH = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
@@ -19,24 +19,68 @@ def _clean(text: str | None) -> str:
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
-def search(query: str = config.EUROPEPMC_QUERY, *, since: date | None = None,
-           max_results: int | None = None, page_size: int = 1000) -> Iterator[Article]:
-    if since:
-        query = f"({query}) AND FIRST_IDATE:[{since.isoformat()} TO {date.today().isoformat()}]"
+JOURNAL_SOURCES = {"MED", "PMC", "CBA", "AGR", "PPR"}
+
+
+def is_publication(source, journal):
+    return source in JOURNAL_SOURCES or source == "CTX" and bool(journal)
+
+
+def search(
+    query: str = config.EUROPEPMC_QUERY,
+    *,
+    since: date | None = None,
+    max_results: int | None = None,
+    page_size: int = 1000,
+    until: date | None = None,
+) -> Iterator[Article]:
+    query = f"({query}) AND (SRC:MED OR SRC:PMC OR SRC:CBA OR SRC:AGR OR SRC:PPR OR SRC:CTX)"
+    if config.YEAR_FROM or config.YEAR_TO:
+        query = f"({query}) AND PUB_YEAR:[{config.YEAR_FROM or 1000} TO {config.YEAR_TO or 3000}]"
+    if since or until:
+        query = f"({query}) AND FIRST_IDATE:[{since or date(1800, 1, 1)} TO {until or date.today()}]"
     cursor, produced = "*", 0
+    expected = None
+    visited = set()
+    seen_ids = set()
     while True:
-        data = get_json(SEARCH, {
-            "query": query, "format": "json", "resultType": "core",
-            "pageSize": page_size, "cursorMark": cursor,
-        })
-        results = data.get("resultList", {}).get("result", [])
+        try:
+            data = get_json(
+                SEARCH,
+                {
+                    "query": query,
+                    "format": "json",
+                    "resultType": "core",
+                    "pageSize": page_size,
+                    "cursorMark": cursor,
+                },
+            )
+        except FetchError as exc:
+            # Some large core pages exceed the upstream gateway time limit.
+            if page_size <= 100 or not str(exc).startswith(("HTTP 5", "Network error")):
+                raise
+            page_size = max(100, page_size // 2)
+            continue
+        if expected is None and "hitCount" in data:
+            expected = int(data["hitCount"])
+        visited.add(cursor)
+        results = data["resultList"].get("result", [])
         for raw in results:
-            yield parse_result(raw)
+            key = (raw["source"], raw["id"])
+            if key in seen_ids:
+                continue
+            seen_ids.add(key)
+            article = parse_result(raw)
+            if not is_publication(key[0], article.journal):
+                continue
+            yield article
             produced += 1
             if max_results is not None and produced >= max_results:
                 return
         nxt = data.get("nextCursorMark")
-        if not results or not nxt or nxt == cursor:
+        if not results or not nxt or nxt in visited:
+            if expected is not None and len(seen_ids) < expected:
+                raise ValueError(f"Europe PMC cursor ended after {len(seen_ids)} of {expected} results")
             return
         cursor = nxt
 

@@ -38,6 +38,7 @@ class Article:
     alt_url: str | None = None
     # Derived during annotation
     category: str = "general_pd"
+    category_text: str = ""
     evidence: str = "other"
 
     kind: str = "clinical"
@@ -69,6 +70,7 @@ class Article:
 
     def merge(self, other: "Article") -> "Article":
         """Combine two records of the same paper, preferring the richer value."""
+
         def pick(a, b):
             return a if a else b
 
@@ -94,7 +96,7 @@ class Article:
             keywords=union(self.keywords, other.keywords),
             sources=union(self.sources, other.sources),
             is_preprint=self.is_preprint and other.is_preprint,
-            cited_by=max(filter(None, [self.cited_by, other.cited_by]), default=None),
+            cited_by=max((v for v in (self.cited_by, other.cited_by) if v is not None), default=None),
             alt_url=pick(self.alt_url, other.alt_url),
         )
 
@@ -111,6 +113,7 @@ class Trial:
     nct_id: str
     title: str = ""
     official_title: str = ""
+    acronym: str = ""
     status: str = "UNKNOWN"
     phases: list[str] = field(default_factory=list)
     study_type: str = ""
@@ -154,7 +157,11 @@ class Trial:
 
     @property
     def phase_label(self) -> str:
-        labels = [p.replace("EARLY_PHASE1", "Early Phase 1").replace("PHASE", "Phase ") for p in self.phases if p != "NA"]
+        labels = [
+            p.replace("EARLY_PHASE1", "Early Phase 1").replace("PHASE", "Phase ")
+            for p in self.phases
+            if p != "NA"
+        ]
         return " / ".join(labels) or ("Observational" if self.study_type == "OBSERVATIONAL" else "N/A")
 
     @property

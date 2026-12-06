@@ -1,0 +1,24 @@
+services:
+  navigator:
+    build: .
+    environment:
+      PDNAV_SCHEDULER: compose
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: &volumes
+      - ./data:/app/data
+      - ./dist:/app/dist
+      - ./profile.toml:/app/profile.toml
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+  hourly:
+    build: .
+    environment:
+      PDNAV_SCHEDULER: compose
+    command: ["python", "-m", "pdnav.schedule"]
+    volumes: *volumes
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped

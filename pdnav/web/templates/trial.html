@@ -33,10 +33,10 @@
 {% if info.sites %}
 <h2>Study sites{% if info.sites[0].distance_km is defined %} (nearest first){% endif %}</h2>
 <div class="scroll"><table>
-  <tr><th>Facility</th><th>Location</th><th>Distance</th><th>Contact</th></tr>
+  <tr><th>Facility</th><th>Location</th><th>Distance</th><th>Site status</th><th>Contact</th></tr>
   {% for s in info.sites %}
   <tr><td>{{ s.facility }}</td><td>{{ [s.city, s.state, s.country]|select|join(', ') }}</td>
-      <td>{{ s.distance_km|round(1) ~ ' km' if s.distance_km is defined else '' }}</td>
+      <td>{{ s.distance_label or '' }}</td><td>{{ (s.status or 'Unknown')|replace('_',' ')|lower }}</td>
       <td>{% for c in s.contacts %}{{ c.name }} {{ c.phone or '' }} {% if c.email %}<a href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}<br>{% endfor %}</td></tr>
   {% endfor %}
 </table></div>
@@ -45,7 +45,7 @@
 <h2>Personal fit</h2>{% for reason in t.fit_reasons %}<p>{{ FIT[reason.decision] }} · {{ reason.criterion }}</p>{% endfor %}
 <p>{{ t.why_stopped }} · {{ 'Results posted' if t.has_results else 'No posted results' }}</p>
 {% for mid,snippets in tags.items() %}<p>{{ MECH[mid].name }} · {{ snippets|join(', ') }}</p>{% endfor %}
-<form method="post" action="/watch/{{ t.nct_id }}"><button>Watch {{ t.nct_id }}</button></form>
+<form id="watch-study" method="post" action="/watch/{{ t.nct_id }}"><button>Watch {{ t.nct_id }}</button></form>
 <h2>Summary</h2>
 <p class="prewrap">{{ t.summary }}</p>
 <h2>Interventions</h2>

@@ -8,6 +8,7 @@ endif
 setup:
 	$(PYTHON) -m venv .venv
 	$(PY) -m pip install -r requirements.txt
+	$(PY) -c "from pdnav.config import create_unknown_profile; create_unknown_profile()"
 test:
 	$(PY) -m pytest -q
 lint:
