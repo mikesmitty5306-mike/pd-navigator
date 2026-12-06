@@ -1,0 +1,14 @@
+# Fictional example. Replace locally or use "unknown" for any missing value.
+age = 61
+sex = "FEMALE"
+home_city = "Paris, FR"
+max_distance = 100
+distance_unit = "mi"
+diagnosis_year = 2021
+onset_age = 54
+hoehn_yahr = "unknown"
+on_levodopa = true
+motor_fluctuations = "unknown"
+dbs = false
+genetics = ["unknown"]
+treating_neurologist = ""
