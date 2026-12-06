@@ -1,0 +1,10 @@
+.env
+profile.toml
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.log
+*.bundle
+*.sqlite3*
