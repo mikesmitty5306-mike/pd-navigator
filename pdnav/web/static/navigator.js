@@ -1,0 +1,127 @@
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString();
+const label=s=>String(s??'').replaceAll('_',' ').toLowerCase();
+const reg=id=>'https://clinicaltrials.gov/study/'+encodeURIComponent(id);
+const link=(url,title)=>/^https?:\/\//i.test(url||'')?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(title)+'</a>':esc(title);
+const memo={get(k){try{return localStorage.getItem('pdnav.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('pdnav.'+k,v)}catch{}}};
+const bar=(name,n,max)=>'<div class="barrow"><span>'+esc(name)+'</span><span class="track"><i style="width:'+Math.min(100,100*n/(max||1))+'%"></i></span><span class="mono">'+fmt(n)+'</span></div>';
+const bars=obj=>Object.entries(obj).map(([k,v])=>bar(k,v,Math.max(...Object.values(obj)))).join('');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+let trials=[],byId=new Map(),places=[],origin=null,shown=25;
+const fitLabels={likely_eligible:'Likely eligible',check_with_team:'Check with the study team',likely_excluded:'Likely excluded'};
+async function unpack(base64){
+ const bytes=Uint8Array.from(atob(base64),s=>s.charCodeAt(0));
+ return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+}
+function nav(){
+ let id=location.hash.slice(1)||'home';
+ if(!['home','grades','top','find','about'].includes(id)) id='home';
+ document.querySelectorAll('main section').forEach(s=>s.classList.toggle('current',s.id===id));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
+ if(el('frame').clientWidth<=640){document.querySelector('.canvas').scrollTop=0;window.scrollTo(0,0)}
+}
+window.addEventListener('hashchange',nav);
+function theme(dark){document.body.classList.toggle('dark',dark);el('theme').textContent=dark?'Light theme':'Dark theme'}
+theme(memo.get('dark')===null?matchMedia('(prefers-color-scheme: dark)').matches:memo.get('dark')==='1');
+el('theme').onclick=()=>{theme(!document.body.classList.contains('dark'));memo.set('dark',document.body.classList.contains('dark')?'1':'0')};
+el('mode').onclick=()=>{let phone=el('frame').classList.toggle('phone');el('mode').textContent=phone?'Website':'Phone app';nav()};
+function home(){
+ const s=data.stats;
+ el('totals').innerHTML=[[s.articles,'papers and preprints'],[s.trials,'registered studies'],[s.open_trials,'open or opening'],[s.preprints,'preprints']].map(([n,l])=>'<div class="metric"><strong>'+fmt(n)+'</strong><span>'+l+'</span></div>').join('');
+ el('funnel').innerHTML=bars(data.funnel);el('evidence').innerHTML=bars(Object.fromEntries(Object.entries(data.evidence).map(([k,v])=>[label(k),v])))||'Awaiting literature.';
+ const colors={general_pd:'var(--bar)',genetic_pd:'var(--gold)',early_onset:'var(--rose)',prodromal:'var(--muted)'}, years={};
+ data.years.forEach(([y,c,n])=>{(years[y]??={})[c]=n});
+ const max=Math.max(1,...Object.values(years).map(o=>Object.values(o).reduce((a,b)=>a+b,0)));
+ el('year-chart').innerHTML='<div class="yearplot">'+Object.entries(years).map(([y,o])=>'<div style="height:100%" title="'+y+'">'+Object.entries(o).map(([c,n])=>'<i style="background:'+colors[c]+';height:'+100*n/max+'%" title="'+y+' '+label(c)+' '+n+'"></i>').join('')+'</div>').join('')+'</div><div class="legend">'+Object.entries(colors).map(([k,v])=>'<span><i style="background:'+v+'"></i>'+label(k)+'</span>').join('')+'</div>';
+ el('year-table').innerHTML='<table><tr><th>Year</th><th>Category</th><th>Papers</th></tr>'+data.years.map(([y,c,n])=>'<tr><td>'+y+'</td><td>'+label(c)+'</td><td>'+fmt(n)+'</td></tr>').join('')+'</table>';
+ el('history').innerHTML=data.history.map(r=>'<p>'+esc(r.source)+' · '+esc(r.started_at)+' · '+esc(r.status)+' · '+fmt(r.n_items)+'</p>').join('')||'No runs yet.';
+ el('stamp').textContent='Data updated '+(data.updated?new Date(data.updated).toLocaleString():'· awaiting first ingest');
+ el('local-links').innerHTML=data.private?'<a href="/articles">Full research library</a> · <a href="/setup">Phone notification setup</a>':'';
+}
+function grades(){
+ el('grade-list').innerHTML=data.grades.map(g=>'<details class="card"><summary><span class="grade">'+g.grade+'</span>'+esc(g.name)+' <small>'+g.success+'/100'+(g.limited?' · limited evidence':'')+'</small></summary><p>'+esc(g.description)+'</p>'+bar('Clinical support',g.clinSupport,100)+bar('Lab support',g.preSupport,100)+bar('Trial record',g.trialRecord.score,100)+'<p>'+fmt(g.articles)+' papers · '+g.trials+' trials · phase '+g.trialRecord.phase+' reached · '+g.trialRecord.active+' active interventional · '+(g.momentum===null?'no earlier comparison':g.momentum+'× publication momentum')+'</p>'+g.trialRecord.stopped.map(s=>'<p>'+link(reg(s.id),s.id)+' · '+esc(s.reason)+'</p>').join('')+['clinical','lab'].map(k=>'<h3>'+ (k==='clinical'?'Human results':'Lab results')+'</h3><p>'+Object.entries(g[k]).map(([key,n])=>fmt(n)+' '+key).join(' · ')+'</p>'+g.papers.filter(a=>a.kind===k).map(a=>'<div class="paper">'+link(a.url,a.title)+'<div class="meta">'+esc(a.year)+' · '+a.outcome+(a.preprint?' · preprint':'')+' · '+esc(a.tags.join(', '))+'</div>'+esc(a.quote)+'</div>').join('')+(data.private?'<a href="/articles?mechanism='+g.id+'&kind='+k+'">All '+k+' records</a>':'')).join('')+'</details>').join('');
+}
+function dist(s){
+ if(!origin||s.lat==null||s.lon==null)return Infinity;
+ const rad=Math.PI/180, [lat,lon]=origin;
+ const a=Math.sin((s.lat-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(s.lat*rad)*Math.sin((s.lon-lon)*rad/2)**2;
+ return 12742*Math.asin(Math.sqrt(Math.min(1,a)))/(el('unit').value==='mi'?1.609344:1);
+}
+function watchButton(id){
+ const watched=memo.get('watch.'+id)==='1';
+ return '<button class="watch" data-watch="'+esc(id)+'">'+(watched?(data.private?'Watched':'Saved on device'):'Watch')+'</button>';
+}
+function summary(t,d){
+ return '<strong>'+esc(t.title)+'</strong><div class="meta">'+esc(t.id)+' · '+esc(t.phase)+' · '+esc(label(t.status))+' · '+fitLabels[t.fit]+(Number.isFinite(d)?' · '+d.toFixed(1)+' '+el('unit').value:'')+(t.results?' · Results posted':'')+'</div>';
+}
+const sortedSites=t=>[...t.sites].sort((a,b)=>dist(a)-dist(b));
+function detail(t){
+ const sites=sortedSites(t);
+ const contacts=cs=>cs.map(c=>[c.name,c.phone,c.email].filter(Boolean).map(esc).join(' · ')).join('<br>');
+ const recipient=[...t.contacts,...sites.flatMap(s=>s.contacts||[])].find(c=>c.email)?.email||'';
+ const mail='mailto:'+encodeURIComponent(recipient)+'?subject='+encodeURIComponent('Inquiry about '+t.id)+'&body='+encodeURIComponent('Hello,\n\nI would like to ask about screening for '+t.title+' ('+t.id+').\n\nAbout me\nDiagnosis: Parkinson’s disease\nDiagnosis year: \nAge: \nCity: \nTreating neurologist: \n\nThank you.');
+ return '<p>'+esc(t.summary)+'</p><p>'+esc(t.stopped)+'</p>'+t.reasons.map(r=>'<p>'+fitLabels[r.decision]+' · '+esc(r.criterion)+'</p>').join('')+'<p class="meta">'+Object.entries(t.tags).map(([m,h])=>esc(m)+' · '+esc(h.join(', '))).join(' / ')+'</p><details><summary>Eligibility criteria</summary><div class="criteria">'+esc(t.criteria||'See registry listing.')+'</div></details><details><summary>Sites and contacts ('+sites.length+')</summary><p>'+contacts(t.contacts)+'</p>'+sites.map(s=>'<div class="site">'+[s.facility,s.city,s.country,label(s.status)].filter(Boolean).map(esc).join(' · ')+(Number.isFinite(dist(s))?' · '+dist(s).toFixed(1)+' '+el('unit').value:'')+'<br>'+contacts(s.contacts||[])+'</div>').join('')+'</details><p>'+link(reg(t.id),'ClinicalTrials.gov')+' · '+(data.private?'<a href="/trials/'+t.id+'?city='+encodeURIComponent(el('city').value)+'">Enrollment details and personal email draft</a>':'<a href="'+esc(mail)+'">Draft an inquiry email</a>')+'</p>'+watchButton(t.id);
+}
+function card(t,d){
+ return '<details class="card" data-trial="'+esc(t.id)+'"><summary>'+summary(t,d)+'</summary><div class="detail"></div></details>';
+}
+document.addEventListener('toggle',e=>{
+ const n=e.target;if(n.open&&n.dataset.trial)n.querySelector('.detail').innerHTML=detail(byId.get(n.dataset.trial));
+},true);
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-watch]');if(!b)return;
+ const id=b.dataset.watch;
+ if(data.private){
+  try{const r=await fetch('/watch/'+encodeURIComponent(id),{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok)throw Error()}
+  catch{b.textContent='Could not save · retry';return}
+ }
+ memo.set('watch.'+id,'1');b.textContent=data.private?'Watched':'Saved here · use local app for alerts';
+});
+function ranking(){
+ const rows=data.top.filter(r=>!el('likely').checked||r.fit!=='likely_excluded');
+ el('ranking').innerHTML=rows.slice(0,25).map(r=>'<article><span class="mono">'+r.score+' / 100</span>'+card(byId.get(r.id))+'<div class="parts">'+Object.entries(r.parts).map(([k,n])=>bar(k,n,{mechanism:35,phase:25,design:15,target:15,fit:10}[k])).join('')+'</div></article>').join('')||'<p>No recruiting treatment trials in this selection.</p>';
+}
+function searchPlaces(){
+ const q=norm(el('city').value);
+ const matches=q.length>1?places.filter(p=>p.key.startsWith(q)||p.full.startsWith(q)).slice(0,12):[];
+ el('suggestions').innerHTML=matches.map(p=>'<option value="'+esc(p.display)+'"></option>').join('');
+ const exact=matches.find(p=>p.full===q||p.key===q||p.short===q||p.country===q)||places.find(p=>p.full===q||p.short===q||p.country===q);
+ origin=exact?[exact.lat,exact.lon]:null;
+ el('location-message').textContent=q&&!origin?'Choose a listed place to calculate distance.':origin?'Distances from '+exact.display:'';
+}
+function find(){
+ const radius=el('radius').value,age=el('age').value,sex=el('sex').value,country=norm(el('country').value);
+ const groups=[[],[]];
+ for(const t of trials){
+  if(el('fit').value&&t.fit!==el('fit').value||el('study').value&&t.study!==el('study').value||el('mechanism').value&&!(el('mechanism').value in t.tags))continue;
+  if(age!==''&&(t.age[0]!=null&&+age<t.age[0]||t.age[1]!=null&&+age>t.age[1])||sex&&t.sex&&t.sex!=='ALL'&&t.sex!==sex)continue;
+  let sites=t.sites;
+  if(country){sites=sites.filter(s=>norm(s.country||'')===country);if(!sites.length)continue}
+  if(t.status==='RECRUITING')sites=sites.filter(s=>!s.status||s.status==='RECRUITING');
+  const d=sites.reduce((v,s)=>Math.min(v,dist(s)),Infinity);
+  if(radius!==''&&(!origin||d>+radius))continue;
+  groups[t.status==='RECRUITING'?0:1].push([t,d]);
+ }
+ el('results').innerHTML=groups.map((g,i)=>'<h3>'+['Recruiting','Not recruiting'][i]+' · '+fmt(g.length)+'</h3>'+g.sort((a,b)=>a[1]-b[1]).slice(0,shown).map(([t,d])=>card(t,d)+(t.stopped?'<p>'+esc(t.stopped)+'</p>':'')).join('')).join('')+(groups.some(g=>g.length>shown)?'<button id="more">Show more studies</button>':'');
+ if(el('more'))el('more').onclick=()=>{shown+=25;find()};
+}
+async function start(){
+ home();grades();nav();
+ trials=JSON.parse(await unpack(data.records));byId=new Map(trials.map(t=>[t.id,t]));
+ places=(await unpack(data.places)).trim().split('\n').map(line=>{
+  const [city,cc,region,lat,lon]=line.split('\t'),display=[city,region,cc].filter(Boolean).join(', ');
+  return {key:norm(city),full:norm(display),display,short:norm(city+', '+cc),country:norm(city+', '+(data.countries[cc]||cc)),lat:+lat,lon:+lon};
+ });
+ el('coverage').textContent=data.private?'Search all '+fmt(trials.length)+' locally stored studies.':'Offline selection of '+fmt(trials.length)+' of '+fmt(data.stats.trials)+' studies. The local finder searches the complete database.';
+ el('mechanism').innerHTML+=data.grades.map(g=>'<option value="'+g.id+'">'+esc(g.name)+'</option>').join('');
+ const params=new URLSearchParams(location.search);
+ for(const [id,key] of Object.entries({age:'age',sex:'sex',city:'home_city',radius:'max_distance',unit:'distance_unit',fit:'fit',country:'country',mechanism:'mechanism'})){
+  const value=params.get(id)??data.defaults[key];if(value!=null)el(id).value=value;
+ }
+ searchPlaces();find();ranking();el('likely').onchange=ranking;
+ el('filters').onsubmit=e=>e.preventDefault();el('filters').oninput=e=>{if(e.target.id==='city')searchPlaces();shown=25;find()};
+}
+start().catch(e=>{el('coverage').textContent='Could not open the snapshot. Use a current browser with gzip decompression support.';console.error(e)});
