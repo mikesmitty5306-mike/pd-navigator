@@ -1,0 +1,49 @@
+:root {
+  --bg: #fbfaf7; --fg: #1d2330; --muted: #5f6675; --line: #e3e0d8; --card: #fff;
+  --accent: #2d5b8a; --ok: #1f7a4d; --warn: #9a6200; --bad: #a3332b;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171d; --fg: #e6e8ec; --muted: #9aa1ad; --line: #2b303a; --card: #1b1f27;
+          --accent: #8fb6e0; --ok: #6fcf9a; --warn: #e2b25a; --bad: #ef8a80; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+header.top { display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline; justify-content: space-between;
+             padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 1.1rem; text-decoration: none; color: var(--fg); }
+nav a { margin-left: 1rem; text-decoration: none; }
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 3rem); }
+footer { max-width: 1100px; margin: 2rem auto; padding: 1rem clamp(1rem, 4vw, 3rem); color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+h1 { font-size: 1.6rem; margin: .2rem 0 .6rem; } h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+.lead { color: var(--muted); max-width: 70ch; }
+.meta { color: var(--muted); font-size: .85rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin: 1rem 0; }
+.stats div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; }
+.stats strong { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.stats span { color: var(--muted); font-size: .85rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+ul.plain { list-style: none; padding: 0; } ul.plain li { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+ol.ranked li { margin-bottom: .5rem; } ol.ranked .meta { display: block; }
+.badge { display: inline-block; font-size: .75rem; padding: .05rem .5rem; border-radius: 99px; border: 1px solid var(--line); margin-left: .25rem; }
+.badge.open, .badge.fit-includes_msa_c { color: var(--ok); border-color: currentColor; }
+.badge.active, .badge.fit-msa_p_focused, .badge.warn { color: var(--warn); border-color: currentColor; }
+.badge.closed, .badge.fit-excludes_msa_c { color: var(--bad); border-color: currentColor; }
+.chip { display: inline-block; font-size: .75rem; padding: .05rem .5rem; margin: .15rem .2rem 0 0; border-radius: 4px;
+        background: color-mix(in srgb, var(--accent) 12%, transparent); text-decoration: none; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td { font-variant-numeric: tabular-nums; }
+.filters { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; background: var(--card);
+           border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; }
+.filters label { display: flex; flex-direction: column; font-size: .8rem; color: var(--muted); }
+input, select, button { font: inherit; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); max-width: 100%; }
+button, .button { background: var(--accent); color: var(--bg); border: 0; padding: .4rem .9rem; border-radius: 6px; text-decoration: none; display: inline-block; cursor: pointer; }
+.enroll { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 8px; padding: .4rem 1.2rem 1rem; }
+.enroll.closed { border-left-color: var(--bad); }
+.notice { background: var(--card); border: 1px dashed var(--warn); padding: .8rem 1rem; border-radius: 8px; }
+.prewrap { white-space: pre-wrap; }
+.pager { display: flex; gap: 1rem; justify-content: center; margin: 1rem 0; }

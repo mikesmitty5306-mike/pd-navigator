@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge, fit_badge with context %}
+{% block title %}{{ t.nct_id }} · PD Navigator{% endblock %}
+{% block content %}
+<h1>{{ t.title }}</h1>
+<p class="meta">{{ t.nct_id }} · {{ t.phase_label }} · {{ t.sponsor }} {{ status_badge(t) }} {{ fit_badge(t.fit) }}</p>
+<p>{% for mid in tags %}<a class="chip" href="{{ url_for('mechanism_page', mid=mid) }}">{{ MECH[mid].name }}</a>{% endfor %}</p>
+
+<section class="enroll {{ 'open' if info.accepting else 'closed' }}">
+  <h2>How to take part</h2>
+  {% if info.accepting %}
+    <p>This study is <strong>{{ info.status|lower }}</strong>. Enrollment goes through the study team: you contact them,
+    and they check your eligibility and arrange screening. Bring this listing to your neurologist so they can help.</p>
+    <ol>
+      <li>Read the official listing: <a href="{{ info.registry_url }}" target="_blank" rel="noopener">{{ info.registry_url }}</a></li>
+      <li>Check the basic criteria below. Age: {{ info.age_range }} · Sex: {{ info.sex }} · {{ info.fit }}</li>
+      <li>Contact the study team:
+        <ul>
+        {% for c in info.contacts %}
+          <li>{{ c.name or 'Study contact' }}{% if c.phone %} · <a href="tel:{{ c.phone }}">{{ c.phone }}</a>{% if c.phoneExt %} ext. {{ c.phoneExt }}{% endif %}{% endif %}
+              {% if c.email %} · <a href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}</li>
+        {% else %}<li>No central contact is listed, so use a site contact below or the registry page.</li>{% endfor %}
+        </ul>
+        {% if info.mailto %}<a class="button" href="{{ info.mailto }}">Draft an inquiry email</a>{% endif %}
+      </li>
+    </ol>
+  {% else %}
+    <p>This study is <strong>{{ info.status|lower }}</strong> and is not accepting new participants.
+    See its <a href="{{ info.registry_url }}" target="_blank" rel="noopener">registry page</a> for results or updates.</p>
+  {% endif %}
+</section>
+
+{% if info.sites %}
+<h2>Study sites{% if info.sites[0].distance_km is defined %} (nearest first){% endif %}</h2>
+<div class="scroll"><table>
+  <tr><th>Facility</th><th>Location</th><th>Distance</th><th>Contact</th></tr>
+  {% for s in info.sites %}
+  <tr><td>{{ s.facility }}</td><td>{{ [s.city, s.state, s.country]|select|join(', ') }}</td>
+      <td>{{ s.distance_km|round(1) ~ ' km' if s.distance_km is defined else '' }}</td>
+      <td>{% for c in s.contacts %}{{ c.name }} {{ c.phone or '' }} {% if c.email %}<a href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}<br>{% endfor %}</td></tr>
+  {% endfor %}
+</table></div>
+{% endif %}
+
+<h2>Personal fit</h2>{% for reason in t.fit_reasons %}<p>{{ FIT[reason.decision] }} · {{ reason.criterion }}</p>{% endfor %}
+<p>{{ t.why_stopped }} · {{ 'Results posted' if t.has_results else 'No posted results' }}</p>
+{% for mid,snippets in tags.items() %}<p>{{ MECH[mid].name }} · {{ snippets|join(', ') }}</p>{% endfor %}
+<form method="post" action="/watch/{{ t.nct_id }}"><button>Watch {{ t.nct_id }}</button></form>
+<h2>Summary</h2>
+<p class="prewrap">{{ t.summary }}</p>
+<h2>Interventions</h2>
+<ul>{% for i in t.interventions %}<li><strong>{{ i.name }}</strong> ({{ i.type|lower }}){% if i.description %}: {{ i.description }}{% endif %}</li>{% endfor %}</ul>
+
+<div class="grid2">
+  <section><h2>Inclusion criteria</h2><ul>{% for c in info.inclusion %}<li>{{ c }}</li>{% endfor %}</ul></section>
+  <section><h2>Exclusion criteria</h2><ul>{% for c in info.exclusion %}<li>{{ c }}</li>{% endfor %}</ul></section>
+</div>
+<p class="meta">Last updated on ClinicalTrials.gov: {{ t.last_update or 'unknown' }}. Always confirm details on the registry page.</p>
+{% endblock %}

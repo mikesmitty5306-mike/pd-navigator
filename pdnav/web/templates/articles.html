@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import article_row with context %}
+{% block title %}Research library · PD Navigator{% endblock %}
+{% block content %}
+<h1>Research library</h1>
+<form class="filters" method="get">
+  <label>Search <input name="q" value="{{ args.get('q','') }}" placeholder="e.g. LRRK2, NfL"></label>
+  <label>Mechanism <select name="mechanism"><option value="">Any</option>
+    {% for m in TAXONOMY %}<option value="{{ m.id }}" {{ 'selected' if args.get('mechanism') == m.id }}>{{ m.name }}</option>{% endfor %}</select></label>
+  <label>Category <select name="category"><option value="">Any</option>
+    {% for v, l in CATEGORIES.items() %}<option value="{{ v }}" {{ 'selected' if args.get('category') == v }}>{{ l }}</option>{% endfor %}</select></label>
+  <label>Evidence <select name="evidence"><option value="">Any</option>
+    {% for v, l in EVID.items() %}<option value="{{ v }}" {{ 'selected' if args.get('evidence') == v }}>{{ l }}</option>{% endfor %}</select></label>
+  <label>From year <input name="year_from" type="number" value="{{ args.get('year_from','') }}"></label>
+  <label>Preprints <select name="preprints">
+    {% for v, l in [('', 'Include'), ('exclude', 'Exclude'), ('only', 'Only preprints')] %}
+    <option value="{{ v }}" {{ 'selected' if args.get('preprints','') == v }}>{{ l }}</option>{% endfor %}</select></label>
+  <button type="submit">Search</button>
+</form>
+<p class="meta">{{ total }} results</p>
+<ul class="plain">
+  {% for a in items %}{{ article_row(a, tags[a.uid]) }}{% endfor %}
+</ul>
+{% if pages > 1 %}
+<nav class="pager">
+  {% set qs = args.to_dict() %}
+  {% if page > 1 %}{% set _ = qs.update({'page': page - 1}) %}<a href="{{ url_for('articles_page', **qs) }}">← Newer</a>{% endif %}
+  <span>Page {{ page }} of {{ pages }}</span>
+  {% if page < pages %}{% set _ = qs.update({'page': page + 1}) %}<a href="{{ url_for('articles_page', **qs) }}">Older →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
