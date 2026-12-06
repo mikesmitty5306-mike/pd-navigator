@@ -241,8 +241,16 @@ class Store:
         )
         self.conn.commit()
 
-    def recent_runs(self, limit: int = 10) -> list[sqlite3.Row]:
-        return self.conn.execute("SELECT * FROM ingest_runs ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+    def recent_runs(self, limit: int = 10, *, sources_only: bool = False) -> list[sqlite3.Row]:
+        where = "WHERE source != 'refresh'" if sources_only else ""
+        return self.conn.execute(
+            f"SELECT * FROM ingest_runs {where} ORDER BY id DESC LIMIT ?", (limit,)
+        ).fetchall()
+
+    def last_source_update(self) -> str | None:
+        return self.conn.execute(
+            "SELECT max(finished_at) FROM ingest_runs WHERE status='ok' AND source != 'refresh'"
+        ).fetchone()[0]
 
     def stats(self) -> dict[str, int]:
         q = lambda sql: self.conn.execute(sql).fetchone()[0]  # noqa: E731

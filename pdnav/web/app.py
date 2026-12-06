@@ -38,10 +38,9 @@ def create_app(db_path=None):
 
     @app.context_processor
     def globals_():
-        row = store().conn.execute("SELECT max(finished_at) FROM ingest_runs WHERE status='ok'").fetchone()
         return dict(
             disclaimer=config.DISCLAIMER,
-            updated=row[0] or "awaiting first ingest",
+            updated=store().last_source_update() or "awaiting first ingest",
             MECH=mech.BY_ID,
             TAXONOMY=mech.TAXONOMY,
             FIT=mech.FIT_LABELS,

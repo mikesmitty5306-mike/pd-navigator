@@ -126,9 +126,8 @@ def snapshot(store, private=False):
         funnel["Both"] += n * ("pubmed" in src and "europepmc" in src)
     history = [
         {k: r[k] for k in ("source", "started_at", "finished_at", "status", "n_items")}
-        for r in store.recent_runs(6)
+        for r in store.recent_runs(6, sources_only=True)
     ]
-    updated = store.conn.execute("SELECT max(finished_at) FROM ingest_runs WHERE status='ok'").fetchone()[0]
     p = config.profile() if private else {}
     return dict(
         grades=grades,
@@ -148,7 +147,7 @@ def snapshot(store, private=False):
         ],
         evidence=dict(store.conn.execute("SELECT evidence,count(*) FROM articles GROUP BY evidence")),
         funnel=funnel,
-        updated=updated,
+        updated=store.last_source_update(),
         history=history,
         private=private,
         watched=(
