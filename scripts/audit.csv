@@ -1,0 +1,51 @@
+id,before,reviewed,basis
+pmid:31818314,unclear,unclear,Review of another condition
+pmid:31205489,unclear,unclear,Imaging association
+pmid:30241951,unclear,positive,Improvement in preliminary gait stimulation case series
+pmid:26405995,unclear,unclear,Muscle physiology comparison
+pmid:31990459,unclear,unclear,Marker association
+pmid:28671140,unclear,unclear,Consensus measurement set
+pmid:34112355,unclear,unclear,Overview
+pmid:25759896,unclear,unclear,No abstract
+pmid:28689259,unclear,unclear,Diagnostic imaging
+pmid:27148160,unclear,unclear,Knowledge survey
+pmid:26786755,unclear,unclear,No abstract
+pmid:27733642,unclear,positive,Antagonist abrogated induced toxicity
+pmid:29674286,unclear,unclear,Longitudinal biomarker
+pmid:25873870,unclear,unclear,Model characterization
+pmid:27146904,unclear,unclear,Timing assessment
+pmid:29086414,unclear,unclear,Review
+pmid:33400024,unclear,unclear,Review
+pmid:31431404,unclear,unclear,Postoperative risk association
+pmid:32707163,unclear,unclear,Cross-sectional fluency
+pmid:33155508,unclear,unclear,Cross-sectional stepping task
+pmid:31085292,unclear,unclear,Variant associations
+pmid:25697393,unclear,positive,Combination reversed motor deficit in rats
+pmid:31275225,unclear,unclear,Prevalence study
+pmid:28442303,negative,negative,No between-group efficacy difference
+pmid:27277809,unclear,positive,Blocked dopaminergic neurodegeneration in model
+pmid:26363496,unclear,unclear,Mutation model characterization
+pmid:33249171,unclear,positive,Restored function in rat model
+pmid:30746398,unclear,unclear,No abstract
+pmid:27977464,unclear,unclear,Walking test validation
+pmid:33307166,unclear,unclear,Overview
+NCT06285643,likely_eligible,check_with_team,Stable medication and levodopa responsiveness
+NCT00434304,likely_eligible,check_with_team,Prior drug exposure duration unknown
+NCT01007864,likely_eligible,check_with_team,Medication stability and sleepiness requirement
+NCT04174573,likely_eligible,check_with_team,Cognitive threshold
+NCT05025254,likely_eligible,likely_eligible,Broad PD inclusion; no additional profiled gate
+NCT02973698,likely_eligible,check_with_team,Swallowing disorder required
+NCT03073044,check_with_team,check_with_team,Neuroimaging and cognitive screening
+NCT03716258,likely_excluded,likely_excluded,Levodopa conflicts with untreated requirement
+NCT05268887,likely_eligible,check_with_team,Cognitive score and stable dose
+NCT03384797,likely_eligible,check_with_team,Must attend named clinical center
+NCT00029809,likely_eligible,check_with_team,Ambulatory and local exercise commitment
+NCT00986414,likely_eligible,check_with_team,Dyskinesia duration unknown
+NCT02184546,likely_eligible,check_with_team,Procedure must already be scheduled
+NCT07213856,likely_excluded,check_with_team,Stage above two excluded; constipation required
+NCT02038608,likely_eligible,check_with_team,Dopamine response and cognitive threshold
+NCT02216435,likely_eligible,check_with_team,Awake surgery and unaided vision required
+NCT03329833,likely_eligible,check_with_team,Mobility and activity limits
+NCT02418598,likely_excluded,check_with_team,Stage IV specifically OFF; profile does not specify medication state
+NCT06803212,likely_excluded,check_with_team,Stage 1–3 satisfied; cognitive and sensory screening
+NCT02701647,likely_eligible,check_with_team,Independent walking and stable treatment
