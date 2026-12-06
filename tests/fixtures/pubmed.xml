@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>111</PMID>
+<Article><Journal><JournalIssue><PubDate><Year>2024</Year></PubDate></JournalIssue><Title>Mov Disord</Title></Journal>
+<ArticleTitle>LRRK2 kinase in <i>genetic PD</i> patients</ArticleTitle>
+<Abstract><AbstractText Label="BACKGROUND">LRRK2 variants and microglial activation.</AbstractText></Abstract>
+<AuthorList><Author><LastName>Doe</LastName><Initials>J</Initials></Author></AuthorList>
+<PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList></Article>
+<MeshHeadingList><MeshHeading><DescriptorName>Parkinson Disease</DescriptorName></MeshHeading></MeshHeadingList>
+</MedlineCitation><PubmedData><ArticleIdList><ArticleId IdType="doi">10.1/ABC</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle></PubmedArticleSet>

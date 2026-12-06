@@ -1,0 +1,70 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT00000001",
+      "briefTitle": "Ambroxol in Parkinson disease"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-01-01"
+      }
+    },
+    "designModule": {
+      "phases": [
+        "PHASE2"
+      ],
+      "studyType": "INTERVENTIONAL"
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Parkinson Disease"
+      ]
+    },
+    "armsInterventionsModule": {
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Ambroxol"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n* Diagnosis of Parkinson disease\n* Age 30-80\n\nExclusion Criteria:\n* Dementia",
+      "minimumAge": "30 Years",
+      "maximumAge": "80 Years",
+      "sex": "ALL"
+    },
+    "contactsLocationsModule": {
+      "centralContacts": [
+        {
+          "name": "Study Coordinator",
+          "email": "study@example.org",
+          "phone": "555-0100"
+        }
+      ],
+      "locations": [
+        {
+          "facility": "Far Clinic",
+          "city": "Tokyo",
+          "country": "Japan",
+          "status": "RECRUITING",
+          "geoPoint": {
+            "lat": 35.68,
+            "lon": 139.69
+          }
+        },
+        {
+          "facility": "Near Clinic",
+          "city": "Boston",
+          "country": "United States",
+          "status": "RECRUITING",
+          "geoPoint": {
+            "lat": 42.36,
+            "lon": -71.06
+          }
+        }
+      ]
+    }
+  }
+}
