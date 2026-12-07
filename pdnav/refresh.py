@@ -98,8 +98,8 @@ def refresh(store, now=None, notifier=None):
             alerts.set_value(store, "taxonomy_signature", taxonomy)
             alerts.set_value(store, "profile_signature", profile)
             store.commit()
-            grades = [g.summary() for g in analysis.rank_mechanisms(store)]
-            alerts.research(store, grades, now)
+            stages = [g.summary() for g in analysis.rank_mechanisms(store)]
+            alerts.research(store, stages, now)
             errors.extend(alerts.update_missing_watches(store))
             alerts.observe(store, now=now)
             export(store)

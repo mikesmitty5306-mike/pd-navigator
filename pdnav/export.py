@@ -1,4 +1,4 @@
-"""Bounded portable snapshot. Profile values are only added to local Flask responses."""
+"""Bounded portable snapshot. Matching happens in the browser in both editions."""
 
 import base64
 import gzip
@@ -8,7 +8,7 @@ import tempfile
 from functools import lru_cache
 from pathlib import Path
 
-from . import analysis, config, grading, mechanisms
+from . import analysis, config, grading
 from .places import ASSETS
 
 WEB = Path(__file__).parent / "web"
@@ -47,38 +47,18 @@ def public_trial(t, tags):
     )
 
 
-def compact_trial(t, tags):
-    row = public_trial(t, dict.fromkeys(tags, []))
-    for key in ("criteria", "summary", "contacts", "ageText"):
-        row.pop(key)
-    row["fit"] = t.fit
-    row["sites"] = [{k: site.get(k) for k in ("country", "lat", "lon", "status")} for site in t.locations]
-    return row
-
-
 def snapshot(store, private=False):
     scores = analysis.rank_mechanisms(store)
-    grades = [g.summary() for g in scores]
+    research = [g.summary() for g in scores]
     tags = store.all_tags("trial")
     trials = list(store.iter_trials())
-    p = config.profile() if private else {}
-    has_profile = private and any(
-        config.known(p.get(k))
-        for k in ("age", "sex", "diagnosis_year", "hoehn_yahr", "dbs", "on_levodopa", "motor_fluctuations")
-    )
-    has_profile = has_profile or private and any(config.known(v) for v in p.get("genetics", []))
-    for t in trials:
-        if has_profile:
-            t.fit, t.fit_reasons = mechanisms.trial_fit(t, p)
-        else:
-            t.fit = "check_with_team"
-    top = analysis.rank_trials(trials, tags, grades, False, include_fit=private)
+    top = analysis.rank_trials(trials, tags, research, False, include_fit=False)
     ranking = {r["id"]: r["score"] for r in top}
     trials.sort(key=lambda t: (t.status != "RECRUITING", -ranking.get(t.nct_id, 0), t.nct_id))
     ids = set()
-    for score, g in zip(scores, grades, strict=True):
+    for score, g in zip(scores, research, strict=True):
         papers = []
-        graded_ids = json.dumps(
+        counted_ids = json.dumps(
             [uid for uid, result in score.paper_dispositions.items() if result in grading.DIRECTIONS]
         )
         for kind in ("clinical", "lab"):
@@ -87,11 +67,18 @@ def snapshot(store, private=False):
                 WHERE item_type='article' AND mechanism_id=? AND kind=?
                 ORDER BY (uid IN (SELECT value FROM json_each(?))) DESC,
                     (outcome!='unclear') DESC,year DESC,cited_by DESC,uid LIMIT ?""",
-                (g["id"], kind, graded_ids, TOP_PAPERS),
+                (g["id"], kind, counted_ids, TOP_PAPERS),
             )
             for uid, matches in rows:
                 a = store.get_article(uid)
                 disposition = score.paper_dispositions.get(uid, a.outcome)
+                quote = a.outcome_text
+                if g["kind"] == "symptomatic" and disposition in grading.DIRECTIONS:
+                    quote = " ".join(
+                        clause.strip()
+                        for clause in grading.CLAUSES.split(a.abstract or a.title)
+                        if grading.symptom_directions(clause)
+                    )
                 papers.append(
                     dict(
                         title=a.title,
@@ -99,9 +86,9 @@ def snapshot(store, private=False):
                         year=a.year,
                         kind=kind,
                         outcome=a.outcome,
-                        gradedOutcome=disposition if disposition in grading.DIRECTIONS else None,
+                        countedOutcome=disposition if disposition in grading.DIRECTIONS else None,
                         disposition=disposition,
-                        quote=a.outcome_text,
+                        quote=quote,
                         tags=json.loads(matches),
                         preprint=a.is_preprint,
                     )
@@ -134,14 +121,9 @@ def snapshot(store, private=False):
         for r in store.recent_runs(6, sources_only=True)
     ]
     data = dict(
-        grades=grades,
+        research=research,
         top=[r for r in top if private or r["id"] in ids],
-        trials=[
-            compact_trial(t, tags.get(t.nct_id, []))
-            if private
-            else public_trial(t, store.tags_for("trial", t.nct_id))
-            for t in selected
-        ],
+        trials=[public_trial(t, store.tags_for("trial", t.nct_id)) for t in selected],
         stats=store.stats(),
         years=[
             list(r)
@@ -161,12 +143,6 @@ def snapshot(store, private=False):
             else []
         ),
     )
-    if private:
-        data["defaults"] = {
-            k: p[k]
-            for k in ("home_city", "max_distance", "distance_unit", "age", "sex")
-            if config.known(p.get(k))
-        }
     return data
 
 
@@ -192,15 +168,15 @@ def render(store, private=False):
     template = (
         (WEB / "templates/navigator.html")
         .read_text()
-        .replace("<!--DETAILS_SCREEN-->", "" if private else (WEB / "templates/details.html").read_text())
-        .replace("<!--DETAILS_TAB-->", "" if private else '<a href="#details">My details</a>')
+        .replace("<!--DETAILS_SCREEN-->", (WEB / "templates/details.html").read_text())
+        .replace("<!--SYMPTOM_TREATMENTS-->", (WEB / "templates/symptom_treatments.html").read_text())
         .replace("/*STYLES*/", css)
         .replace("/*FIT*/", (WEB / "static/fit.js").read_text())
         .replace("/*SCRIPT*/", (WEB / "static/navigator.js").read_text())
     )
     while True:
-        body = {k: v for k, v in data.items() if k not in ("trials", "grades")}
-        body.update(places=places, countries=countries, records=packed(data["trials"]), grades=data["grades"])
+        body = {k: v for k, v in data.items() if k != "trials"}
+        body.update(places=places, countries=countries, records=packed(data["trials"]))
         html = template.replace(
             "<!--SNAPSHOT-->",
             json.dumps(body, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),

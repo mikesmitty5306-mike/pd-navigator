@@ -1,10 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>{{ m.name }}</h1><p>{{ m.description }}</p>
-<section class="stats"><div><strong>{{ grade.grade }}</strong><span>Success grade · {{ grade.success }}/100{% if grade.limited %} · Limited evidence{% endif %}</span></div><div><strong>{{ grade.clinSupport }}</strong><span>Clinical support</span><p>{{ grade.clinicalExplanation }}</p></div><div><strong>{{ grade.preSupport }}</strong><span>Lab support</span><p>{{ grade.labExplanation }}</p></div><div><strong>{{ grade.trialRecord.score }}</strong><span>Trial record</span><p>{{ grade.trialExplanation }}</p></div></section>
-<p>Publication momentum {{ grade.momentum or 'unavailable' }}</p>
-{% for stop in grade.trialRecord.stopped %}<p><a href="/trials/{{ stop.id }}">{{ stop.id }}</a> · {{ stop.reason }}</p>{% endfor %}
+<h1>{{ m.name }}</h1>
+{% if research.stage %}<p><strong>{{ research.stage }}</strong>: {{ research.stageReason }}</p>{% endif %}
+<p>{{ research.trialRecord.active }} active trial{{ '' if research.trialRecord.active == 1 else 's' }} counted in the evidence score · Furthest phase: {{ research.furthestPhase }}</p>
+<p>Research momentum: {{ research.momentumText }}</p><p>{{ m.description }}</p>
+<details><summary>How this is measured</summary>
+{% if research.stage %}<p>{{ 'Symptom benefit' if m.kind == 'symptomatic' else 'Research' }} score: {{ research.success }}/100{% if research.limited %} · Fewer than three human findings counted{% endif %}</p>{% endif %}
+<p>Human findings supply half the score. Lab findings and trial progress each supply a quarter.</p>
+<p>{{ research.clinicalExplanation }}</p><p>{{ research.labExplanation }}</p><p>{{ research.trialExplanation }}</p>
+{% for stop in research.trialRecord.stopped %}<p><a href="/trials/{{ stop.id }}">{{ stop.id }}</a> · {{ stop.reason|reader_text }}</p>{% endfor %}
+</details>
+{% if m.kind == 'symptomatic' %}{% include "symptom_treatments.html" %}{% endif %}
 <h2>Reading list</h2><p><a href="/articles?mechanism={{ m.id }}&kind=clinical">All human papers</a> · <a href="/articles?mechanism={{ m.id }}&kind=lab">All lab papers</a></p>
-{% for heading,items in [('Matches my profile',matched),('Recent research',recent)] %}<h3>{{ heading }}</h3><ul>{% for a in items %}<li><a href="{{ a.url }}">{{ a.title }}</a> · {{ a.year }} · {{ a.outcome }}</li>{% else %}<li>No records.</li>{% endfor %}</ul>{% endfor %}
-<h2>Related studies</h2><ul>{% for t in trials %}<li><a href="/trials/{{ t.nct_id }}">{{ t.title }}</a> · {{ t.phase_label }} · {{ t.status_label }} · {{ "Counted in trial record" if t.nct_id in counted_trials else "Reading only" }}</li>{% endfor %}</ul>
+{% for heading,items in [('Matches my profile',matched),('Recent research',recent)] %}<h3>{{ heading }}</h3><ul>{% for a in items %}<li><a href="{{ a.url }}">{{ a.title|reader_text("Read the original study title") }}</a> · {{ a.year }} · {{ a.outcome }}</li>{% else %}<li>No records.</li>{% endfor %}</ul>{% endfor %}
+<h2>Related studies</h2><ul>{% for t in trials %}<li><a href="/trials/{{ t.nct_id }}">{{ t.title|reader_text(t.nct_id) }}</a> · {{ t.phase_label }} · {{ t.status_label }} · {{ "Counted in trial record" if t.nct_id in counted_trials else "Reading only" }}</li>{% endfor %}</ul>
 {% endblock %}

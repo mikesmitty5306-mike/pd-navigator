@@ -225,7 +225,25 @@ def observe(store, profile=None, now=None):
     store.commit()
 
 
-def research(store, grades, now):
+# Stored digests and baselines from earlier versions use single-letter stages.
+LEGACY_STAGES = {
+    "A": analysis.ENCOURAGING,
+    "B": analysis.TESTING_IN_PEOPLE,
+    "C": analysis.EARLY_HUMAN,
+    "D": analysis.EARLY_RESEARCH,
+    "n/a": None,
+}
+
+
+def digest_text(body):
+    match = re.fullmatch(r"(.+) · ([A-D]) → ([A-D]) · (.+)/#grades", body)
+    if match:
+        name, previous, current, url = match.groups()
+        return f"{name} · {LEGACY_STAGES[previous]} → {LEGACY_STAGES[current]} · {url}/#research"
+    return body
+
+
+def research(store, mechanisms, now):
     stamp = now.isoformat()
     since = setting(store, "research_since")
     if not since:
@@ -246,19 +264,28 @@ def research(store, grades, now):
                 "INSERT OR IGNORE INTO digest_items(id,body,created) VALUES (?,?,?)",
                 ("article:" + uid, a.title + " · " + (a.url or ""), stamp),
             )
-    old = json.loads(setting(store, "grade_baseline", "{}"))
-    current = {g["id"]: g["grade"] for g in grades}
-    for g in grades:
-        if g["id"] in old and old[g["id"]] != g["grade"]:
+    baseline = setting(store, "stage_baseline")
+    old = (
+        json.loads(baseline)
+        if baseline
+        else {
+            mid: LEGACY_STAGES[value]
+            for mid, value in json.loads(setting(store, "grade_baseline", "{}")).items()
+            if value in LEGACY_STAGES
+        }
+    )
+    current = {g["id"]: g["stage"] for g in mechanisms}
+    for g in mechanisms:
+        if g["id"] in old and old[g["id"]] != g["stage"]:
             store.conn.execute(
                 "INSERT OR IGNORE INTO digest_items(id,body,created) VALUES (?,?,?)",
                 (
-                    fingerprint([g["id"], old[g["id"]], g["grade"], stamp]),
-                    f"{g['name']} · {old[g['id']]} → {g['grade']} · {app_url()}/#grades",
+                    fingerprint([g["id"], old[g["id"]], g["stage"], stamp]),
+                    f"{g['name']} · {old[g['id']]} → {g['stage']} · {app_url()}/#research",
                     stamp,
                 ),
             )
-    set_value(store, "grade_baseline", json.dumps(current))
+    set_value(store, "stage_baseline", json.dumps(current))
     set_value(
         store,
         "research_since",
@@ -343,9 +370,7 @@ def event_message(row):
         stop = analysis.adverse_stop(d["stopped"])
         if stop:
             reason += f" ({stop})"
-    return (
-        f"{short}{nct} · {reason}\n{app_url()}/trials/{nct}\nhttps://clinicaltrials.gov/study/{nct}"
-    )
+    return f"{short}{nct} · {reason}\n{app_url()}/trials/{nct}\nhttps://clinicaltrials.gov/study/{nct}"
 
 
 def deliver(store, profile=None, now=None, notifier=None, digest_notifier=None):
@@ -417,7 +442,9 @@ def deliver(store, profile=None, now=None, notifier=None, digest_notifier=None):
         ("digest_items", r) for r in store.conn.execute("SELECT * FROM digest_items WHERE state='queued'")
     ]
     if batch:
-        lines = [event_message(r) if table == "trial_events" else r["body"] for table, r in batch]
+        lines = [
+            event_message(r) if table == "trial_events" else digest_text(r["body"]) for table, r in batch
+        ]
         message = "\n\n".join(lines)
         if digest.name != "email":
             message = (

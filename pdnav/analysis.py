@@ -159,8 +159,15 @@ def enrollment_info(
     }
 
 
+EARLY_RESEARCH = "Early research"
+EARLY_HUMAN = "Early human testing"
+TESTING_IN_PEOPLE = "Being tested in people"
+ENCOURAGING = "Encouraging human results"
+STAGE_ACTIVE_STATUSES = {"RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING"}
+
+
 @dataclass
-class Grade:
+class MechanismScore:
     mechanism: mech.Mechanism
     clinical: Counter = field(default_factory=Counter)
     lab: Counter = field(default_factory=Counter)
@@ -171,6 +178,8 @@ class Grade:
     stopped: list = field(default_factory=list)
     recent: int = 0
     prior: int = 0
+    active_phase1: int = 0
+    active_phase2_3: int = 0
 
     @staticmethod
     def support(counts):
@@ -184,7 +193,7 @@ class Grade:
         n = sum(counts[k] for k in grading.DIRECTIONS)
         results = "result" if n == 1 else "results"
         why = (
-            "no graded results"
+            "no results counted"
             if not n
             else "few results, so pulled toward neutral"
             if n < 10
@@ -195,6 +204,23 @@ class Grade:
             f"{counts['mixed']} mixed {kind} {results} → {score:g} (40 is neutral, {why})."
         )
 
+    def research_stage(self, score):
+        if self.mechanism.kind == "biomarker":
+            return None, None
+        if score >= 65:
+            return ENCOURAGING, "the evidence score reached the 65-point threshold."
+        if self.active_phase2_3:
+            n = self.active_phase2_3
+            return TESTING_IN_PEOPLE, f"{n} active phase 2–3 {'trial' if n == 1 else 'trials'}."
+        if score >= 55:
+            return TESTING_IN_PEOPLE, "the evidence score reached the 55-point threshold."
+        if self.active_phase1:
+            n = self.active_phase1
+            return EARLY_HUMAN, f"{n} active phase 1 {'trial' if n == 1 else 'trials'}."
+        if score >= 45:
+            return EARLY_HUMAN, "the evidence score reached the 45-point threshold."
+        return EARLY_RESEARCH, "the evidence score is below 45."
+
     def summary(self):
         c, p = self.support(self.clinical), self.support(self.lab)
         stops = len(self.stopped)
@@ -202,12 +228,26 @@ class Grade:
         score = round(0.5 * c + 0.25 * p + 0.25 * t, 2)
         n = sum(self.clinical.values()) + sum(self.lab.values())
         limited = sum(self.clinical[k] for k in grading.DIRECTIONS) < 3
-        grade = "C" if score >= 45 else "D"
-        if self.mechanism.kind == "biomarker":
-            grade = "n/a"
-        elif not limited and score >= 55:
-            grade = "A" if score >= 65 else "B"
+        stage, reason = self.research_stage(score)
         total = len(self.trial_ids)
+        furthest = (
+            "Early phase 1"
+            if self.phase == 0.5
+            else f"Phase {self.phase:g}"
+            if self.phase
+            else "No numbered phase reported"
+        )
+        momentum = round(self.recent / self.prior, 2) if self.prior else None
+        if momentum is None:
+            momentum_text = "No papers in the earlier three years to compare with."
+        else:
+            change = round(100 * (momentum - 1))
+            trend = (
+                f"{abs(change)}% {'more' if change > 0 else 'fewer'} papers"
+                if change
+                else "About the same number of papers"
+            )
+            momentum_text = f"{trend} in the latest three calendar years compared with the three before."
         phase = f"highest phase {self.phase:g}" if self.phase else "no numbered phase"
         trial_line = (
             f"{total} matching interventional {'trial' if total == 1 else 'trials'}, "
@@ -224,15 +264,18 @@ class Grade:
             preSupport=round(p, 2),
             trialRecord=dict(score=t, phase=self.phase, active=self.active, stopped=self.stopped),
             success=score,
-            grade=grade,
-            limited=limited and grade != "n/a",
+            stage=stage,
+            stageReason=reason,
+            limited=limited and stage is not None,
             clinicalExplanation=self.support_line(self.clinical, "human", round(c, 2)),
             labExplanation=self.support_line(self.lab, "lab", round(p, 2)),
             trialExplanation=trial_line,
             articles=n,
             clinical=dict(self.clinical),
             lab=dict(self.lab),
-            momentum=round(self.recent / self.prior, 2) if self.prior else None,
+            momentum=momentum,
+            momentumText=momentum_text,
+            furthestPhase=furthest,
             trials=len(self.trial_ids),
         )
 
@@ -258,7 +301,7 @@ def adverse_stop(reason):
 
 
 def rank_mechanisms(store: Store, today=None, kinds=None):
-    scores = {m.id: Grade(m) for m in mech.TAXONOMY}
+    scores = {m.id: MechanismScore(m) for m in mech.TAXONOMY}
     y = (today or date.today()).year
     rows = store.conn.execute(
         """SELECT mechanism_id,kind,outcome,count(*) n,
@@ -272,20 +315,39 @@ def rank_mechanisms(store: Store, today=None, kinds=None):
             getattr(s, kind)[outcome] += n
         s.recent += recent or 0
         s.prior += prior or 0
-    # Only directional papers need attribution. Group their topic tags so an
-    # ambiguous result in a multi-intervention paper is evaluated just once.
+    # Older records can contain a symptom finding even if their general outcome
+    # was unclear. Evaluate all topic tags together to distinguish the study arms.
     rows = store.conn.execute("""
-        SELECT title, abstract, outcome, kind, uid, group_concat(mechanism_id)
+        SELECT title, abstract, outcome, kind, uid, group_concat(mechanism_id), evidence
         FROM tags JOIN articles INDEXED BY idx_outcome_facts ON uid=item_id WHERE item_type='article'
-        AND outcome IN ('positive','negative','mixed') GROUP BY uid
+        AND (outcome IN ('positive','negative','mixed') OR (
+            evidence IN ('clinical','animal','in_vitro') AND uid IN
+            (SELECT item_id FROM tags WHERE item_type='article' AND mechanism_id='symptomatic')))
+        GROUP BY uid
     """)
-    for title, abstract, outcome, kind, uid, topics in rows:
-        for mid, disposition in grading.paper_results(title, abstract, outcome, topics.split(",")).items():
+    for title, abstract, outcome, kind, uid, topics, evidence in rows:
+        for mid, disposition in grading.paper_results(
+            title, abstract, outcome, topics.split(","), evidence
+        ).items():
             s = scores[mid]
-            getattr(s, kind)[disposition] += 1
+            counts = getattr(s, kind)
+            if outcome not in grading.DIRECTIONS:
+                if disposition == outcome:
+                    continue
+                counts[outcome] -= 1
+                if not counts[outcome]:
+                    del counts[outcome]
+            counts[disposition] += 1
             s.paper_dispositions[uid] = disposition
     tags = store.all_tags("trial")
+    disease_mechanisms = [m.id for m in mech.TAXONOMY if m.kind == "mechanism"]
     for t in store.iter_trials():
+        if t.status in STAGE_ACTIVE_STATUSES and t.max_phase in (1, 2, 3):
+            for mid in grading.intervention_mechanisms(t, disease_mechanisms):
+                if t.max_phase == 1:
+                    scores[mid].active_phase1 += 1
+                else:
+                    scores[mid].active_phase2_3 += 1
         for mid in grading.trial_mechanisms(t, tags.get(t.nct_id, [])):
             s = scores[mid]
             s.trial_ids.append(t.nct_id)
@@ -300,8 +362,8 @@ def rank_mechanisms(store: Store, today=None, kinds=None):
     )
 
 
-def rank_trials(trials, tags, grades, open_to_me=True, *, include_fit=True):
-    lookup = {g["id"]: g for g in grades}
+def rank_trials(trials, tags, research, open_to_me=True, *, include_fit=True):
+    lookup = {g["id"]: g for g in research}
     result = []
     for t in trials:
         if (
@@ -313,7 +375,7 @@ def rank_trials(trials, tags, grades, open_to_me=True, *, include_fit=True):
         if open_to_me and t.fit == "likely_excluded":
             continue
         mids = tags.get(t.nct_id, [])
-        values = [lookup[m]["success"] for m in mids if m in lookup and lookup[m]["grade"] != "n/a"]
+        values = [lookup[m]["success"] for m in mids if m in lookup and lookup[m]["stage"] is not None]
         design = (
             int(t.design.get("allocation") == "RANDOMIZED")
             + int(

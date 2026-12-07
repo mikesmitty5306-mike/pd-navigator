@@ -1,56 +1,56 @@
 {
   "evidence": {
-    "animal": 24119,
-    "clinical": 9437,
-    "human_observational": 52745,
+    "animal": 24120,
+    "clinical": 9438,
+    "human_observational": 52743,
     "in_vitro": 5168,
     "other": 31953,
     "postmortem": 2002,
-    "review": 40860
+    "review": 40857
   },
   "funnel": {
-    "Europe PMC": 146217,
-    "In both (counted once)": 144255,
+    "Europe PMC": 146215,
+    "In both (counted once)": 144254,
     "Parkinson's studies kept (after filtering)": 4162,
-    "PubMed": 164322,
+    "PubMed": 164320,
     "Studies found": 5107
   },
-  "grades": [
+  "research": [
     {
       "articles": 35042,
-      "clinSupport": 35.16,
+      "clinSupport": 85.71,
       "clinical": {
-        "healthy volunteers": 11,
-        "negative": 58,
-        "positive": 31,
-        "reading only": 697,
+        "healthy volunteers": 12,
+        "negative": 3,
+        "positive": 23,
+        "reading only": 772,
         "safety": 333,
-        "unclear": 29152
+        "unclear": 29139
       },
-      "clinicalExplanation": "31 positive, 58 negative, 0 mixed human results → 35.16 (40 is neutral, full weight).",
-      "description": "Medicines, devices and rehabilitation for symptoms.",
-      "grade": "C",
+      "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
+      "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
+      "furthestPhase": "Phase 4",
       "id": "symptomatic",
       "kind": "symptomatic",
       "lab": {
-        "negative": 14,
-        "positive": 35,
-        "reading only": 489,
+        "positive": 14,
+        "reading only": 530,
         "safety": 27,
-        "unclear": 4195
+        "unclear": 4189
       },
-      "labExplanation": "35 positive, 14 negative, 0 mixed lab results → 70.59 (40 is neutral, full weight).",
+      "labExplanation": "14 positive, 0 negative, 0 mixed lab results → 93.75 (40 is neutral, full weight).",
       "limited": false,
       "momentum": 1.17,
-      "name": "Symptomatic, device & rehabilitation",
+      "momentumText": "17% more papers in the latest three calendar years compared with the three before.",
+      "name": "Research on symptom relief",
       "papers": [
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
-          "quote": "The change from baseline to week 26 in the MDS-UPDRS parts II and III combined score was significantly improved in participants treated with both the 5-mg dose of tavapadon (9.7-point decrease vs 1.8-point increase with placebo; treatment difference, -11.5 points; 95% CI, -13.8 to -9.2; P < .001; d = 1.14) and 15-mg dose of tavapadon (10.2-point decrease vs 1.8-point increase with placebo; treatment difference, -12.1 points; 95% CI, -14.4 to -9.8; P < .001; d = 1.20). CONCLUSIONS AND RELEVANCE: In the TEMPO-1 randomized clinical trial, tavapadon improved motor function in participants with early PD and was well tolerated with a favorable safety profile.",
+          "quote": "CONCLUSIONS AND RELEVANCE: In the TEMPO-1 randomized clinical trial, tavapadon improved motor function in participants with early PD and was well tolerated with a favorable safety profile.",
           "tags": [
             "Tavapadon",
             "tavapadon",
@@ -61,136 +61,95 @@
           "year": 2026
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
-          "quote": "Both PSA-DBS and STN-DBS significantly reduced the MDS UPDRS-III tremor subscore (baseline, 17.5 [3.3]; PSA, 4.5 [2.8]; STN, 8.0 [5.3]; P < 0.001 for both).",
+          "quote": "RESULTS: Seven days of treatment with buspirone/zolmitriptan added to levodopa significantly reduced dyskinesia as assessed by Abnormal Involuntary Movement Scale scores versus placebo (mean treatment effect vs. CONCLUSIONS: In this proof-of-concept study, addition of buspirone/zolmitriptan to the patients' PD medication regimen significantly reduced dyskinesia severity without worsening motor function.",
           "tags": [
-            "Deep Brain Stimulation",
-            "deep brain stimulation",
-            "DBS",
-            "Deep brain stimulation"
+            "levodopa",
+            "Levodopa"
           ],
-          "title": "Deep Brain Stimulation of the Posterior Subthalamic Area and the Subthalamic Nucleus in Tremor-Dominant Parkinson's Disease: A Randomized, Crossover Trial.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42178793/",
-          "year": 2026
+          "title": "Buspirone and Zolmitriptan Combination for Dyskinesia: A Randomized, Controlled, Crossover Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38314643/",
+          "year": 2024
         },
         {
-          "disposition": "negative",
-          "gradedOutcome": "negative",
-          "kind": "clinical",
-          "outcome": "negative",
-          "preprint": false,
-          "quote": "The primary outcome was a change in Hamilton Depression Rating Scale (HDRS) score at 6 months, with response defined as ≥50% reduction in HDRS-17 scores.ResultsWhile all groups showed improvement at 3 and 6 months, no significant differences were found among them.",
-          "tags": [
-            "Deep Brain Stimulation",
-            "deep brain stimulation",
-            "DBS"
-          ],
-          "title": "Deep Brain Stimulation to the Subgenual Cingulate Gyrus for Treatment-Resistant Depression: A Randomized Controlled Trial and 2-Year Long-Term Follow-Up: Stimulation cérébrale profonde du gyrus cingulaire subgénual pour traiter la dépression résistante au traitement : Essai contrôlé à répartition aléatoire et suivi à long terme sur deux ans.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41171999/",
-          "year": 2026
-        },
-        {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "clinical",
-          "outcome": "mixed",
+          "outcome": "positive",
           "preprint": false,
-          "quote": "While HRpeak showed no significant difference ( P = 0.071). EG-based aerobic exercise significantly improved pulmonary function, aerobic capacity, and perceived dyspnea in individuals with PD.",
+          "quote": "INTERPRETATION: Foslevodopa-foscarbidopa improved motor fluctuations, with benefits in both on time without troublesome dyskinesia and off time.",
           "tags": [
-            "Exercise",
-            "exercise"
+            "foslevodopa",
+            "foscarbidopa",
+            "Levodopa",
+            "levodopa",
+            "Foslevodopa",
+            "Dopamine Agonists"
           ],
-          "title": "Effects of Virtual Reality Based Aerobic Exercise on Pulmonary Function and Cardiopulmonary Fitness in Parkinson's Disease: A Pilot Randomized Controlled Trial.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42928476/",
-          "year": 2026
+          "title": "Safety and efficacy of continuous subcutaneous foslevodopa-foscarbidopa in patients with advanced Parkinson's disease: a randomised, double-blind, active-controlled, phase 3 trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36402160/",
+          "year": 2022
         },
         {
-          "disposition": "negative",
-          "gradedOutcome": "negative",
+          "countedOutcome": "positive",
+          "disposition": "positive",
           "kind": "clinical",
-          "outcome": "negative",
+          "outcome": "positive",
           "preprint": false,
-          "quote": "There were no significant differences between the two groups in UPDRS after treatment (P > 0.05) by Man Whitney test.",
-          "tags": [
-            "levodopa"
-          ],
-          "title": "Randomized, double-blind, placebo-controlled pilot study of metformin as an adjunctive therapy in Parkinson's disease.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/40385486/",
-          "year": 2025
-        },
-        {
-          "disposition": "negative",
-          "gradedOutcome": "negative",
-          "kind": "clinical",
-          "outcome": "negative",
-          "preprint": false,
-          "quote": "RESULTS: Groups did not differ in change from baseline to end of study in Good ON-time.",
+          "quote": "CONCLUSIONS: Safinamide, as add-on therapy to levodopa, significantly reduced motor fluctuations and improved motor symptoms and quality of life of Chinese patients with idiopathic Parkinson's disease.",
           "tags": [
             "Levodopa",
             "levodopa"
           ],
-          "title": "Mesdopetam for the Treatment of Levodopa Induced Dyskinesia in Parkinson's Disease: A Randomized Phase 2b Trial.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/40008823/",
-          "year": 2025
+          "title": "The XINDI Study: A Randomized Phase III Clinical Trial Evaluating the Efficacy and Safety of Safinamide as Add-On Therapy to Levodopa in Chinese Patients with Parkinson's Disease with Motor Fluctuations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36346534/",
+          "year": 2022
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
-          "kind": "lab",
-          "outcome": "positive",
+          "kind": "clinical",
+          "outcome": "negative",
           "preprint": false,
-          "quote": "The results found that low-intensity treadmill exercise significantly improved motor coordination and cognitive performance, as evidenced by enhanced rotarod test scores and reduced escape latency in the Morris water maze, alongside partial preservation of dopaminergic neurons in the striatum and substantia nigra pars compacta as revealed by TH immunostaining.",
-          "tags": [
-            "Exercise",
-            "exercise"
-          ],
-          "title": "Therapeutic Effects of Low-Intensity Treadmill Exercise on Motor and Non-Motor Symptoms in a 6-Hydroxydopamine (OHDA) Rat Model of Parkinson's Disease via Gut-Brain Axis Modulation.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41528629/",
-          "year": 2026
-        },
-        {
-          "disposition": "positive",
-          "gradedOutcome": "positive",
-          "kind": "lab",
-          "outcome": "positive",
-          "preprint": false,
-          "quote": "Hty pretreatment significantly reduced immobility time, increased climbing time in the forced swim test, and diminished the number of ipsilateral rotations induced by apomorphine in rats treated with MPP+.",
-          "tags": [
-            "apomorphine",
-            "Apomorphine"
-          ],
-          "title": "Antidepressant-like effect of hydroxytyrosol in a 1-methyl-4-phenylpyridinium model of Parkinson's disease in rats.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41784840/",
-          "year": 2026
-        },
-        {
-          "disposition": "positive",
-          "gradedOutcome": "positive",
-          "kind": "lab",
-          "outcome": "positive",
-          "preprint": false,
-          "quote": "Results: SNr-DBS significantly improved ambulation and horizontal activity compared to the PD group (p < 0.05).",
+          "quote": "GPi DBS improved dyskinesia and motor fluctuations (P = 0.04) at one year.",
           "tags": [
             "Deep Brain Stimulation",
+            "Deep brain stimulation",
             "DBS",
-            "deep brain stimulation",
-            "Deep brain stimulation"
+            "deep brain stimulation"
           ],
-          "title": "Neuromodulatory Effects of Substantia Nigra Pars Reticulata Deep Brain Stimulation (SNr-DBS) in the 6-Hydroxydopamine Rat Model of Parkinson's Disease.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42075586/",
-          "year": 2026
+          "title": "Single-Trajectory Multiple-Target Deep Brain Stimulation for Parkinsonian Mobility and Cognition.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34806782/",
+          "year": 2022
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
+          "kind": "clinical",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "CONCLUSION: In this pooled analysis, istradefylline significantly improved OFF time and ON-WoTD relative to placebo and was well-tolerated.",
+          "tags": [
+            "Istradefylline",
+            "Levodopa",
+            "levodopa",
+            "istradefylline"
+          ],
+          "title": "Efficacy of Istradefylline, an Adenosine A2A Receptor Antagonist, as Adjunctive Therapy to Levodopa in Parkinson's Disease: A Pooled Analysis of 8 Phase 2b/3 Trials.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34486986/",
+          "year": 2021
+        },
+        {
+          "countedOutcome": "positive",
+          "disposition": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
-          "quote": "Levodopa improved motor deficits in the MPTP/probenecid model, while 6-shogaol co-administration preserved these benefits and additionally restored gastrointestinal motility, a non-motor feature unresponsive to levodopa alone.",
+          "quote": "Levodopa improved motor deficits in the MPTP/probenecid model",
           "tags": [
             "Levodopa",
             "levodopa"
@@ -200,8 +159,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -215,8 +174,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -231,10 +190,58 @@
           "title": "STN-DBS exerts neuroprotection and anti-inflammatory effects in a Parkinson's disease rat model.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42718453/",
           "year": 2026
+        },
+        {
+          "countedOutcome": "positive",
+          "disposition": "positive",
+          "kind": "lab",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "Our findings revealed that high-frequency STN-DBS improved motor function.",
+          "tags": [
+            "deep brain stimulation",
+            "DBS",
+            "Deep brain stimulation"
+          ],
+          "title": "Impact of subthalamic nucleus deep brain stimulation at different frequencies on neurogenesis in a rat model of Parkinson's disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38784548/",
+          "year": 2024
+        },
+        {
+          "countedOutcome": "positive",
+          "disposition": "positive",
+          "kind": "lab",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "RESULTS: We observed that, when compared with the non-exercise controls, five-week voluntary exercise alleviated and postponed the 6-OHDA-induced gait deficits, including a significantly improved walking speed, step/stride length, base of support and print length.",
+          "tags": [
+            "Exercise",
+            "exercise"
+          ],
+          "title": "Voluntary Physical Exercise Improves Subsequent Motor and Cognitive Impairments in a Rat Model of Parkinson's Disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29419747/",
+          "year": 2018
+        },
+        {
+          "countedOutcome": "positive",
+          "disposition": "positive",
+          "kind": "lab",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "Eight weeks of treadmill exercise improved motor deficits and reduced α-synuclein expression, a major causative factor of PD-like symptoms, in MPTP mice.",
+          "tags": [
+            "exercise",
+            "Exercise"
+          ],
+          "title": "Treadmill exercise produces neuroprotective effects in a murine model of Parkinson's disease by regulating the TLR2/MyD88/NF-κB signaling pathway.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28527958/",
+          "year": 2017
         }
       ],
-      "preSupport": 70.59,
-      "success": 51.23,
+      "preSupport": 93.75,
+      "stage": "Encouraging human results",
+      "stageReason": "the evidence score reached the 65-point threshold.",
+      "success": 82.29,
       "trialExplanation": "633 matching interventional trials, highest phase 4 (×20), 141 active (5 each, up to 4), 3 safety or futility stops (−12 each) → 64 on a 0–100 scale.",
       "trialRecord": {
         "active": 141,
@@ -266,9 +273,9 @@
         "safety": 5,
         "unclear": 1150
       },
-      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no graded results).",
-      "description": "Transplantation and dopaminergic cell replacement.",
-      "grade": "C",
+      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
+      "description": "Researchers are testing whether transplanted cells can replace cells that make dopamine, a chemical that helps control movement.",
+      "furthestPhase": "Phase 3",
       "id": "cell",
       "kind": "mechanism",
       "lab": {
@@ -280,11 +287,12 @@
       "labExplanation": "0 positive, 1 negative, 0 mixed lab result → 39.33 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
       "momentum": 1.32,
+      "momentumText": "32% more papers in the latest three calendar years compared with the three before.",
       "name": "Cell replacement",
       "papers": [
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -297,8 +305,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -311,8 +319,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -325,8 +333,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -339,8 +347,8 @@
           "year": 2024
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -354,8 +362,8 @@
           "year": 2024
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -368,8 +376,8 @@
           "year": 2021
         },
         {
+          "countedOutcome": "negative",
           "disposition": "negative",
-          "gradedOutcome": "negative",
           "kind": "lab",
           "outcome": "negative",
           "preprint": false,
@@ -384,8 +392,8 @@
           "year": 2013
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "negative",
           "preprint": false,
@@ -399,8 +407,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "negative",
           "preprint": false,
@@ -413,8 +421,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -427,8 +435,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -441,8 +449,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -456,6 +464,8 @@
         }
       ],
       "preSupport": 39.33,
+      "stage": "Being tested in people",
+      "stageReason": "4 active phase 2–3 trials.",
       "success": 49.83,
       "trialExplanation": "6 matching interventional trials, highest phase 3 (×20), 6 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 80 on a 0–100 scale.",
       "trialRecord": {
@@ -477,22 +487,23 @@
         "unclear": 210
       },
       "clinicalExplanation": "0 positive, 1 negative, 0 mixed human result → 39.33 (40 is neutral, few results, so pulled toward neutral).",
-      "description": "Antibodies and vaccines targeting α-synuclein.",
-      "grade": "C",
+      "description": "These studies use antibodies or vaccines to help the immune system recognise a protein called alpha-synuclein.",
+      "furthestPhase": "Phase 3",
       "id": "asyn_immunity",
       "kind": "mechanism",
       "lab": {
         "reading only": 5,
         "unclear": 99
       },
-      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no graded results).",
+      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
       "momentum": 1.09,
+      "momentumText": "9% more papers in the latest three calendar years compared with the three before.",
       "name": "α-Synuclein immunotherapy",
       "papers": [
         {
+          "countedOutcome": "negative",
           "disposition": "negative",
-          "gradedOutcome": "negative",
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -506,8 +517,8 @@
           "year": 2022
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -521,8 +532,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -535,8 +546,8 @@
           "year": 2024
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -551,8 +562,8 @@
           "year": 2024
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -566,8 +577,8 @@
           "year": 2024
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -582,8 +593,8 @@
           "year": 2022
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "negative",
           "preprint": false,
@@ -597,8 +608,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "negative",
           "preprint": false,
@@ -611,8 +622,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -625,8 +636,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -639,8 +650,8 @@
           "year": 2019
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -655,8 +666,8 @@
           "year": 2014
         },
         {
+          "countedOutcome": null,
           "disposition": "unclear",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "unclear",
           "preprint": false,
@@ -671,6 +682,8 @@
         }
       ],
       "preSupport": 40.0,
+      "stage": "Being tested in people",
+      "stageReason": "5 active phase 2–3 trials.",
       "success": 49.67,
       "trialExplanation": "8 matching interventional trials, highest phase 3 (×20), 5 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 80 on a 0–100 scale.",
       "trialRecord": {
@@ -690,9 +703,9 @@
         "safety": 1,
         "unclear": 2673
       },
-      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no graded results).",
-      "description": "Inhibiting LRRK2 activity or lowering its expression.",
-      "grade": "C",
+      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
+      "description": "Researchers are testing whether reducing the amount or activity of a protein called LRRK2 can help people with Parkinson’s.",
+      "furthestPhase": "Phase 3",
       "id": "lrrk2",
       "kind": "mechanism",
       "lab": {
@@ -704,11 +717,12 @@
       "labExplanation": "4 positive, 0 negative, 0 mixed lab results → 57.33 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
       "momentum": 1.22,
+      "momentumText": "22% more papers in the latest three calendar years compared with the three before.",
       "name": "LRRK2 kinase / LRRK2 lowering",
       "papers": [
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -721,8 +735,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -739,8 +753,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -754,8 +768,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -768,8 +782,8 @@
           "year": 2018
         },
         {
+          "countedOutcome": null,
           "disposition": "unclear",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "unclear",
           "preprint": false,
@@ -784,8 +798,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "unclear",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "unclear",
           "preprint": false,
@@ -799,8 +813,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -815,8 +829,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -829,8 +843,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -844,8 +858,8 @@
           "year": 2024
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -858,8 +872,8 @@
           "year": 2020
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "negative",
           "preprint": false,
@@ -872,8 +886,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "negative",
           "preprint": true,
@@ -888,6 +902,8 @@
         }
       ],
       "preSupport": 57.33,
+      "stage": "Being tested in people",
+      "stageReason": "1 active phase 2–3 trial.",
       "success": 49.33,
       "trialExplanation": "2 matching interventional trials, highest phase 3 (×20), 0 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 60 on a 0–100 scale.",
       "trialRecord": {
@@ -908,9 +924,9 @@
         "safety": 8,
         "unclear": 4820
       },
-      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no graded results).",
-      "description": "Lysosomal function and cellular waste clearance.",
-      "grade": "C",
+      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
+      "description": "These studies look at ways to help cells break down and clear waste.",
+      "furthestPhase": "Phase 3",
       "id": "lysosome",
       "kind": "mechanism",
       "lab": {
@@ -922,11 +938,12 @@
       "labExplanation": "3 positive, 0 negative, 0 mixed lab results → 52 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
       "momentum": 1.25,
+      "momentumText": "25% more papers in the latest three calendar years compared with the three before.",
       "name": "GBA1 / lysosome / autophagy",
       "papers": [
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -942,8 +959,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -960,8 +977,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -976,8 +993,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -992,8 +1009,8 @@
           "year": 2024
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1006,8 +1023,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1025,8 +1042,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1041,8 +1058,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1057,8 +1074,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1076,8 +1093,8 @@
           "year": 2021
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1092,8 +1109,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1107,8 +1124,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1129,6 +1146,8 @@
         }
       ],
       "preSupport": 52.0,
+      "stage": "Being tested in people",
+      "stageReason": "1 active phase 2–3 trial.",
       "success": 49.25,
       "trialExplanation": "8 matching interventional trials, highest phase 3 (×20), 1 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 65 on a 0–100 scale.",
       "trialRecord": {
@@ -1148,9 +1167,9 @@
         "safety": 6,
         "unclear": 2895
       },
-      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no graded results).",
-      "description": "Studies of protein misfolding, aggregation and propagation.",
-      "grade": "C",
+      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
+      "description": "Researchers are studying ways to stop a protein called alpha-synuclein from clumping together and spreading between cells.",
+      "furthestPhase": "Phase 3",
       "id": "asyn_aggregation",
       "kind": "mechanism",
       "lab": {
@@ -1158,14 +1177,15 @@
         "safety": 16,
         "unclear": 2130
       },
-      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no graded results).",
+      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
       "momentum": 1.39,
+      "momentumText": "39% more papers in the latest three calendar years compared with the three before.",
       "name": "α-Synuclein aggregation & spread",
       "papers": [
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1178,8 +1198,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1192,8 +1212,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1209,8 +1229,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1224,8 +1244,8 @@
           "year": 2022
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -1238,8 +1258,8 @@
           "year": 2022
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -1252,8 +1272,8 @@
           "year": 2022
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1266,8 +1286,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1280,8 +1300,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1294,8 +1314,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1308,8 +1328,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1322,8 +1342,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1337,6 +1357,8 @@
         }
       ],
       "preSupport": 40.0,
+      "stage": "Being tested in people",
+      "stageReason": "1 active phase 2–3 trial.",
       "success": 46.25,
       "trialExplanation": "4 matching interventional trials, highest phase 3 (×20), 1 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 65 on a 0–100 scale.",
       "trialRecord": {
@@ -1356,9 +1378,9 @@
         "safety": 9,
         "unclear": 6604
       },
-      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no graded results).",
-      "description": "Iron handling and oxidative injury.",
-      "grade": "C",
+      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
+      "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
+      "furthestPhase": "Phase 3",
       "id": "oxidative",
       "kind": "mechanism",
       "lab": {
@@ -1370,11 +1392,12 @@
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
       "momentum": 1.49,
+      "momentumText": "49% more papers in the latest three calendar years compared with the three before.",
       "name": "Oxidative stress & iron",
       "papers": [
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -1387,8 +1410,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -1401,8 +1424,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1416,8 +1439,8 @@
           "year": 2024
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1430,8 +1453,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -1446,8 +1469,8 @@
           "year": 2022
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -1460,8 +1483,8 @@
           "year": 2021
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1475,8 +1498,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1490,8 +1513,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1506,8 +1529,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1520,8 +1543,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1536,8 +1559,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1552,6 +1575,8 @@
         }
       ],
       "preSupport": 42.67,
+      "stage": "Early human testing",
+      "stageReason": "the evidence score reached the 45-point threshold.",
       "success": 45.67,
       "trialExplanation": "5 matching interventional trials, highest phase 3 (×20), 0 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 60 on a 0–100 scale.",
       "trialRecord": {
@@ -1572,9 +1597,9 @@
         "safety": 22,
         "unclear": 2371
       },
-      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no graded results).",
-      "description": "Neurotrophic factors and gene delivery.",
-      "grade": "C",
+      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
+      "description": "Researchers are testing ways to deliver genes or growth signals to support brain cells.",
+      "furthestPhase": "Phase 2",
       "id": "gene_therapy",
       "kind": "mechanism",
       "lab": {
@@ -1586,11 +1611,12 @@
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
       "momentum": 1.27,
+      "momentumText": "27% more papers in the latest three calendar years compared with the three before.",
       "name": "Neurotrophic & gene therapy",
       "papers": [
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -1604,8 +1630,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1618,8 +1644,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1636,8 +1662,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1651,8 +1677,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1665,8 +1691,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1685,8 +1711,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1699,8 +1725,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "safety",
           "preprint": false,
@@ -1714,8 +1740,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1728,8 +1754,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1743,8 +1769,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1757,8 +1783,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": true,
@@ -1772,6 +1798,8 @@
         }
       ],
       "preSupport": 42.67,
+      "stage": "Being tested in people",
+      "stageReason": "3 active phase 2–3 trials.",
       "success": 45.67,
       "trialExplanation": "11 matching interventional trials, highest phase 2 (×20), 7 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 60 on a 0–100 scale.",
       "trialRecord": {
@@ -1788,13 +1816,13 @@
       "clinSupport": 39.33,
       "clinical": {
         "negative": 1,
-        "reading only": 3,
+        "reading only": 4,
         "safety": 2,
-        "unclear": 402
+        "unclear": 401
       },
       "clinicalExplanation": "0 positive, 1 negative, 0 mixed human result → 39.33 (40 is neutral, few results, so pulled toward neutral).",
-      "description": "Incretin and insulin pathways.",
-      "grade": "C",
+      "description": "These studies explore how hormones that help the body manage blood sugar might affect brain cells.",
+      "furthestPhase": "Phase 3",
       "id": "glp1",
       "kind": "mechanism",
       "lab": {
@@ -1808,11 +1836,12 @@
       "labExplanation": "1 positive, 1 negative, 1 mixed lab results → 43 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
       "momentum": 1.9,
+      "momentumText": "90% more papers in the latest three calendar years compared with the three before.",
       "name": "GLP-1 / insulin signalling",
       "papers": [
         {
+          "countedOutcome": "negative",
           "disposition": "negative",
-          "gradedOutcome": "negative",
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -1829,8 +1858,22 @@
           "year": 2024
         },
         {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "clinical",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "Our Rg3 research group has found that in MPTP Parkinson disease model, Rg3 reduced motor deficits, antagonized Tumor-necrosis-factor, interleukin 1 & 6, and attenuated apoptosis.",
+          "tags": [
+            "Insulin signaling"
+          ],
+          "title": "Abstract Supplement: Basic Science and Pathogenesis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43136644/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -1846,8 +1889,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -1863,8 +1906,8 @@
           "year": 2024
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -1881,8 +1924,8 @@
           "year": 2019
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -1898,23 +1941,8 @@
           "year": 2018
         },
         {
-          "disposition": "safety",
-          "gradedOutcome": null,
-          "kind": "clinical",
-          "outcome": "safety",
-          "preprint": false,
-          "quote": "Exenatide was well tolerated, although weight loss was common and l-dopa dose failures occurred in a single patient.",
-          "tags": [
-            "Exenatide",
-            "exenatide"
-          ],
-          "title": "Exenatide and the treatment of patients with Parkinson's disease.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/23728174/",
-          "year": 2013
-        },
-        {
+          "countedOutcome": "mixed",
           "disposition": "mixed",
-          "gradedOutcome": "mixed",
           "kind": "lab",
           "outcome": "mixed",
           "preprint": false,
@@ -1930,8 +1958,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": "negative",
           "disposition": "negative",
-          "gradedOutcome": "negative",
           "kind": "lab",
           "outcome": "negative",
           "preprint": false,
@@ -1945,8 +1973,8 @@
           "year": 2021
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1963,8 +1991,8 @@
           "year": 2017
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1979,8 +2007,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -1995,8 +2023,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2011,6 +2039,8 @@
         }
       ],
       "preSupport": 43.0,
+      "stage": "Early human testing",
+      "stageReason": "the evidence score reached the 45-point threshold.",
       "success": 45.42,
       "trialExplanation": "8 matching interventional trials, highest phase 3 (×20), 0 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 60 on a 0–100 scale.",
       "trialRecord": {
@@ -2032,8 +2062,8 @@
         "unclear": 497
       },
       "clinicalExplanation": "0 positive, 2 negative, 0 mixed human results → 37 (40 is neutral, few results, so pulled toward neutral).",
-      "description": "Calcium-channel and urate-directed interventions.",
-      "grade": "D",
+      "description": "These studies test ways to change how calcium enters cells or how the body handles a substance called urate.",
+      "furthestPhase": "Phase 3",
       "id": "calcium",
       "kind": "mechanism",
       "lab": {
@@ -2041,14 +2071,15 @@
         "safety": 3,
         "unclear": 195
       },
-      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no graded results).",
+      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
       "momentum": 1.32,
+      "momentumText": "32% more papers in the latest three calendar years compared with the three before.",
       "name": "Calcium channels & urate",
       "papers": [
         {
+          "countedOutcome": "negative",
           "disposition": "negative",
-          "gradedOutcome": "negative",
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -2064,8 +2095,8 @@
           "year": 2021
         },
         {
+          "countedOutcome": "negative",
           "disposition": "negative",
-          "gradedOutcome": "negative",
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -2081,8 +2112,8 @@
           "year": 2020
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -2096,8 +2127,8 @@
           "year": 2022
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -2111,8 +2142,8 @@
           "year": 2022
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -2127,8 +2158,8 @@
           "year": 2021
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -2141,8 +2172,8 @@
           "year": 2020
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2155,8 +2186,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2169,8 +2200,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2186,8 +2217,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "safety",
           "preprint": false,
@@ -2200,8 +2231,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2214,8 +2245,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2230,6 +2261,8 @@
         }
       ],
       "preSupport": 40.0,
+      "stage": "Early human testing",
+      "stageReason": "1 active phase 1 trial.",
       "success": 44.75,
       "trialExplanation": "4 matching interventional trials, highest phase 3 (×20), 1 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 65 on a 0–100 scale.",
       "trialRecord": {
@@ -2251,8 +2284,8 @@
         "unclear": 2011
       },
       "clinicalExplanation": "0 positive, 3 negative, 0 mixed human results → 34 (40 is neutral, few results, so pulled toward neutral).",
-      "description": "Gut microbes and their interactions with the nervous system.",
-      "grade": "D",
+      "description": "These studies explore how microbes in the gut interact with the brain.",
+      "furthestPhase": "Phase 3",
       "id": "gut",
       "kind": "mechanism",
       "lab": {
@@ -2260,14 +2293,15 @@
         "safety": 1,
         "unclear": 460
       },
-      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no graded results).",
+      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": false,
       "momentum": 1.58,
+      "momentumText": "58% more papers in the latest three calendar years compared with the three before.",
       "name": "Gut–brain axis & microbiome",
       "papers": [
         {
+          "countedOutcome": "negative",
           "disposition": "negative",
-          "gradedOutcome": "negative",
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -2283,8 +2317,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": "negative",
           "disposition": "negative",
-          "gradedOutcome": "negative",
           "kind": "clinical",
           "outcome": "negative",
           "preprint": true,
@@ -2299,8 +2333,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": "negative",
           "disposition": "negative",
-          "gradedOutcome": "negative",
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -2315,8 +2349,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -2332,8 +2366,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -2349,8 +2383,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -2363,8 +2397,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2379,8 +2413,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2395,8 +2429,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2409,8 +2443,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2423,8 +2457,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2441,8 +2475,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2459,6 +2493,8 @@
         }
       ],
       "preSupport": 40.0,
+      "stage": "Early human testing",
+      "stageReason": "1 active phase 1 trial.",
       "success": 44.5,
       "trialExplanation": "6 matching interventional trials, highest phase 3 (×20), 2 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 70 on a 0–100 scale.",
       "trialRecord": {
@@ -2480,22 +2516,23 @@
         "unclear": 76
       },
       "clinicalExplanation": "0 positive, 1 negative, 0 mixed human result → 39.33 (40 is neutral, few results, so pulled toward neutral).",
-      "description": "Studies targeting Abelson tyrosine kinase.",
-      "grade": "D",
+      "description": "These studies test whether blocking a protein called c-Abl can help protect brain cells.",
+      "furthestPhase": "Phase 2",
       "id": "cabl",
       "kind": "mechanism",
       "lab": {
         "reading only": 7,
         "unclear": 44
       },
-      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no graded results).",
+      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
       "momentum": 0.85,
+      "momentumText": "15% fewer papers in the latest three calendar years compared with the three before.",
       "name": "c-Abl kinase inhibition",
       "papers": [
         {
+          "countedOutcome": "negative",
           "disposition": "negative",
-          "gradedOutcome": "negative",
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -2509,8 +2546,8 @@
           "year": 2021
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -2526,8 +2563,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -2541,8 +2578,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -2559,8 +2596,8 @@
           "year": 2024
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -2574,8 +2611,8 @@
           "year": 2021
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -2589,8 +2626,8 @@
           "year": 2020
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "negative",
           "preprint": false,
@@ -2605,8 +2642,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2619,8 +2656,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "negative",
           "preprint": false,
@@ -2633,8 +2670,8 @@
           "year": 2022
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2649,8 +2686,8 @@
           "year": 2021
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2664,8 +2701,8 @@
           "year": 2021
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2681,6 +2718,8 @@
         }
       ],
       "preSupport": 40.0,
+      "stage": "Early research",
+      "stageReason": "the evidence score is below 45.",
       "success": 39.67,
       "trialExplanation": "3 matching interventional trials, highest phase 2 (×20), 0 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 40 on a 0–100 scale.",
       "trialRecord": {
@@ -2700,9 +2739,9 @@
         "safety": 8,
         "unclear": 8846
       },
-      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no graded results).",
-      "description": "Mitochondrial quality control and mitophagy.",
-      "grade": "D",
+      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
+      "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
+      "furthestPhase": "No numbered phase reported",
       "id": "mitochondria",
       "kind": "mechanism",
       "lab": {
@@ -2714,11 +2753,12 @@
       "labExplanation": "2 positive, 0 negative, 0 mixed lab results → 47 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
       "momentum": 1.33,
+      "momentumText": "33% more papers in the latest three calendar years compared with the three before.",
       "name": "Mitochondria & PINK1–Parkin",
       "papers": [
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -2731,8 +2771,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -2745,8 +2785,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "mixed",
           "preprint": false,
@@ -2759,8 +2799,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -2773,8 +2813,8 @@
           "year": 2023
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -2789,8 +2829,8 @@
           "year": 2022
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -2805,8 +2845,8 @@
           "year": 2022
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2821,8 +2861,8 @@
           "year": 2020
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2836,8 +2876,8 @@
           "year": 2010
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2850,8 +2890,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2867,8 +2907,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2884,8 +2924,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -2900,6 +2940,8 @@
         }
       ],
       "preSupport": 47.0,
+      "stage": "Early research",
+      "stageReason": "the evidence score is below 45.",
       "success": 31.75,
       "trialExplanation": "0 matching interventional trials, no numbered phase (×20), 0 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 0 on a 0–100 scale.",
       "trialRecord": {
@@ -2912,17 +2954,17 @@
       "trials": 0
     },
     {
-      "articles": 8667,
+      "articles": 8666,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5065
+        "unclear": 5064
       },
-      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no graded results).",
-      "description": "Immune responses and glial activation.",
-      "grade": "D",
+      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
+      "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
+      "furthestPhase": "No numbered phase reported",
       "id": "neuroinflammation",
       "kind": "mechanism",
       "lab": {
@@ -2934,11 +2976,12 @@
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
       "momentum": 1.87,
+      "momentumText": "87% more papers in the latest three calendar years compared with the three before.",
       "name": "Neuroinflammation & immune modulation",
       "papers": [
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -2952,8 +2995,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -2966,8 +3009,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -2981,8 +3024,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -2995,8 +3038,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -3011,8 +3054,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -3026,8 +3069,8 @@
           "year": 2025
         },
         {
+          "countedOutcome": "positive",
           "disposition": "positive",
-          "gradedOutcome": "positive",
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3040,8 +3083,8 @@
           "year": 2018
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3055,8 +3098,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3070,8 +3113,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3086,8 +3129,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3102,8 +3145,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3117,6 +3160,8 @@
         }
       ],
       "preSupport": 42.67,
+      "stage": "Early research",
+      "stageReason": "the evidence score is below 45.",
       "success": 30.67,
       "trialExplanation": "0 matching interventional trials, no numbered phase (×20), 0 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 0 on a 0–100 scale.",
       "trialRecord": {
@@ -3129,32 +3174,33 @@
       "trials": 0
     },
     {
-      "articles": 23186,
+      "articles": 23185,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
-        "reading only": 28,
+        "reading only": 29,
         "safety": 23,
-        "unclear": 16881
+        "unclear": 16878
       },
-      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no graded results).",
-      "description": "Inherited variants and genetic architecture.",
-      "grade": "D",
+      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
+      "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
+      "furthestPhase": "No numbered phase reported",
       "id": "genetics",
       "kind": "mechanism",
       "lab": {
         "reading only": 353,
         "safety": 43,
-        "unclear": 5857
+        "unclear": 5858
       },
-      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no graded results).",
+      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
       "momentum": 1.24,
+      "momentumText": "24% more papers in the latest three calendar years compared with the three before.",
       "name": "Genetics",
       "papers": [
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -3167,8 +3213,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -3182,8 +3228,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -3196,8 +3242,22 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "clinical",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "Our Rg3 research group has found that in MPTP Parkinson disease model, Rg3 reduced motor deficits, antagonized Tumor-necrosis-factor, interleukin 1 & 6, and attenuated apoptosis.",
+          "tags": [
+            "genetics"
+          ],
+          "title": "Abstract Supplement: Basic Science and Pathogenesis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43136644/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -3213,8 +3273,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -3227,22 +3287,8 @@
           "year": 2026
         },
         {
-          "disposition": "safety",
-          "gradedOutcome": null,
-          "kind": "clinical",
-          "outcome": "safety",
-          "preprint": false,
-          "quote": "CONCLUSIONS: Bilateral intraputaminal AAV2-GDNF gene therapy was well tolerated and associated with numerical stability (mild cohort) and improvement (moderate cohort) in clinical assessments at 18 months posttreatment.",
-          "tags": [
-            "Genetic"
-          ],
-          "title": "Intraputaminal Delivery of Adeno-Associated Virus Serotype 2-Glial Cell Line-Derived Neurotrophic Factor in Mild or Moderate Parkinson's Disease.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/40395017/",
-          "year": 2025
-        },
-        {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3255,8 +3301,8 @@
           "year": 2027
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3269,8 +3315,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3284,8 +3330,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "safety",
           "preprint": false,
@@ -3303,8 +3349,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3317,8 +3363,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3334,6 +3380,8 @@
         }
       ],
       "preSupport": 40.0,
+      "stage": "Early research",
+      "stageReason": "the evidence score is below 45.",
       "success": 30.0,
       "trialExplanation": "0 matching interventional trials, no numbered phase (×20), 0 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 0 on a 0–100 scale.",
       "trialRecord": {
@@ -3346,17 +3394,17 @@
       "trials": 0
     },
     {
-      "articles": 11819,
+      "articles": 11818,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10199
+        "unclear": 10198
       },
-      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no graded results).",
-      "description": "Markers of disease and early detection.",
-      "grade": "n/a",
+      "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
+      "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
+      "furthestPhase": "Phase 2",
       "id": "biomarkers",
       "kind": "biomarker",
       "lab": {
@@ -3364,14 +3412,15 @@
         "safety": 7,
         "unclear": 1456
       },
-      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no graded results).",
+      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": false,
       "momentum": 1.75,
+      "momentumText": "75% more papers in the latest three calendar years compared with the three before.",
       "name": "Biomarkers & early diagnosis",
       "papers": [
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -3384,8 +3433,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -3399,8 +3448,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -3414,8 +3463,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
@@ -3428,8 +3477,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "safety",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "safety",
           "preprint": false,
@@ -3442,8 +3491,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "clinical",
           "outcome": "positive",
           "preprint": false,
@@ -3456,8 +3505,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3470,8 +3519,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3484,8 +3533,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3498,8 +3547,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3516,8 +3565,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": false,
@@ -3530,8 +3579,8 @@
           "year": 2026
         },
         {
+          "countedOutcome": null,
           "disposition": "reading only",
-          "gradedOutcome": null,
           "kind": "lab",
           "outcome": "positive",
           "preprint": true,
@@ -3545,6 +3594,8 @@
         }
       ],
       "preSupport": 40.0,
+      "stage": null,
+      "stageReason": null,
       "success": 41.25,
       "trialExplanation": "5 matching interventional trials, highest phase 2 (×20), 1 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 45 on a 0–100 scale.",
       "trialRecord": {
@@ -3559,6 +3610,94 @@
   ],
   "top": [
     {
+      "id": "NCT07174310",
+      "parts": {
+        "design": 15.0,
+        "mechanism": 28.8,
+        "phase": 25,
+        "target": 7.5
+      },
+      "score": 76.3,
+      "title": "A Study to Evaluate the Efficacy and Safety of Intravenous (IV) Prasinezumab in Participants With Early-Stage Parkinson's Disease"
+    },
+    {
+      "id": "NCT07187466",
+      "parts": {
+        "design": 15.0,
+        "mechanism": 28.8,
+        "phase": 25,
+        "target": 7.5
+      },
+      "score": 76.3,
+      "title": "Behavioral and/or Mirabegron to Treat Urinary Symptoms in Parkinson Disease"
+    },
+    {
+      "id": "NCT07725562",
+      "parts": {
+        "design": 15.0,
+        "mechanism": 28.8,
+        "phase": 25,
+        "target": 7.5
+      },
+      "score": 76.3,
+      "title": "VG081821AC Tablets for Early to Mid-stage Parkinson's Disease"
+    },
+    {
+      "id": "NCT07741045",
+      "parts": {
+        "design": 15.0,
+        "mechanism": 28.8,
+        "phase": 25,
+        "target": 7.5
+      },
+      "score": 76.3,
+      "title": "Phase Ⅲ Clinical Trial to Evaluate the Efficacy and Safety of TJ0113 Capsules in Patients With Early-Onset Parkinson's Disease"
+    },
+    {
+      "id": "NCT07229651",
+      "parts": {
+        "design": 13.0,
+        "mechanism": 28.8,
+        "phase": 25,
+        "target": 7.5
+      },
+      "score": 74.3,
+      "title": "Metformin in Parkinson Disease"
+    },
+    {
+      "id": "NCT07229664",
+      "parts": {
+        "design": 13.0,
+        "mechanism": 28.8,
+        "phase": 25,
+        "target": 7.5
+      },
+      "score": 74.3,
+      "title": "Vinpocetine in Patients With Parkinsonian Disease"
+    },
+    {
+      "id": "NCT07761936",
+      "parts": {
+        "design": 13.0,
+        "mechanism": 28.8,
+        "phase": 25,
+        "target": 7.5
+      },
+      "score": 74.3,
+      "title": "Safinamide vs Placebo for Pain in Patients With Parkinson's Disease and Motor Fluctuations"
+    },
+    {
+      "id": "NCT06316232",
+      "parts": {
+        "design": 11.0,
+        "mechanism": 28.8,
+        "phase": 25,
+        "target": 7.5
+      },
+      "score": 72.3,
+      "title": "DBS and Levodopa for Treating Freezing of Gait in Parkinson's Disease"
+    },
+    {
       "id": "NCT05778617",
       "parts": {
         "design": 15.0,
@@ -3570,92 +3709,147 @@
       "title": "Ambroxol to Slow Progression in Parkinson Disease"
     },
     {
-      "id": "NCT07174310",
+      "id": "NCT07151378",
       "parts": {
-        "design": 15.0,
-        "mechanism": 17.93,
+        "design": 10.0,
+        "mechanism": 28.8,
         "phase": 25,
         "target": 7.5
       },
-      "score": 65.43,
-      "title": "A Study to Evaluate the Efficacy and Safety of Intravenous (IV) Prasinezumab in Participants With Early-Stage Parkinson's Disease"
+      "score": 71.3,
+      "title": "Intestinal Levodopa + Entacapone Therapy (Lecigon®) to Counteract Dopaminergic Desensitization and Neuropsychiatric Complications in Parkinson's Disease"
     },
     {
-      "id": "NCT07187466",
+      "id": "NCT06785298",
       "parts": {
-        "design": 15.0,
-        "mechanism": 17.93,
+        "design": 7.3,
+        "mechanism": 28.8,
         "phase": 25,
         "target": 7.5
       },
-      "score": 65.43,
-      "title": "Behavioral and/or Mirabegron to Treat Urinary Symptoms in Parkinson Disease"
+      "score": 68.6,
+      "title": "Fexofenadine as Adjuvant Therapy in Parkinson Disease"
     },
     {
-      "id": "NCT07725562",
+      "id": "NCT06638944",
       "parts": {
         "design": 15.0,
-        "mechanism": 17.93,
+        "mechanism": 28.8,
+        "phase": 16.67,
+        "target": 7.5
+      },
+      "score": 67.97,
+      "title": "Wearable Biofeedback for Swallowing Disorders Rehabilitation in Stroke and Parkinson Disease"
+    },
+    {
+      "id": "NCT07432958",
+      "parts": {
+        "design": 15.0,
+        "mechanism": 28.8,
+        "phase": 16.67,
+        "target": 7.5
+      },
+      "score": 67.97,
+      "title": "A Study to Evaluate the Effectiveness of Two Doses of AP-472 as Adjunctive Therapy to Levodopa in Parkinson's Disease (PD) Participants With Motor Fluctuations"
+    },
+    {
+      "id": "NCT07781644",
+      "parts": {
+        "design": 15.0,
+        "mechanism": 28.8,
+        "phase": 16.67,
+        "target": 7.5
+      },
+      "score": 67.97,
+      "title": "Study to Test Effects and Safety of RO7568282 in Early Parkinson's Disease"
+    },
+    {
+      "id": "NCT07246278",
+      "parts": {
+        "design": 14.0,
+        "mechanism": 28.8,
+        "phase": 16.67,
+        "target": 7.5
+      },
+      "score": 66.97,
+      "title": "Celecoxib in Parkinson Disease as Adjuvant Therapy"
+    },
+    {
+      "id": "NCT06765668",
+      "parts": {
+        "design": 5.0,
+        "mechanism": 28.8,
         "phase": 25,
         "target": 7.5
       },
-      "score": 65.43,
-      "title": "VG081821AC Tablets for Early to Mid-stage Parkinson's Disease"
+      "score": 66.3,
+      "title": "A Study of CREXONT (Carbidopa and Levodopa) Extended-Release Capsules in Participants With Parkinson's Disease"
     },
     {
-      "id": "NCT07741045",
+      "id": "NCT07284784",
       "parts": {
-        "design": 15.0,
-        "mechanism": 17.93,
+        "design": 5.0,
+        "mechanism": 28.8,
         "phase": 25,
         "target": 7.5
       },
-      "score": 65.43,
-      "title": "Phase Ⅲ Clinical Trial to Evaluate the Efficacy and Safety of TJ0113 Capsules in Patients With Early-Onset Parkinson's Disease"
+      "score": 66.3,
+      "title": "A Study of Buntanetap in Participants With PD"
     },
     {
-      "id": "NCT07229651",
+      "id": "NCT07370532",
       "parts": {
         "design": 13.0,
-        "mechanism": 17.93,
-        "phase": 25,
+        "mechanism": 28.8,
+        "phase": 16.67,
         "target": 7.5
       },
-      "score": 63.43,
-      "title": "Metformin in Parkinson Disease"
+      "score": 65.97,
+      "title": "Etoricoxib in Patients With Parkinsonian Disease"
     },
     {
-      "id": "NCT07229664",
+      "id": "NCT06831500",
       "parts": {
-        "design": 13.0,
-        "mechanism": 17.93,
-        "phase": 25,
+        "design": 11.8,
+        "mechanism": 28.8,
+        "phase": 16.67,
         "target": 7.5
       },
-      "score": 63.43,
-      "title": "Vinpocetine in Patients With Parkinsonian Disease"
+      "score": 64.77,
+      "title": "Feasibility Study Assessing the Effect of Carbidopa/Levodopa Ratio on Orthostatic Hypotension in Multiple System Atrophy - Parkinsonian Type and Parkinson Disease."
     },
     {
-      "id": "NCT07761936",
+      "id": "NCT07442747",
       "parts": {
-        "design": 13.0,
-        "mechanism": 17.93,
-        "phase": 25,
+        "design": 11.8,
+        "mechanism": 28.8,
+        "phase": 16.67,
         "target": 7.5
       },
-      "score": 63.43,
-      "title": "Safinamide vs Placebo for Pain in Patients With Parkinson's Disease and Motor Fluctuations"
+      "score": 64.77,
+      "title": "Neural Mechanisms of Aerobic Exercise Benefits in PD With DBS"
     },
     {
-      "id": "NCT06316232",
+      "id": "NCT06951906",
       "parts": {
-        "design": 11.0,
-        "mechanism": 17.93,
+        "design": 2.7,
+        "mechanism": 28.8,
         "phase": 25,
         "target": 7.5
       },
-      "score": 61.43,
-      "title": "DBS and Levodopa for Treating Freezing of Gait in Parkinson's Disease"
+      "score": 64.0,
+      "title": "Imaging Biomarkers of FOG Response to DBS"
+    },
+    {
+      "id": "NCT07138560",
+      "parts": {
+        "design": 1.1,
+        "mechanism": 28.8,
+        "phase": 25,
+        "target": 7.5
+      },
+      "score": 62.4,
+      "title": "BOOST-PD A Naturalistic Study on IPX-203 for Parkinson's Disease"
     },
     {
       "id": "NCT06944522",
@@ -3669,136 +3863,37 @@
       "title": "A Study to Investigate the Efficacy and Safety of Bemdaneprocel in Adults Who Have Parkinson's Disease"
     },
     {
-      "id": "NCT07151378",
+      "id": "NCT07422675",
+      "parts": {
+        "design": 12.0,
+        "mechanism": 28.8,
+        "phase": 8.33,
+        "target": 7.5
+      },
+      "score": 56.63,
+      "title": "SAD Study in Patients With Parkinson's Disease and Motor Fluctuations"
+    },
+    {
+      "id": "NCT07662837",
+      "parts": {
+        "design": 12.5,
+        "mechanism": 28.8,
+        "phase": 0.0,
+        "target": 15
+      },
+      "score": 56.3,
+      "title": "Effects of Tai Chi Therapy Versus Qi-Gong in Stage-I Parkinson's Patients."
+    },
+    {
+      "id": "NCT07299279",
       "parts": {
         "design": 10.0,
-        "mechanism": 17.93,
-        "phase": 25,
-        "target": 7.5
+        "mechanism": 28.8,
+        "phase": 0.0,
+        "target": 15
       },
-      "score": 60.43,
-      "title": "Intestinal Levodopa + Entacapone Therapy (Lecigon®) to Counteract Dopaminergic Desensitization and Neuropsychiatric Complications in Parkinson's Disease"
-    },
-    {
-      "id": "NCT06785298",
-      "parts": {
-        "design": 7.3,
-        "mechanism": 17.93,
-        "phase": 25,
-        "target": 7.5
-      },
-      "score": 57.73,
-      "title": "Fexofenadine as Adjuvant Therapy in Parkinson Disease"
-    },
-    {
-      "id": "NCT06638944",
-      "parts": {
-        "design": 15.0,
-        "mechanism": 17.93,
-        "phase": 16.67,
-        "target": 7.5
-      },
-      "score": 57.1,
-      "title": "Wearable Biofeedback for Swallowing Disorders Rehabilitation in Stroke and Parkinson Disease"
-    },
-    {
-      "id": "NCT07432958",
-      "parts": {
-        "design": 15.0,
-        "mechanism": 17.93,
-        "phase": 16.67,
-        "target": 7.5
-      },
-      "score": 57.1,
-      "title": "A Study to Evaluate the Effectiveness of Two Doses of AP-472 as Adjunctive Therapy to Levodopa in Parkinson's Disease (PD) Participants With Motor Fluctuations"
-    },
-    {
-      "id": "NCT07781644",
-      "parts": {
-        "design": 15.0,
-        "mechanism": 17.93,
-        "phase": 16.67,
-        "target": 7.5
-      },
-      "score": 57.1,
-      "title": "Study to Test Effects and Safety of RO7568282 in Early Parkinson's Disease"
-    },
-    {
-      "id": "NCT07246278",
-      "parts": {
-        "design": 14.0,
-        "mechanism": 17.93,
-        "phase": 16.67,
-        "target": 7.5
-      },
-      "score": 56.1,
-      "title": "Celecoxib in Parkinson Disease as Adjuvant Therapy"
-    },
-    {
-      "id": "NCT06765668",
-      "parts": {
-        "design": 5.0,
-        "mechanism": 17.93,
-        "phase": 25,
-        "target": 7.5
-      },
-      "score": 55.43,
-      "title": "A Study of CREXONT (Carbidopa and Levodopa) Extended-Release Capsules in Participants With Parkinson's Disease"
-    },
-    {
-      "id": "NCT07284784",
-      "parts": {
-        "design": 5.0,
-        "mechanism": 17.93,
-        "phase": 25,
-        "target": 7.5
-      },
-      "score": 55.43,
-      "title": "A Study of Buntanetap in Participants With PD"
-    },
-    {
-      "id": "NCT07370532",
-      "parts": {
-        "design": 13.0,
-        "mechanism": 17.93,
-        "phase": 16.67,
-        "target": 7.5
-      },
-      "score": 55.1,
-      "title": "Etoricoxib in Patients With Parkinsonian Disease"
-    },
-    {
-      "id": "NCT06831500",
-      "parts": {
-        "design": 11.8,
-        "mechanism": 17.93,
-        "phase": 16.67,
-        "target": 7.5
-      },
-      "score": 53.9,
-      "title": "Feasibility Study Assessing the Effect of Carbidopa/Levodopa Ratio on Orthostatic Hypotension in Multiple System Atrophy - Parkinsonian Type and Parkinson Disease."
-    },
-    {
-      "id": "NCT07442747",
-      "parts": {
-        "design": 11.8,
-        "mechanism": 17.93,
-        "phase": 16.67,
-        "target": 7.5
-      },
-      "score": 53.9,
-      "title": "Neural Mechanisms of Aerobic Exercise Benefits in PD With DBS"
-    },
-    {
-      "id": "NCT06951906",
-      "parts": {
-        "design": 2.7,
-        "mechanism": 17.93,
-        "phase": 25,
-        "target": 7.5
-      },
-      "score": 53.13,
-      "title": "Imaging Biomarkers of FOG Response to DBS"
+      "score": 53.8,
+      "title": "Movement Improves Brain Health and Cognition in Parkinson's Disease"
     },
     {
       "id": "NCT07055087",
@@ -3823,15 +3918,37 @@
       "title": "A Phase 2 Study and Open-Label Extension of NEU-411 in Companion Diagnostic-Positive Participants With Early Parkinson's Disease"
     },
     {
-      "id": "NCT07138560",
+      "id": "NCT06388863",
       "parts": {
-        "design": 1.1,
-        "mechanism": 17.93,
-        "phase": 25,
+        "design": 13.8,
+        "mechanism": 28.8,
+        "phase": 0.0,
         "target": 7.5
       },
-      "score": 51.53,
-      "title": "BOOST-PD A Naturalistic Study on IPX-203 for Parkinson's Disease"
+      "score": 50.1,
+      "title": "Evaluation of the Efficacy and Safety of Fecal Microbiota Transplantation for Constipation in Parkinson's Disease"
+    },
+    {
+      "id": "NCT07798271",
+      "parts": {
+        "design": 11.75,
+        "mechanism": 28.8,
+        "phase": 0.0,
+        "target": 7.5
+      },
+      "score": 48.05,
+      "title": "Optimizing Adaptive DBS for Parkinson's Disease"
+    },
+    {
+      "id": "NCT05070013",
+      "parts": {
+        "design": 11.0,
+        "mechanism": 28.8,
+        "phase": 0.0,
+        "target": 7.5
+      },
+      "score": 47.3,
+      "title": "Adaptive Neurostimulation to Restore Sleep in Parkinson's Disease (Aim 2)"
     },
     {
       "id": "NCT07322887",
@@ -3845,15 +3962,26 @@
       "title": "A Phase 2 Study to Assess the Effects of SUL-238 on High Energy Phosphates With ³¹P-MRS in Patients With Early, Untreated Parkinson's Disease"
     },
     {
-      "id": "NCT07299279",
+      "id": "NCT07221266",
       "parts": {
-        "design": 10.0,
-        "mechanism": 17.93,
+        "design": 7.25,
+        "mechanism": 28.8,
         "phase": 0.0,
-        "target": 15
+        "target": 7.5
       },
-      "score": 42.93,
-      "title": "Movement Improves Brain Health and Cognition in Parkinson's Disease"
+      "score": 43.55,
+      "title": "Changes in Movement, Fitness, and Quality of Life in People With Parkinson's Disease After Different Exercise Programs"
+    },
+    {
+      "id": "NCT06442033",
+      "parts": {
+        "design": 5.0,
+        "mechanism": 28.8,
+        "phase": 0.0,
+        "target": 7.5
+      },
+      "score": 41.3,
+      "title": "Genetics and Aerobic Exercise to Slow Parkinson's Disease Trial"
     },
     {
       "id": "NCT06167681",
@@ -3865,17 +3993,6 @@
       },
       "score": 39.86,
       "title": "The Safety, Tolerability and Efficacy of NouvNeu001 for Parkinson's Disease"
-    },
-    {
-      "id": "NCT06388863",
-      "parts": {
-        "design": 13.8,
-        "mechanism": 17.93,
-        "phase": 0.0,
-        "target": 7.5
-      },
-      "score": 39.23,
-      "title": "Evaluation of the Efficacy and Safety of Fecal Microbiota Transplantation for Constipation in Parkinson's Disease"
     },
     {
       "id": "NCT07414290",
@@ -3911,26 +4028,15 @@
       "title": "This Clinical Trial is Designed to Evaluate the Safety, Tolerability, Feasibility and Preliminary Efficacy of NouvNeu001 (Human Dopaminergic Progenitor Cells Injection) in Patients With Parkinson's Disease."
     },
     {
-      "id": "NCT07798271",
+      "id": "NCT07284719",
       "parts": {
-        "design": 11.75,
-        "mechanism": 17.93,
+        "design": 1.0,
+        "mechanism": 28.8,
         "phase": 0.0,
         "target": 7.5
       },
-      "score": 37.18,
-      "title": "Optimizing Adaptive DBS for Parkinson's Disease"
-    },
-    {
-      "id": "NCT05070013",
-      "parts": {
-        "design": 11.0,
-        "mechanism": 17.93,
-        "phase": 0.0,
-        "target": 7.5
-      },
-      "score": 36.43,
-      "title": "Adaptive Neurostimulation to Restore Sleep in Parkinson's Disease (Aim 2)"
+      "score": 37.3,
+      "title": "MRgFUS for Parkinson's Tremor"
     },
     {
       "id": "NCT07216066",
@@ -3964,17 +4070,6 @@
       },
       "score": 33.33,
       "title": "A Phase I Study in Healthy Volunteers and Parkinson's Disease (PD) Patients."
-    },
-    {
-      "id": "NCT07221266",
-      "parts": {
-        "design": 7.25,
-        "mechanism": 17.93,
-        "phase": 0.0,
-        "target": 7.5
-      },
-      "score": 32.68,
-      "title": "Changes in Movement, Fitness, and Quality of Life in People With Parkinson's Disease After Different Exercise Programs"
     },
     {
       "id": "NCT07005180",
@@ -4019,17 +4114,6 @@
       },
       "score": 31.32,
       "title": "Microbiome and Diet in Parkinson's Disease"
-    },
-    {
-      "id": "NCT06442033",
-      "parts": {
-        "design": 5.0,
-        "mechanism": 17.93,
-        "phase": 0.0,
-        "target": 7.5
-      },
-      "score": 30.43,
-      "title": "Genetics and Aerobic Exercise to Slow Parkinson's Disease Trial"
     },
     {
       "id": "NCT06732180",
@@ -4118,17 +4202,6 @@
       },
       "score": 28.25,
       "title": "Protocol of the Packer Managing Fatigue Program Versus Standard Information to Improve Energy Conservation Self-Efficacy in Parkinson's Disease"
-    },
-    {
-      "id": "NCT07284719",
-      "parts": {
-        "design": 1.0,
-        "mechanism": 17.93,
-        "phase": 0.0,
-        "target": 7.5
-      },
-      "score": 26.43,
-      "title": "MRgFUS for Parkinson's Tremor"
     },
     {
       "id": "NCT07911670",
@@ -24407,6 +24480,196 @@
     },
     {
       "age": [
+        40.0,
+        80.0
+      ],
+      "ageText": [
+        "40 Years",
+        "80 Years"
+      ],
+      "contacts": [
+        {
+          "email": "rmoreadith@serinatherapeutics.com",
+          "name": "Randall Moreadith, MD, PhD",
+          "phone": "(256) 783-7649",
+          "role": "CONTACT"
+        }
+      ],
+      "criteria": "Inclusion criteria\n\n1. Female or male participants 40-80 years of age, inclusive, at the time of screening\n2. Diagnosis of idiopathic Parkinson's disease consistent with UK Brain Bank and MDS Research Criteria; must include bradykinesia with sequence effect, motor asymmetry if no rest tremor, and a reliable, visible response to levodopa\n3. On a stable regimen of anti-Parkinsonian medication for at least 4 weeks prior to Screening; MAOBIs must be stable for at least 12 weeks prior to Screening\n4. Routine early-morning OFF, corroborated by investigator interview at Screening\n5. Presence of a total daily OFF time duration of ≥2 hours during the waking day based on participant self-assessment and Investigator's judgment\n6. \\*Hoehn and Yahr scale ≤ 3 in the ON state during screening (\\*part of the MDS- UPDRS Part III assessment)\n7. Levodopa administration at least 4 times daily (immediate or extended release) or three times daily (Rytary or Crexont)\n8. Ability to return to the clinic for blood sampling, clinical and laboratory assessment on scheduled days, based upon cohort\n9. Montreal Cognitive Assessment ≥ 24\n10. Women of child-bearing potential (WOCBP) who are sexually active with a male partner must use a reliable method of contraception from the time of consent through at least 3 months after the last dose of study medication. Reliable methods of contraception include oral contraceptive or long-term injectable or implantable hormonal contraceptive, or intra-uterine devices when used in combination with male condoms, and must have a negative serum pregnancy test at Screening and negative urine pregnancy test at baseline. Males who are sexually active and whose partners are females of childbearing potential must agree to use male condoms from the time of consent through 3 months after administration of the last dose of study drug, and their partners must be willing to use a highly effective method of contraception from screening through 3 months after administration of the last dose of study drug.\n11. Willing and able to comply with all study activities and requirements, including safety follow-up\n12. Provide written informed consent\n13. Approved by a central Enrollment Authorization Committee (EAC)\n\nExclusion criteria\n\n1. Diagnosis of secondary or atypical parkinsonism\n2. Any previous procedure or therapy designed to provide continuous levodopa or stimulation of dopaminergic tone (i.e., Duopa, apomorphine), surgery for PD (i.e., DBS), or anticipation of these during the study\n3. History of exclusively diphasic, OFF state, myoclonic or dystonic dyskinesias without peak-dose choreiform dyskinesia\n4. Clinically debilitating motor complications as determined by the principal investigator or delegate (severe, disabling dyskinesias or severe OFF)\n5. Participant inability to differentiate motor states (OFF/ON/ON with mild/moderate/severe dyskinesias) after training\n6. Clinically significant orthostatic hypotension (consistently symptomatic or requires medication)\n7. Clinically significant hallucinations requiring antipsychotic use\n8. Clinically significant medical, surgical, psychiatric, or laboratory abnormalities that in the judgment of the principal investigator or delegate would preclude adequate participation or completion of the study\n9. Clinically significant ECG abnormalities at Screening\n10. Prolonged Fridericia-corrected QT (QTcF) interval on ECG at Screening (defined as a QTcF interval of \\>450 msec for males and 470 for females)\n11. Clinically significant heart disease within 2 years of Screening, defined as follows:\n\n    A. Significant cardiac event within 12 weeks prior to Screening (e.g., admission for myocardial infarction, unstable angina, or decompensated heart failure), angina pectoris or episode of congestive heart failure with symptoms \\> grade 2 New York Heart Association classification, or presence of cardiac disease that in the opinion of the investigator increases the risk of ventricular arrhythmia B. History of complex arrhythmia (multifocal premature ventricular contractions, bigeminy, trigeminy, ventricular tachycardia) that was symptomatic or required treatment (Common Terminology Criteria for Adverse Events grade 3) C. Symptomatic or uncontrolled atrial fibrillation despite treatment, or asymptomatic sustained ventricular tachycardia D. Symptomatic bradycardia, sick sinus syndrome or atrioventricular block greater than first degree in the absence of a pacemaker E. Unexplained syncope F. Brugada syndrome G. Hypertrophic cardiomyopathy\n12. Active major depressive disorder or history of clinically significant impulse control disorder, in the opinion of the Principal Investigator or delegate, or EAC.\n\n    Note: Participants receiving treatment for depression with antidepressants may be enrolled if they have been on a stable daily dose of the antidepressant for at least 8 weeks prior to Screening.\n13. Has active suicidal ideation within one year prior to Screening as determined by the C-SSRS (answer of \"yes\" on questions 4 or 5) or attempted suicide within the last 5 years\n14. Has been diagnosed with or history of a substance-related disorder (excluding nicotine and caffeine), including alcohol-related disorder by DSM-V criteria, during the 12 months prior to Screening\n15. Tests positive at Screening for drugs of abuse (amphetamines (AMP), barbiturates (BAR), benzodiazepines (BZO), cocaine (COC), opiates (OPI), methamphetamines (MET), methadone (MTD), Phencyclidine (PCP), tetrahydrocannabinol (THC), tricyclic antidepressants (TCA)) Note: does not exclude patients on physician-prescribed medications.\n16. Has ALT or AST levels greater than 2.5 times the ULN or bilirubin \\> 2.0 mg/dL, or \\> 34.2 µmol/L\n17. Significant renal impairment as determined by eGFR, using Cockcroft-Gault method, less than or equal to 55 ml/min or serum creatinine \\>2.0 mg/dL or \\>177 µmol/L\n18. Has a positive test result for HBsAg, HCV antibody, or HIV infection at Screening\n19. Currently lactating or pregnant or planning to become pregnant during the study.\n20. Previous intolerance of apomorphine\n21. Currently participating in or has participated in another investigational study within the last 30 days or 5 half-lives, or 90 days for biologics",
+      "id": "NCT07422675",
+      "phase": "Phase 1",
+      "results": false,
+      "sex": "ALL",
+      "sites": [
+        {
+          "city": "Englewood",
+          "contacts": [
+            {
+              "email": "j.crall@cenexel.com",
+              "name": "Jessica Study Coordinator",
+              "phone": "303-357-5456",
+              "role": "CONTACT"
+            },
+            {
+              "name": "Meagan Salinas, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "country": "United States",
+          "facility": "Rocky Mountain Clinical Research",
+          "lat": 39.64777,
+          "lon": -104.98776,
+          "state": "Colorado",
+          "status": "RECRUITING",
+          "zip": "80113"
+        },
+        {
+          "city": "Hallandale",
+          "contacts": [
+            {
+              "email": "wtorres@velocityclinical.com",
+              "name": "William Torres",
+              "phone": "(954) 455-5757",
+              "role": "CONTACT"
+            },
+            {
+              "name": "Beth Safirstein, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "country": "United States",
+          "facility": "Velocity Clinical Research",
+          "lat": 25.9812,
+          "lon": -80.14838,
+          "state": "Florida",
+          "status": "RECRUITING",
+          "zip": "33009"
+        },
+        {
+          "city": "Maitland",
+          "contacts": [
+            {
+              "name": "Sheila Baez-Torres, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "country": "United States",
+          "facility": "K2 Medical Research LLC",
+          "lat": 28.62778,
+          "lon": -81.36312,
+          "state": "Florida",
+          "status": "RECRUITING",
+          "zip": "32751"
+        },
+        {
+          "city": "Farmington Hills",
+          "contacts": [
+            {
+              "email": "Heather.Fasczewski@questri.com",
+              "name": "Heather Fasczewski",
+              "phone": "(248) 957-8940",
+              "role": "CONTACT"
+            },
+            {
+              "name": "Aaron Ellenbogan, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "country": "United States",
+          "facility": "Quest Research Institute",
+          "lat": 42.48531,
+          "lon": -83.37716,
+          "state": "Michigan",
+          "status": "RECRUITING",
+          "zip": "28555"
+        },
+        {
+          "city": "Spokane",
+          "contacts": [
+            {
+              "email": "hberg@inwresearch.com",
+              "name": "Heather Site Coordinator",
+              "phone": "000-000-0000",
+              "role": "CONTACT"
+            },
+            {
+              "name": "Jason Aldred, MD",
+              "role": "CONTACT"
+            }
+          ],
+          "country": "United States",
+          "facility": "Inland Northwest Research",
+          "lat": 47.65966,
+          "lon": -117.42908,
+          "state": "Washington",
+          "status": "RECRUITING",
+          "zip": "99202"
+        },
+        {
+          "city": "Adelaide",
+          "contacts": [
+            {
+              "email": "parkinsonsC16625@cmax.com.au",
+              "name": "CMAX Clinical Research Group",
+              "phone": "61 8 7088 7900",
+              "role": "CONTACT"
+            },
+            {
+              "name": "Michele de Sciscio, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "country": "Australia",
+          "facility": "CMAX",
+          "lat": -34.92866,
+          "lon": 138.59863,
+          "state": "South Australia",
+          "status": "RECRUITING",
+          "zip": "5000"
+        },
+        {
+          "city": "Melbourne",
+          "contacts": [],
+          "country": "Australia",
+          "facility": "Monash",
+          "lat": -37.814,
+          "lon": 144.96332,
+          "state": "Victoria",
+          "status": "COMPLETED",
+          "zip": "3170"
+        },
+        {
+          "city": "Taipei",
+          "contacts": [
+            {
+              "name": "Chaur-Jong Hu, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "country": "Taiwan",
+          "facility": "Shaung Ho Hospital - Clinical Research Center",
+          "lat": 25.05306,
+          "lon": 121.52639,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        }
+      ],
+      "sponsor": "Serina Therapeutics",
+      "status": "RECRUITING",
+      "stopped": "",
+      "study": "INTERVENTIONAL",
+      "summary": "This is a randomized, placebo-controlled, single ascending dose (SAD) study of SER-252 in participants with Parkinson's Disease (PD) and motor fluctuations.",
+      "tags": {
+        "symptomatic": [
+          "apomorphine"
+        ]
+      },
+      "title": "SAD Study in Patients With Parkinson's Disease and Motor Fluctuations",
+      "updated": "2026-11-12"
+    },
+    {
+      "age": [
         30.0,
         80.0
       ],
@@ -25788,6 +26051,83 @@
       },
       "title": "Striatal and Extra-Striatal Cholinergic Terminal Density in LRRK2-PD Mutation",
       "updated": "2026-11-06"
+    },
+    {
+      "age": [
+        50.0,
+        65.0
+      ],
+      "ageText": [
+        "50 Years",
+        "65 Years"
+      ],
+      "contacts": [
+        {
+          "email": "maryamfayyazawan@gmail.com",
+          "name": "Maryam Fayyaz",
+          "phone": "03374677916",
+          "role": "CONTACT"
+        },
+        {
+          "name": "Salwa Atta",
+          "phone": "03084579229",
+          "role": "CONTACT"
+        }
+      ],
+      "criteria": "Inclusion Criteria:\n\n* Diagnosis of PD based on the Hoehn \\& Yahr staging system (Stages I).\n* Male or female patients aged between 50-65 years.\n* Currently receiving stable anti-Parkinsonian medication, with no changes in the treatment regimen for at least 3 months.\n* Basic self-care ability with no severe cognitive impairment (Mini-Mental State Examination \\[MMSE\\] score ≥24).\n\nExclusion Criteria:\n\n* Depression, as assessed based on a score of \\>16 for the Beck Depression Inventory-II (BDI-II).\n* Recent deep brain stimulation (DBS) treatment.\n* Use of medication that interferes with cognition, alertness, or attention.\n* Current participation in an exercise training program.",
+      "id": "NCT07662837",
+      "phase": "N/A",
+      "results": false,
+      "sex": "ALL",
+      "sites": [
+        {
+          "city": "Lahore",
+          "contacts": [
+            {
+              "name": "Dr. Mir Shakeel Ahmad",
+              "role": "CONTACT"
+            }
+          ],
+          "country": "Pakistan",
+          "facility": "Ghurki Trust and Teaching Hospital",
+          "lat": 31.558,
+          "lon": 74.35071,
+          "state": "Punjab Province",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Lahore",
+          "contacts": [
+            {
+              "email": "salwa.atta@ubas.edu.pk",
+              "name": "Salwa Atta",
+              "phone": "03084579229",
+              "role": "CONTACT"
+            }
+          ],
+          "country": "Pakistan",
+          "facility": "The Meer's Physiotherapy and Rehabilitation",
+          "lat": 31.558,
+          "lon": 74.35071,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        }
+      ],
+      "sponsor": "Lahore University of Biological and Applied Sciences",
+      "status": "RECRUITING",
+      "stopped": "",
+      "study": "INTERVENTIONAL",
+      "summary": "This study has important clinical, academic, and practical relevance in neuromuscular rehabilitation. Clinically, it aims to identify effective and tolerable rehabilitation strategies for individuals with Parkinson's disease by comparing Tai Chi Therapy with Qi-Gong there by supporting evidence-based physiotherapy practice and improving patient adherence. Academically, it contributes to the limited literature on comparative effectiveness of these interventions and incorporates patient-centered outcomes such as exercise perception, which are often underreported. From a practical and societal perspective, identifying a more acceptable and effective approach may enhance long-term participation in rehabilitation, potentially slow disease progression, and reduce the overall healthcare burden associated with Parkinson's disease.",
+      "tags": {
+        "symptomatic": [
+          "physiotherapy",
+          "exercise"
+        ]
+      },
+      "title": "Effects of Tai Chi Therapy Versus Qi-Gong in Stage-I Parkinson's Patients.",
+      "updated": "2026-08-26"
     },
     {
       "age": [
@@ -27673,7 +28013,7 @@
     [
       2026,
       "general_pd",
-      9718
+      9715
     ],
     [
       2026,

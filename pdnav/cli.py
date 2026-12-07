@@ -76,7 +76,7 @@ def run(a, store):
     elif cmd == "mechanisms":
         for g in analysis.rank_mechanisms(store, kinds=None if a.all else ("mechanism",))[: a.top]:
             s = g.summary()
-            print(s["grade"], s["success"], s["name"], "limited" if s["limited"] else "")
+            print(s["stage"] or "Detection research", s["success"], s["name"], "limited" if s["limited"] else "")
     elif cmd == "trial":
         t = store.get_trial(a.nct_id.upper())
         if t:

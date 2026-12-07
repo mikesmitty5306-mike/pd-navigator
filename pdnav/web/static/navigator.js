@@ -6,6 +6,10 @@ const esc = (value) =>
     /[&<>"']/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
+// Keep verbatim titles and quotations at their source. Registry summaries
+// and criteria use "level" for clinical scales in the reader's view.
+const hasClinicalTerm = (value) => /\bgrades?\b/i.test(value || "");
+const readerText = (value) => (value || "").replace(/\bgrade(s?)\b/gi, "level$1");
 const fmt = (n) => Number(n).toLocaleString();
 const label = (s) =>
   String(s ?? "")
@@ -70,9 +74,12 @@ function phoneLayout() {
   );
 }
 function nav() {
-  let id = location.hash.slice(1) || "home";
-  if (!["home", "grades", "top", "find", ...(data.private ? [] : ["details"]), "about"].includes(id))
-    id = "home";
+  let id = location.hash.slice(1) || "top";
+  if (id === "grades") {
+    id = "research";
+    history.replaceState(null, "", "#research");
+  }
+  if (!["top", "research", "home", "find", "details", "about"].includes(id)) id = "top";
   document.querySelectorAll("main section").forEach((s) => s.classList.toggle("current", s.id === id));
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("active", a.hash === "#" + id));
   el("mode").textContent = phoneLayout() ? "Website" : "Phone app";
@@ -183,80 +190,103 @@ function home() {
     ? '<a href="/articles">Full research library</a> · <a href="/setup">Phone notification setup</a>'
     : "";
 }
-function grades() {
-  el("grade-list").innerHTML = data.grades
-    .map(
-      (g) =>
-        '<details class="card"><summary><span class="grade">' +
-        g.grade +
-        "</span>" +
-        esc(g.name) +
-        " <small>" +
+function researchCard(g) {
+  return (
+    "<article><h3>" +
+    esc(g.name) +
+    "</h3>" +
+    (g.stage ? '<p class="stage">' + esc(g.stage + ": " + g.stageReason) + "</p>" : "") +
+    "<p><strong>" +
+    fmt(g.trialRecord.active) +
+    (g.trialRecord.active === 1 ? " active trial" : " active trials") +
+    "</strong> counted in the evidence score · Furthest phase: " +
+    esc(g.furthestPhase) +
+    "</p><p>Research momentum: " +
+    esc(g.momentumText) +
+    "</p><p>" +
+    esc(g.description) +
+    "</p><details><summary>How this is measured</summary>" +
+    (g.stage
+      ? "<p>" +
+        (g.kind === "symptomatic" ? "Symptom benefit" : "Research") +
+        " score: " +
         g.success +
         "/100" +
-        (g.limited ? " · limited evidence" : "") +
-        "</small></summary><p>" +
-        esc(g.description) +
-        "</p>" +
-        bar("Clinical support", g.clinSupport, 100) +
-        "<p>" +
-        esc(g.clinicalExplanation) +
-        "</p>" +
-        bar("Lab support", g.preSupport, 100) +
-        "<p>" +
-        esc(g.labExplanation) +
-        "</p>" +
-        bar("Trial record", g.trialRecord.score, 100) +
-        "<p>" +
-        esc(g.trialExplanation) +
-        "</p><p>" +
-        fmt(g.articles) +
-        " papers in the reading list · " +
-        (g.momentum === null ? "no earlier comparison" : g.momentum + "× publication momentum") +
-        "</p>" +
-        g.trialRecord.stopped
-          .map((s) => "<p>" + link(reg(s.id), s.id) + " · " + esc(s.reason) + "</p>")
-          .join("") +
-        ["clinical", "lab"]
-          .map(
-            (k) =>
-              "<h3>" +
-              (k === "clinical" ? "Human reading list" : "Lab reading list") +
-              "</h3><p>" +
-              Object.entries(g[k])
-                .map(([key, n]) => fmt(n) + " " + key)
-                .join(" · ") +
-              "</p>" +
-              g.papers
-                .filter((a) => a.kind === k)
-                .map(
-                  (a) =>
-                    '<div class="paper">' +
-                    link(a.url, a.title) +
-                    '<div class="meta">' +
-                    esc(a.year) +
-                    " · " +
-                    (a.gradedOutcome
-                      ? "Graded " + esc(a.gradedOutcome)
-                      : a.disposition === "reading only"
-                        ? "Reading only"
-                        : "Reading only · " + esc(a.disposition)) +
-                    (a.preprint ? " · preprint" : "") +
-                    " · " +
-                    esc(a.tags.join(", ")) +
-                    "</div>" +
-                    esc(a.quote) +
-                    "</div>",
-                )
-                .join("") +
-              (data.private
-                ? '<a href="/articles?mechanism=' + g.id + "&kind=" + k + '">All ' + k + " records</a>"
-                : ""),
-          )
-          .join("") +
-        "</details>",
-    )
-    .join("");
+        (g.limited ? " · Fewer than three human findings counted" : "") +
+        "</p>"
+      : "") +
+    "<p>Human findings supply half the score. Lab findings and trial progress each supply a quarter.</p>" +
+    bar("Findings in people", g.clinSupport, 100) +
+    "<p>" +
+    esc(g.clinicalExplanation) +
+    "</p>" +
+    bar("Lab findings", g.preSupport, 100) +
+    "<p>" +
+    esc(g.labExplanation) +
+    "</p>" +
+    bar("Trial progress", g.trialRecord.score, 100) +
+    "<p>" +
+    esc(g.trialExplanation) +
+    "</p>" +
+    g.trialRecord.stopped
+      .map((s) => "<p>" + link(reg(s.id), s.id) + " · " + esc(readerText(s.reason)) + "</p>")
+      .join("") +
+    "</details><details><summary>Reading list (" +
+    fmt(g.articles) +
+    " papers)</summary>" +
+    ["clinical", "lab"]
+      .map(
+        (k) =>
+          "<h3>" +
+          (k === "clinical" ? "Human reading list" : "Lab reading list") +
+          "</h3><p>" +
+          Object.entries(g[k])
+            .map(([key, n]) => fmt(n) + " " + key)
+            .join(" · ") +
+          "</p>" +
+          g.papers
+            .filter((a) => a.kind === k)
+            .map(
+              (a) =>
+                '<div class="paper">' +
+                link(a.url, hasClinicalTerm(a.title) ? "Read the original study title" : a.title) +
+                '<div class="meta">' +
+                esc(a.year) +
+                " · " +
+                (a.countedOutcome
+                  ? "Counted as " + esc(a.countedOutcome)
+                  : a.disposition === "reading only"
+                    ? "Reading only"
+                    : "Reading only · " + esc(a.disposition)) +
+                (a.preprint ? " · preprint" : "") +
+                " · " +
+                esc(readerText(a.tags.join(", "))) +
+                "</div>" +
+                (hasClinicalTerm(a.quote)
+                  ? link(a.url, "Read the finding in the original paper")
+                  : esc(a.quote)) +
+                "</div>",
+            )
+            .join("") +
+          (data.private
+            ? '<a href="/articles?mechanism=' + g.id + "&kind=" + k + '">All ' + k + " records</a>"
+            : ""),
+      )
+      .join("") +
+    "</details></article>"
+  );
+}
+function research() {
+  for (const [kind, id] of Object.entries({
+    mechanism: "mechanism-list",
+    symptomatic: "symptom-research",
+    biomarker: "biomarker-research",
+  })) {
+    el(id).innerHTML = data.research
+      .filter((g) => g.kind === kind)
+      .map(researchCard)
+      .join("");
+  }
 }
 function dist(s) {
   if (!origin || s.lat == null || s.lon == null) return Infinity;
@@ -280,7 +310,7 @@ function watchButton(id) {
 function summary(t, d) {
   return (
     "<strong>" +
-    esc(t.title) +
+    esc(hasClinicalTerm(t.title) ? "Study " + t.id : t.title) +
     '</strong><div class="meta">' +
     esc(t.id) +
     " · " +
@@ -316,17 +346,19 @@ function detail(t) {
     );
   return (
     "<p>" +
-    esc(t.summary) +
+    esc(readerText(t.summary)) +
     "</p><p>" +
-    esc(t.stopped) +
+    esc(readerText(t.stopped)) +
     "</p>" +
-    t.reasons.map((r) => "<p>" + fitLabels[r.decision] + " · " + esc(r.criterion) + "</p>").join("") +
+    t.reasons
+      .map((r) => "<p>" + fitLabels[r.decision] + " · " + esc(readerText(r.criterion)) + "</p>")
+      .join("") +
     '<p class="meta">' +
     Object.entries(t.tags)
-      .map(([m, h]) => esc(m) + " · " + esc(h.join(", ")))
+      .map(([m, h]) => esc(m) + " · " + esc(readerText(h.join(", "))))
       .join(" / ") +
     '</p><details><summary>Eligibility criteria</summary><div class="criteria">' +
-    esc(t.criteria || "See registry listing.") +
+    esc(readerText(t.criteria) || "See registry listing.") +
     "</div></details><details><summary>Sites and contacts (" +
     sites.length +
     ")</summary><p>" +
@@ -349,11 +381,9 @@ function detail(t) {
     (data.private
       ? '<a href="/trials/' +
         t.id +
-        "?city=" +
-        encodeURIComponent(el("city").value) +
-        "&amp;unit=" +
-        encodeURIComponent(el("unit").value) +
-        '">Enrollment details and personal email draft</a>'
+        '">Local enrollment details</a> · <a href="' +
+        esc(mail) +
+        '">Draft an inquiry email</a>'
       : '<a href="' + esc(mail) + '">Draft an inquiry email</a>') +
     "</p>" +
     watchButton(t.id)
@@ -370,31 +400,11 @@ function card(t, d) {
 }
 document.addEventListener(
   "toggle",
-  async (e) => {
+  (e) => {
     const n = e.target;
     if (!n.open || !n.dataset.trial) return;
     const t = byId.get(n.dataset.trial),
       pane = n.querySelector(".detail");
-    if (data.private && !t.criteria && t.criteria !== "") {
-      pane.textContent = "Loading study details…";
-      try {
-        const response = await fetch("/api/trials/" + encodeURIComponent(t.id));
-        if (!response.ok) throw Error("Study unavailable");
-        const { trial, tags } = await response.json();
-        Object.assign(t, {
-          summary: trial.summary,
-          criteria: trial.eligibility,
-          contacts: trial.central_contacts,
-          reasons: trial.fit_reasons,
-          sites: trial.locations,
-          fit: trial.fit,
-          tags,
-        });
-      } catch {
-        pane.innerHTML = '<a href="/trials/' + encodeURIComponent(t.id) + '">Open local study details</a>';
-        return;
-      }
-    }
     pane.innerHTML = detail(t);
   },
   true,
@@ -428,16 +438,13 @@ document.addEventListener("click", async (e) => {
   }
 });
 function ranking() {
-  let ranked = data.top;
-  if (!data.private) {
-    ranked = ranked
-      .map((r) => {
-        const fit = byId.get(r.id).fit;
-        const points = { likely_eligible: 10, check_with_team: 5, likely_excluded: 0 }[fit];
-        return { ...r, fit, score: +(r.score + points).toFixed(2), parts: { ...r.parts, fit: points } };
-      })
-      .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
-  }
+  const ranked = data.top
+    .map((r) => {
+      const fit = byId.get(r.id).fit;
+      const points = { likely_eligible: 10, check_with_team: 5, likely_excluded: 0 }[fit];
+      return { ...r, fit, score: +(r.score + points).toFixed(2), parts: { ...r.parts, fit: points } };
+    })
+    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
   const rows = ranked.filter((r) => !el("likely").checked || r.fit !== "likely_excluded");
   el("ranking").innerHTML =
     rows
@@ -520,7 +527,7 @@ function find() {
           g
             .sort((a, b) => a[1] - b[1])
             .slice(0, shown)
-            .map(([t, d]) => card(t, d) + (t.stopped ? "<p>" + esc(t.stopped) + "</p>" : ""))
+            .map(([t, d]) => card(t, d) + (t.stopped ? "<p>" + esc(readerText(t.stopped)) + "</p>" : ""))
             .join(""),
       )
       .join("") +
@@ -602,7 +609,7 @@ function setupDetails() {
 }
 async function start() {
   home();
-  grades();
+  research();
   nav();
   trials = JSON.parse(await unpack(data.records));
   byId = new Map(trials.map((t) => [t.id, t]));
@@ -629,29 +636,17 @@ async function start() {
       " of " +
       fmt(data.stats.trials) +
       " studies. The local finder searches the complete database.";
-  el("mechanism").innerHTML += data.grades
+  el("mechanism").innerHTML += data.research
     .map((g) => '<option value="' + g.id + '">' + esc(g.name) + "</option>")
     .join("");
-  if (data.private) {
+  setupDetails();
+  if (data.private && location.search) {
     const params = new URLSearchParams(location.search);
-    for (const [id, key] of Object.entries({
-      age: "age",
-      sex: "sex",
-      city: "home_city",
-      radius: "max_distance",
-      unit: "distance_unit",
-      fit: "fit",
-      country: "country",
-      mechanism: "mechanism",
-    })) {
-      const value = params.get(id) ?? data.defaults[key];
-      if (value != null) el(id).value = value;
+    for (const id of ["age", "sex", "city", "radius", "unit", "fit", "country", "mechanism"]) {
+      if (params.has(id)) el(id).value = params.get(id);
     }
     searchPlaces();
     find();
-    ranking();
-  } else {
-    setupDetails();
   }
   el("likely").onchange = ranking;
   el("filters").onsubmit = (e) => e.preventDefault();
@@ -664,5 +659,6 @@ async function start() {
 start().catch((e) => {
   el("coverage").textContent =
     "Could not open the snapshot. Use a current browser with gzip decompression support.";
+  el("ranking").textContent = el("coverage").textContent;
   console.error(e);
 });

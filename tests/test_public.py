@@ -176,6 +176,27 @@ def test_profile_cannot_change_published_bytes(tmp_path, monkeypatch):
     store.close()
 
 
+def test_trials_for_me_uses_only_browser_details_in_both_editions(tmp_path, monkeypatch):
+    store = Store(tmp_path / "db")
+    trial = study()
+    trial.design["primaryPurpose"] = "TREATMENT"
+    trial.fit = "likely_excluded"
+    trial.fit_reasons = [dict(criterion="private-fit-canary")]
+    store.put_trial(trial, {})
+    monkeypatch.setattr(config, "profile", lambda: pytest.fail("Navigator read the private profile"))
+    for local in (False, True):
+        html = render(store, private=local)
+        data = json.loads(re.search(r'id="data">(.*?)</script>', html, re.S)[1])
+        (record,) = json.loads(gzip.decompress(base64.b64decode(data["records"])))
+        (row,) = data["top"]
+        assert 'id="personal"' in html and "defaults" not in data
+        assert row["id"] == record["id"] == trial.nct_id
+        assert "fit" not in row and "fit" not in row["parts"]
+        assert not {"fit", "reasons", "fit_reasons"} & record.keys()
+        assert record["criteria"] == trial.eligibility and "private-fit-canary" not in str(record)
+    store.close()
+
+
 def test_assembled_artifacts_when_present(monkeypatch):
     if not (ROOT / "_site").exists():
         # A source-only checkout exercises the same assembler in the fixture above.
@@ -191,8 +212,9 @@ def test_assembled_artifacts_when_present(monkeypatch):
     store = Store(os.getenv("PDNAV_DB_PATH", ROOT / "data/pdnav.sqlite3"), public=True)
     try:
         expected = render(store)
-        if (ROOT / "_site/index.html").read_bytes() != expected.encode():
-            pytest.fail("Public HTML differs from anonymous render")
+        for rel in ("_site/index.html", "dist/pd-navigator.html"):
+            if (ROOT / rel).read_bytes() != expected.encode():
+                pytest.fail(f"{rel} differs from anonymous render")
         for name, content in public_files(expected).items():
             if (ROOT / "public-data" / name).read_bytes() != content.encode():
                 pytest.fail("Unexpected public data")

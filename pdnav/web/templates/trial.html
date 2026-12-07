@@ -2,7 +2,7 @@
 {% from "_macros.html" import status_badge, fit_badge with context %}
 {% block title %}{{ t.nct_id }} · PD Navigator{% endblock %}
 {% block content %}
-<h1>{{ t.title }}</h1>
+<h1>{{ t.title|reader_text(t.nct_id) }}</h1>
 <p class="meta">{{ t.nct_id }} · {{ t.phase_label }} · {{ t.sponsor }} {{ status_badge(t) }} {{ fit_badge(t.fit) }}</p>
 <p>{% for mid in tags %}<a class="chip" href="{{ url_for('mechanism_page', mid=mid) }}">{{ MECH[mid].name }}</a>{% endfor %}</p>
 
@@ -42,18 +42,18 @@
 </table></div>
 {% endif %}
 
-<h2>Personal fit</h2>{% for reason in t.fit_reasons %}<p>{{ FIT[reason.decision] }} · {{ reason.criterion }}</p>{% endfor %}
-<p>{{ t.why_stopped }} · {{ 'Results posted' if t.has_results else 'No posted results' }}</p>
-{% for mid,snippets in tags.items() %}<p>{{ MECH[mid].name }} · {{ snippets|join(', ') }}</p>{% endfor %}
+<h2>Personal fit</h2>{% for reason in t.fit_reasons %}<p>{{ FIT[reason.decision] }} · {{ reason.criterion|reader_text }}</p>{% endfor %}
+<p>{{ t.why_stopped|reader_text }} · {{ 'Results posted' if t.has_results else 'No posted results' }}</p>
+{% for mid,snippets in tags.items() %}<p>{{ MECH[mid].name }} · {{ snippets|join(', ')|reader_text }}</p>{% endfor %}
 <form id="watch-study" method="post" action="/watch/{{ t.nct_id }}"><button>Watch {{ t.nct_id }}</button></form>
 <h2>Summary</h2>
-<p class="prewrap">{{ t.summary }}</p>
+<p class="prewrap">{{ t.summary|reader_text }}</p>
 <h2>Interventions</h2>
-<ul>{% for i in t.interventions %}<li><strong>{{ i.name }}</strong> ({{ i.type|lower }}){% if i.description %}: {{ i.description }}{% endif %}</li>{% endfor %}</ul>
+<ul>{% for i in t.interventions %}<li><strong>{{ i.name|reader_text }}</strong> ({{ i.type|lower }}){% if i.description %}: {{ i.description|reader_text }}{% endif %}</li>{% endfor %}</ul>
 
 <div class="grid2">
-  <section><h2>Inclusion criteria</h2><ul>{% for c in info.inclusion %}<li>{{ c }}</li>{% endfor %}</ul></section>
-  <section><h2>Exclusion criteria</h2><ul>{% for c in info.exclusion %}<li>{{ c }}</li>{% endfor %}</ul></section>
+  <section><h2>Inclusion criteria</h2><ul>{% for c in info.inclusion %}<li>{{ c|reader_text }}</li>{% endfor %}</ul></section>
+  <section><h2>Exclusion criteria</h2><ul>{% for c in info.exclusion %}<li>{{ c|reader_text }}</li>{% endfor %}</ul></section>
 </div>
 <p class="meta">Last updated on ClinicalTrials.gov: {{ t.last_update or 'unknown' }}. Always confirm details on the registry page.</p>
 {% endblock %}

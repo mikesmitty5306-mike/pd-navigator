@@ -1,2 +1,2 @@
 {% extends "base.html" %}{% block content %}<h1>Research digest</h1>
-{% for r in rows %}<article><small>{{ r.created }}</small><p>{{ r.body|urlize }}</p></article>{% else %}<p>No digest items yet.</p>{% endfor %}<a href="?page={{ request.args.get('page',1)|int + 1 }}">Older entries</a>{% endblock %}
+{% for r in rows %}<article><small>{{ r.created }}</small><p>{{ r.body|reader_text|urlize }}</p></article>{% else %}<p>No digest items yet.</p>{% endfor %}<a href="?page={{ request.args.get('page',1)|int + 1 }}">Older entries</a>{% endblock %}

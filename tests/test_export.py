@@ -23,7 +23,7 @@ def test_portable_private_split(tmp_path, monkeypatch):
     data = json.loads(re.search(r'id="data">(.*?)</script>', html, re.S)[1])
     assert not data["private"] and data["stats"]["trials"] == 1 and data["places"]
     local = create_app(db).test_client().get("/")
-    assert local.status_code == 200 and b"PRIVATE-CITY" in local.data
+    assert local.status_code == 200 and b"PRIVATE-CITY" not in local.data
     assert locate("Paris, France") == locate("Paris, FR")
 
 
@@ -45,7 +45,7 @@ def test_refresh_completion_preserves_snapshot_source_time(tmp_path):
     store.close()
 
 
-def test_explained_grades_in_both_editions(tmp_path):
+def test_explained_stages_in_both_editions(tmp_path):
     from pdnav.models import Article
 
     path = tmp_path / "test.db"
@@ -63,7 +63,16 @@ def test_explained_grades_in_both_editions(tmp_path):
     store.commit()
     client = create_app(path).test_client()
     for html in (client.get("/").get_data(as_text=True), export(store, tmp_path / "out.html").read_text()):
-        assert "How grades work" in html
+        assert 'href="#research">Research</a>' in html
+        assert 'href="#top">Trials for me</a>' in html
+        assert html.index('<section id="top"') < html.index('<section id="home"')
+        assert (
+            "No treatment has yet been proven to slow Parkinson's. That's true of every approach below, and it's why so many trials are running. These stages show how far each idea has got."
+            in html
+        )
+        assert html.index("Proven for symptoms") < html.index('id="symptom-research"') < html.index('id="mechanism-list"')
+        assert "How this is measured" in html
+        assert not re.search(r"\bgrad(?:e|ed|es)\b", html.split('<script type="application/json"')[0], re.I)
         assert "PubMed + Europe PMC − papers in both = total papers" in html
         assert "Each paper is counted once." in html
         data = json.loads(re.search(r'id="data">(.*?)</script>', html, re.S)[1])
@@ -74,13 +83,15 @@ def test_explained_grades_in_both_editions(tmp_path):
             "Studies found": 0,
             "Parkinson's studies kept (after filtering)": 0,
         }
-        for grade in data["grades"]:
+        for grade in data["research"]:
+            assert bool(grade["stageReason"]) == bool(grade["stage"])
             assert f"→ {grade['clinSupport']:g} " in grade["clinicalExplanation"]
             assert f"→ {grade['preSupport']:g} " in grade["labExplanation"]
             assert f"→ {grade['trialRecord']['score']:g} " in grade["trialExplanation"]
     detail = client.get("/mechanisms/lysosome").get_data(as_text=True)
+    assert "Early research</strong>: the evidence score is below 45." in detail
     assert "1 positive, 0 negative, 0 mixed human result → 42.67" in detail
     assert "0 positive, 0 negative, 0 mixed lab results → 40" in detail
     assert "0 matching interventional trials" in detail
     assert "Reading only" in client.get("/articles?mechanism=lrrk2").get_data(as_text=True)
-    assert "Graded positive" in client.get("/articles?mechanism=lysosome").get_data(as_text=True)
+    assert "Counted as positive" in client.get("/articles?mechanism=lysosome").get_data(as_text=True)

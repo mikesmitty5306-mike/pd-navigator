@@ -29,10 +29,12 @@ def verify(browser, url):
             expect(page.locator("#coverage")).to_contain_text("Offline selection")
             if layout == "desktop phone preview":
                 page.locator("#mode").click()
+            expect(page.locator("nav .active")).to_have_text("Trials for me")
+            expect(page.locator("#top h1")).to_be_in_viewport()
             for dark in (False, True):
                 expect(page.locator("#theme")).to_have_text("Light theme" if dark else "Dark theme")
                 expect(page.locator("body")).to_have_css("color-scheme", "dark" if dark else "light")
-                for section in ("home", "grades", "top", "find", "details", "about"):
+                for section in ("top", "research", "home", "find", "details", "about"):
                     tab = page.locator(f'nav a[href="#{section}"]')
                     if mobile:
                         tab.tap()
@@ -40,6 +42,27 @@ def verify(browser, url):
                         tab.click()
                     expect(page.locator(f"#{section}")).to_be_visible()
                     expect(page.locator("main section:visible")).to_have_count(1 if phone else 6)
+                    if section == "research":
+                        card = page.locator("#mechanism-list article").first
+                        expect(page.locator("#research article").first).to_contain_text("Proven for symptoms")
+                        for grade in page.locator("#data").evaluate("el => JSON.parse(el.textContent).research"):
+                            if grade["stage"]:
+                                line = f"{grade['stage']}: {grade['stageReason']}"
+                                group = page.locator("#research article").filter(
+                                    has=page.get_by_role("heading", name=grade["name"], exact=True)
+                                )
+                                expect(group.locator(".stage")).to_have_text(line)
+                        expect(card).to_contain_text("active trial")
+                        expect(card).to_contain_text("Furthest phase")
+                        expect(card).to_contain_text("Research momentum")
+                        measured = card.get_by_text("How this is measured", exact=True)
+                        score = card.get_by_text("Research score:", exact=False)
+                        expect(score).to_be_hidden()
+                        measured.click()
+                        expect(score).to_be_visible()
+                        measured.click()
+                        expect(page.locator("#symptom-research article")).to_have_count(1)
+                        expect(page.get_by_role("heading", name="Proven for symptoms")).to_be_visible()
                     if phone:
                         # The bottom bar must be reachable without scrolling to the end of the tab.
                         assert page.locator("nav").evaluate("""nav => {

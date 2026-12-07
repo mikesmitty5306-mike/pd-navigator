@@ -1,5 +1,7 @@
 """Loopback Flask app. Personal defaults and inquiry drafts stay on the host."""
 
+import re
+
 from flask import Flask, abort, g, jsonify, redirect, render_template, request
 
 from .. import analysis, config, grading
@@ -11,6 +13,12 @@ from ..storage import Store
 def create_app(db_path=None):
     app = Flask(__name__)
     app.config["DB_PATH"] = str(db_path or config.DB_PATH)
+
+    @app.template_filter("reader_text")
+    def reader_text(value, source_label=None):
+        if source_label and re.search(r"\bgrades?\b", value or "", re.I):
+            return source_label
+        return re.sub(r"\bgrade(s?)\b", r"level\1", value or "", flags=re.I)
 
     @app.before_request
     def check_origin():
@@ -66,7 +74,7 @@ def create_app(db_path=None):
 
     @app.get("/mechanisms")
     def mechanisms_page():
-        return redirect("/#grades")
+        return redirect("/#research")
 
     @app.get("/mechanisms/<mid>")
     def mechanism_page(mid):
@@ -84,7 +92,7 @@ def create_app(db_path=None):
         return render_template(
             "mechanism.html",
             m=mech.BY_ID[mid],
-            grade=score.summary(),
+            research=score.summary(),
             counted_trials=set(score.trial_ids),
             recent=recent,
             matched=matched,
@@ -115,7 +123,7 @@ def create_app(db_path=None):
         tags = {x.uid: store().tags_for("article", x.uid) for x in items}
         mid = a.get("mechanism")
         dispositions = {
-            x.uid: grading.paper_results(x.title, x.abstract, x.outcome, tags[x.uid])[mid]
+            x.uid: grading.paper_results(x.title, x.abstract, x.outcome, tags[x.uid], x.evidence)[mid]
             for x in items
             if mid in tags[x.uid]
         }
@@ -173,14 +181,14 @@ def create_app(db_path=None):
     @app.get("/api/mechanisms")
     def api_mechanisms():
         rows = []
-        for grade in analysis.rank_mechanisms(store()):
-            row = grade.summary()
+        for mechanism in analysis.rank_mechanisms(store()):
+            row = mechanism.summary()
             row.update(
                 trial_count=row["trials"],
-                trials=grade.trial_ids,
+                trials=mechanism.trial_ids,
                 score=row["success"],
-                active_trials=grade.active,
-                max_phase=grade.phase,
+                active_trials=mechanism.active,
+                max_phase=mechanism.phase,
             )
             rows.append(row)
         return jsonify(rows)
@@ -220,13 +228,15 @@ def create_app(db_path=None):
 
     @app.get("/digest")
     def digest():
-        from ..alerts import init
+        from ..alerts import digest_text, init
 
         init(store())
         rows = store().conn.execute(
             "SELECT body,created FROM digest_items UNION ALL SELECT json_extract(details,'$.title') || ' · ' || kind || ' · https://clinicaltrials.gov/study/' || nct AS body,created FROM trial_events ORDER BY created DESC LIMIT 100 OFFSET ?",
             (100 * (max(1, request.args.get("page", 1, type=int)) - 1),),
         )
-        return render_template("digest.html", rows=rows)
+        return render_template(
+            "digest.html", rows=[dict(created=r["created"], body=digest_text(r["body"])) for r in rows]
+        )
 
     return app

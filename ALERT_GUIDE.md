@@ -17,10 +17,10 @@ Open the study link to read the change, nearest location and participation crite
 
 **What to expect**
 
-New nearby studies, nearby recruiting sites and changes to watched studies may trigger a message. Several changes can arrive together. Alerts wait overnight and there are at most three automatic pushes during a day. Papers and mechanism-grade changes go into a weekly digest. Ask your helper to change that to daily if you prefer.
+New nearby studies, nearby recruiting sites and changes to watched studies may trigger a message. Several changes can arrive together. Alerts wait overnight and there are at most three automatic pushes during a day. Papers and changes in research stages go into a weekly digest. Ask your helper to change that to daily if you prefer.
 
 **Pause or stop**
 
 Open **/setup** and choose **Pause alerts**. Choose **Resume alerts** when ready. You can also unsubscribe from the topic in ntfy. Your helper can turn off the hourly job. Keep the private subscription and any email drafts to yourself.
 
-Information only, not medical advice. A promising grade cannot establish that a treatment works for you. Confirm details on ClinicalTrials.gov and take part through the study team and your own doctors.
+Information only, not medical advice. Your study team can help you interpret the findings. Confirm details on ClinicalTrials.gov and take part through the study team and your own doctors.

@@ -62,6 +62,28 @@ SAFETY_ENDPOINT = re.compile(
 EFFICACY_ENDPOINT = re.compile(
     r"\b(?:efficacy|motor|gait|symptoms?|progression|survival|neurodegeneration|UPDRS)\b", re.I
 )
+# Tie the direction to the symptom itself. A progression endpoint can move in
+# the opposite direction in the very same sentence.
+SYMPTOM_BURDEN = (
+    r"(?:motor (?:scores?|deficits?|symptoms?|fluctuations?)|(?:non[- ]motor )?symptoms?|"
+    r"tremor|rigidity|stiffness|bradykinesia|dyskinesia|off[- ]time|(?:MDS[- ])?UPDRS(?:[- ]III)?(?: scores?)?)"
+)
+FUNCTION = r"(?:motor function|gait|walking|balance|mobility)"
+SYMPTOM = rf"(?:{SYMPTOM_BURDEN}|{FUNCTION})"
+SYMPTOM_CHANGE = re.compile(
+    rf"\b(?P<negative>(?:did not (?:significantly )?(?:improve|reduce)|failed to (?:improve|reduce)|"
+    rf"no (?:significant )?(?:improvement|difference|change) in|worsened) (?:the )?{SYMPTOM}|"
+    rf"reduced {FUNCTION}|{SYMPTOM} (?:was |were )?(?:unchanged|did not improve|worsened))\b|"
+    rf"\b(?:(?:improved|restored) (?:the )?{SYMPTOM}|(?:reduced|relieved) (?:daily )?{SYMPTOM_BURDEN}|"
+    rf"{SYMPTOM} (?:was |were )?(?:significantly )?improved)\b",
+    re.I,
+)
+
+
+def symptom_directions(clause):
+    return {"negative" if hit["negative"] else "positive" for hit in SYMPTOM_CHANGE.finditer(clause)}
+
+
 GENERIC_RESULT = re.compile(
     r"^(?:(?:results?|conclusions?)\s*:\s*)?(?:there (?:was|were)\b|no\b|(?:did not|significantly|improved|reduced|met|failed)\b|"
     r"(?:the |our )?(?:treatment|intervention|study drug|drug|trial|study|primary|motor|scores?|patients?|participants?|groups?|we)\b)",
@@ -119,13 +141,19 @@ def _split_findings(clause, mids):
     return [clause]
 
 
-def paper_results(title, abstract, outcome, mids):
-    """Return the grade disposition for each topical tag, including older stored records."""
-    if outcome not in DIRECTIONS:
+def paper_results(title, abstract, outcome, mids, evidence=None):
+    """Return the evidence disposition for each topical tag, including older stored records."""
+    directional = outcome in DIRECTIONS
+    if not directional and (
+        "symptomatic" not in mids
+        or evidence not in ("clinical", "animal", "in_vitro")
+        or re.search(r"\bprotocol\b", title, re.I)
+        or not SYMPTOM_CHANGE.search(abstract or title)
+    ):
         return dict.fromkeys(mids, outcome)
     healthy = HEALTHY.search(title + " " + abstract)
     if healthy and not PD_GROUP.search(abstract):
-        return dict.fromkeys(mids, "healthy volunteers")
+        return {mid: "healthy volunteers" if directional or mid == "symptomatic" else outcome for mid in mids}
 
     # Structured abstracts can quote several prior results in the background.
     # Keep the current study starting with its objective or methods.
@@ -153,7 +181,8 @@ def paper_results(title, abstract, outcome, mids):
     safety_only = False
     for clause in clauses:
         directions = {k for k in ("positive", "negative") if re.search(mech.OUTCOMES[k], clause, re.I)}
-        if not directions:
+        symptoms = symptom_directions(clause) if "symptomatic" in mids else set()
+        if not directions and not symptoms:
             continue
         if healthy and (HEALTHY.search(clause) or not PD_GROUP.search(clause)):
             continue
@@ -163,13 +192,19 @@ def paper_results(title, abstract, outcome, mids):
         direct = {mid for mid in mids if _tested(clause, mid)}
         attributed = direct or (studied if len(studied) == 1 and GENERIC_RESULT.match(clause) else set())
         for mid in attributed:
-            hits[mid].update(directions)
+            if mid == "symptomatic":
+                if len(attributed) == 1:
+                    hits[mid].update(symptoms)
+            elif directional:
+                hits[mid].update(directions)
 
     return {
         mid: "mixed"
         if len(found) == 2
         else next(iter(found))
         if found
+        else outcome
+        if not directional
         else "safety"
         if safety_only
         else "reading only"
@@ -188,11 +223,18 @@ def _describes_arm(clause, name, mid):
 
 
 def trial_mechanisms(trial, mids):
-    if trial.study_type != "INTERVENTIONAL" or _safety_only(trial.title):
+    if _safety_only(trial.title):
         return set()
     if HEALTHY.search(trial.title) or (
         HEALTHY.search(trial.summary) and not PD_GROUP.search(trial.title + " " + trial.summary)
     ):
+        return set()
+    return intervention_mechanisms(trial, mids)
+
+
+def intervention_mechanisms(trial, mids):
+    """Attribute interventions to their mechanisms, including in safety studies."""
+    if trial.study_type != "INTERVENTIONAL":
         return set()
     matched = set()
     for arm in trial.interventions:

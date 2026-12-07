@@ -31,12 +31,12 @@ def test_ranking():
     t = study()
     t.design = {"primaryPurpose": "TREATMENT", "allocation": "RANDOMIZED"}
     pipeline.save_trial(store, t)
-    grades = [g.summary() for g in analysis.rank_mechanisms(store)]
-    assert next(g for g in grades if g["id"] == "lysosome")["trialRecord"]["phase"] == 2
-    assert next(g for g in grades if g["id"] == "biomarkers")["grade"] == "n/a"
+    stages = [g.summary() for g in analysis.rank_mechanisms(store)]
+    assert next(g for g in stages if g["id"] == "lysosome")["trialRecord"]["phase"] == 2
+    assert next(g for g in stages if g["id"] == "biomarkers")["stage"] is None
     items, total = store.search_articles(q="LRRK2", mechanism="lrrk2")
     assert total == 1 and items[0].category == "genetic_pd"
-    (r,) = analysis.rank_trials([t], store.all_tags("trial"), grades)
+    (r,) = analysis.rank_trials([t], store.all_tags("trial"), stages)
     assert r["score"] == round(sum(r["parts"].values()), 2)
     t.status = "TERMINATED"
     t.why_stopped = "Futility at interim analysis"
@@ -46,7 +46,7 @@ def test_ranking():
     ]["stopped"]
 
 
-def test_results_drive_grades():
+def test_results_drive_stages():
     store = Store(":memory:")
     for i in range(6):
         pipeline.save_article(
@@ -76,17 +76,27 @@ def test_safety_negation_in_stop_reason():
     assert analysis.adverse_stop("New safety information") == "safety"
 
 
-def test_grade_boundaries_from_evidence_and_phase():
+def test_stage_boundaries_from_evidence_and_phase():
     from collections import Counter
 
     from pdnav.mechanisms import BY_ID
 
-    g = analysis.Grade(BY_ID["lrrk2"], clinical=Counter(positive=8, negative=5))
-    for phase, boundary, grade_at, grade_below in ((4, 65, "A", "B"), (2, 55, "B", "C"), (0, 45, "C", "D")):
+    g = analysis.MechanismScore(BY_ID["lrrk2"], clinical=Counter(positive=8, negative=5))
+    for phase, boundary, stage_at, stage_below in (
+        (4, 65, "Encouraging human results", "Being tested in people"),
+        (2, 55, "Being tested in people", "Early human testing"),
+        (0, 45, "Early human testing", "Early research"),
+    ):
         g.phase = phase
         g.lab = Counter(positive=8, negative=5)
         row = g.summary()
-        assert (row["success"], row["grade"]) == (boundary, grade_at)
+        assert (row["success"], row["stage"]) == (boundary, stage_at)
         g.lab = Counter(positive=5, negative=5)
         row = g.summary()
-        assert (row["success"], row["grade"]) == (boundary - 2.5, grade_below)
+        assert (row["success"], row["stage"]) == (boundary - 2.5, stage_below)
+
+    g.active_phase1 = 2
+    assert g.research_stage(55)[0] == "Being tested in people"
+    g.active_phase2_3 = 1
+    assert g.research_stage(55) == ("Being tested in people", "1 active phase 2–3 trial.")
+    assert g.research_stage(65)[0] == "Encouraging human results"

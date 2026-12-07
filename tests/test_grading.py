@@ -35,15 +35,15 @@ def test_paper_must_test_the_intervention_and_retains_background_tags():
         "Levodopa in LRRK2 carriers",
         "Ambroxol has been studied in PD. Levodopa significantly improved motor function.",
     )
-    grades = {g["id"]: g for g in snapshot(s)["grades"]}
-    assert grades["lysosome"]["clinical"] == {"positive": 1, "reading only": 1}
-    assert grades["lrrk2"]["clinical"] == {"reading only": 2}
-    assert grades["lrrk2"]["lab"] == {"positive": 1}
-    assert {p["title"] for p in grades["lrrk2"]["papers"] if not p["gradedOutcome"]} == {
+    stages = {g["id"]: g for g in snapshot(s)["research"]}
+    assert stages["lysosome"]["clinical"] == {"positive": 1, "reading only": 1}
+    assert stages["lrrk2"]["clinical"] == {"reading only": 2}
+    assert stages["lrrk2"]["lab"] == {"positive": 1}
+    assert {p["title"] for p in stages["lrrk2"]["papers"] if not p["countedOutcome"]} == {
         "Ambroxol in Parkinson disease",
         "Levodopa in LRRK2 carriers",
     }
-    assert grades["lrrk2"]["articles"] == s.search_articles(mechanism="lrrk2")[1] == 3
+    assert stages["lrrk2"]["articles"] == s.search_articles(mechanism="lrrk2")[1] == 3
 
 
 @pytest.mark.parametrize("joiner", [", whereas ", " and "])
@@ -77,14 +77,14 @@ def test_outcomes_are_assigned_to_the_tested_arm(joiner):
 def test_neutral_reports_are_listed(title, abstract, disposition):
     s = Store(":memory:")
     add_paper(s, "a", title, abstract)
-    g = next(g for g in snapshot(s)["grades"] if g["id"] == "lysosome")
+    g = next(g for g in snapshot(s)["research"] if g["id"] == "lysosome")
     assert g["clinical"] == {disposition: 1}
     (paper,) = g["papers"]
     assert paper["title"] == title and g["articles"] == 1
     if disposition in grading.DIRECTIONS:
-        assert paper["gradedOutcome"] == "positive" and g["clinSupport"] > 40
+        assert paper["countedOutcome"] == "positive" and g["clinSupport"] > 40
     else:
-        assert paper["gradedOutcome"] is None and g["clinSupport"] == 40
+        assert paper["countedOutcome"] is None and g["clinSupport"] == 40
 
 
 @pytest.mark.parametrize(
@@ -99,19 +99,61 @@ def test_neutral_reports_are_listed(title, abstract, disposition):
     ],
 )
 def test_support_prior_and_confidence(counts, expected):
-    assert analysis.Grade.support(Counter(counts)) == pytest.approx(expected)
+    assert analysis.MechanismScore.support(Counter(counts)) == pytest.approx(expected)
 
 
-@pytest.mark.parametrize("human,limited,letter", [(0, True, "C"), (2, True, "C"), (3, False, "A")])
-def test_limited_evidence_caps_high_grades(human, limited, letter):
-    g = analysis.Grade(
+@pytest.mark.parametrize(
+    "human,limited",
+    [
+        (0, True),
+        (2, True),
+        (3, False),
+    ],
+)
+def test_limited_findings_are_disclosed_with_the_evidence_score(human, limited):
+    g = analysis.MechanismScore(
         BY_ID["lrrk2"],
         phase=4,
         active=4,
         lab=Counter(positive=100),
         clinical=Counter(positive=human, safety=20),
     )
-    assert (g.summary()["limited"], g.summary()["grade"]) == (limited, letter)
+    row = g.summary()
+    assert row["limited"] == limited
+    assert row["success"] >= 65 and row["stage"] == "Encouraging human results"
+
+
+def test_stage_counts_active_trials_of_the_intervention_once_per_mechanism():
+    store = Store(":memory:")
+
+    def add(nct, phases, status="RECRUITING", drug="DNL151", study="INTERVENTIONAL"):
+        t = Trial(
+            nct, title="Safety and tolerability in LRRK2 carriers", status=status,
+            study_type=study, phases=phases, interventions=[{"name": drug}, {"name": drug}],
+        )
+        store.put_trial(t, pipeline.trial_tags(t))
+
+    def result():
+        return next(s.summary() for s in analysis.rank_mechanisms(store) if s.mechanism.id == "lrrk2")
+
+    for status in ("COMPLETED", "TERMINATED", "SUSPENDED", "ENROLLING_BY_INVITATION", "AVAILABLE"):
+        add(status, ["PHASE2"], status)
+    add("background", ["PHASE2"], drug="Levodopa")
+    add("placebo", ["PHASE3"], drug="Placebo matching DNL151")
+    add("observational", ["PHASE2"], study="OBSERVATIONAL")
+    add("unphased", [])
+    add("phase4", ["PHASE4"])
+    assert result()["stage"] == "Early research"
+    add("first", ["PHASE1"])
+    row = result()
+    assert (row["stage"], row["stageReason"]) == ("Early human testing", "1 active phase 1 trial.")
+    add("second", ["PHASE1", "PHASE2"], "NOT_YET_RECRUITING")
+    add("third", ["PHASE3"], "ACTIVE_NOT_RECRUITING")
+    add("combined", ["PHASE2", "PHASE3"])
+    row = result()
+    assert (row["stage"], row["stageReason"]) == ("Being tested in people", "3 active phase 2–3 trials.")
+    # Safety-only studies establish testing activity without contributing to the evidence score.
+    assert row["success"] == 30 and row["trialRecord"]["score"] == 0
 
 
 def test_only_targeted_interventional_studies_drive_trial_record():
@@ -159,15 +201,15 @@ def test_only_targeted_interventional_studies_drive_trial_record():
         [{"name": "Levodopa", "description": "Levodopa targets LRRK2."}],
         status="RECRUITING",
     )
-    grades = {g.mechanism.id: g for g in analysis.rank_mechanisms(s)}
-    lrrk2 = grades["lrrk2"]
+    stages = {g.mechanism.id: g for g in analysis.rank_mechanisms(s)}
+    lrrk2 = stages["lrrk2"]
     assert set(lrrk2.trial_ids) == {"matching", "matching-stop"}
     assert lrrk2.summary()["trialRecord"] == dict(
         phase=2, active=1, score=33, stopped=[dict(id="matching-stop", reason="Futility")]
     )
     assert "2 matching interventional trials" in lrrk2.summary()["trialExplanation"]
     assert "→ 33" in lrrk2.summary()["trialExplanation"]
-    assert grades["symptomatic"].phase == 4 and grades["asyn_aggregation"].phase == 0
+    assert stages["symptomatic"].phase == 4 and stages["asyn_aggregation"].phase == 0
 
 
 def test_study_population_and_safety_only_registry_trials():
@@ -211,3 +253,38 @@ def test_separate_arms_reporting_safety_and_efficacy():
     text = "Ambroxol was well tolerated and levodopa significantly improved gait."
     results = grading.paper_results("", text, "positive", ["lysosome", "symptomatic"])
     assert results["lysosome"] not in grading.DIRECTIONS and results["symptomatic"] == "positive"
+
+
+@pytest.mark.parametrize(
+    "finding,expected",
+    [
+        ("Levodopa significantly slowed progression.", "reading only"),
+        ("Levodopa did not slow progression but significantly improved motor scores.", "positive"),
+        ("Levodopa significantly improved motor scores and did not slow progression.", "positive"),
+        ("Levodopa reduced tremor.", "positive"),
+        ("Levodopa did not improve gait.", "negative"),
+        ("Levodopa reduced mobility.", "negative"),
+        ("Levodopa significantly improved gait but levodopa did not reduce tremor.", "mixed"),
+    ],
+)
+def test_symptom_score_counts_only_changes_in_symptoms(finding, expected):
+    s = Store(":memory:")
+    add_paper(s, "symptom-study", "Levodopa in Parkinson disease", finding)
+    result = next(g for g in snapshot(s)["research"] if g["kind"] == "symptomatic")
+    assert result["articles"] == 1 and result["clinical"] == {expected: 1}
+    (paper,) = result["papers"]
+    if expected in grading.DIRECTIONS:
+        assert paper["countedOutcome"] == expected and paper["quote"]
+    else:
+        assert paper["countedOutcome"] is None and result["clinSupport"] == 40
+
+
+def test_progression_study_does_not_take_credit_for_another_drugs_symptom_finding():
+    result = grading.paper_results(
+        "Levodopa and ambroxol in Parkinson disease",
+        "Levodopa did not slow progression and ambroxol reduced tremor.",
+        "negative",
+        ["symptomatic", "lysosome"],
+        "clinical",
+    )
+    assert result["symptomatic"] == "reading only"

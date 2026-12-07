@@ -8,18 +8,18 @@
 
 {% macro article_row(a, tags) -%}
   <li class="article">
-    <a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title or '(untitled)' }}</a>
+    <a href="{{ a.url }}" target="_blank" rel="noopener">{{ (a.title or '(untitled)')|reader_text('Read the original study title') }}</a>
     <div class="meta">
       {{ a.year or 'n.d.' }} · {{ a.journal }}{% if a.authors %} · {{ a.authors[0] }}{% if a.authors|length > 1 %} et al.{% endif %}{% endif %}
       {% if a.is_preprint %}<span class="badge warn">Preprint, not peer reviewed</span>{% endif %}
       <span class="badge">{{ EVID.get(a.evidence, a.evidence) }}</span>
       <span class="badge">{{ a.kind }} · {{ a.outcome }}</span>
       {% if dispositions is defined and a.uid in dispositions %}
-        <span class="badge">{% if dispositions[a.uid] in ('positive', 'negative', 'mixed') %}Graded {{ dispositions[a.uid] }}{% else %}Reading only{% endif %}</span>
+        <span class="badge">{% if dispositions[a.uid] in ('positive', 'negative', 'mixed') %}Counted as {{ dispositions[a.uid] }}{% else %}Reading only{% endif %}</span>
       {% endif %}
-      {% if a.outcome_text %}<details><summary>Outcome evidence</summary>{{ a.outcome_text }}</details>{% endif %}
-      <small>{{ a.evidence_text }} · {{ a.category }}{% if a.category_text %} · {{ a.category_text }}{% endif %}</small>
-      {% for mid, snippets in tags.items() %}<small>{{ MECH[mid].name }} · {{ snippets|join(', ') }}</small>{% endfor %}
+      {% if a.outcome_text %}<details><summary>Outcome evidence</summary>{{ a.outcome_text|reader_text("See the original paper for the finding.") }}</details>{% endif %}
+      <small>{{ a.evidence_text|reader_text }} · {{ a.category }}{% if a.category_text %} · {{ a.category_text|reader_text }}{% endif %}</small>
+      {% for mid, snippets in tags.items() %}<small>{{ MECH[mid].name }} · {{ snippets|join(', ')|reader_text }}</small>{% endfor %}
       {% if a.category == 'genetic_pd' %}<span class="badge fit-includes_genetic_pd">Genetic PD</span>{% endif %}
       {% for mid in tags %}<a class="chip" href="{{ url_for('mechanism_page', mid=mid) }}">{{ MECH[mid].name }}</a>{% endfor %}
     </div>

@@ -39,7 +39,7 @@ def public_files(html):
     if snapshot["private"] or "defaults" in snapshot:
         raise ValueError("Expected a public export.")
     records = json.loads(gzip.decompress(base64.b64decode(snapshot["records"])))
-    research = {key: snapshot[key] for key in ("grades", "top", "years", "evidence", "funnel")}
+    research = {key: snapshot[key] for key in ("research", "top", "years", "evidence", "funnel")}
     research["trials"] = sorted(records, key=lambda r: r["id"])
     files = {"counts.json": snapshot["stats"], "snapshot.json": research}
     return {

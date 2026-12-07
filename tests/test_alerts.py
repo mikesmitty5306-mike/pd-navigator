@@ -197,3 +197,18 @@ def test_watched_study_outside_finder(monkeypatch):
     alerts.observe(s, P, NOW)
     assert s.conn.execute("SELECT 1 FROM trial_events WHERE kind='results posted'").fetchone()
     assert s.stats()["trials"] == 0
+
+
+def test_old_digest_and_baseline_use_named_stages():
+    store, _ = seeded()
+    alerts.set_value(store, "grade_baseline", '{"cell":"C"}')
+    row = dict(id="cell", name="Cell replacement", stage="Early human testing")
+    alerts.research(store, [row], NOW)
+    assert not store.conn.execute("SELECT body FROM digest_items").fetchall()
+    row["stage"] = "Being tested in people"
+    alerts.research(store, [row], NOW)
+    (message,) = store.conn.execute("SELECT body FROM digest_items").fetchone()
+    assert "Early human testing → Being tested in people" in message and message.endswith("/#research")
+    assert alerts.digest_text("Cell replacement · C → B · https://example.org/#grades") == (
+        "Cell replacement · Early human testing → Being tested in people · https://example.org/#research"
+    )
