@@ -43,14 +43,32 @@ def file_lock(path):
                 fcntl.flock(f, fcntl.LOCK_UN)
 
 
-def signatures(now):
-    def sig(names):
-        return hashlib.sha256(b"".join(Path(__file__).with_name(n).read_bytes() for n in names)).hexdigest()
+def taxonomy_signature():
+    names = ["mechanisms.py", "screen.py", "pipeline.py"]
+    return hashlib.sha256(b"".join(Path(__file__).with_name(n).read_bytes() for n in names)).hexdigest()
 
+
+def signatures(now):
     return (
-        sig(["mechanisms.py", "screen.py", "pipeline.py"]),
+        taxonomy_signature(),
         alerts.fingerprint([config.profile(), now.year]),
     )
+
+
+def refresh_sources(store, previous, now):
+    n = 0
+    errors = []
+    for source in pipeline.ALL_SOURCES:
+        state = previous.get(source, {})
+        since = date.fromisoformat(state["watermark"]) - timedelta(days=2) if state.get("watermark") else None
+        due = (now.date() - timedelta(days=int(now.hour < 2))).isoformat()
+        if source == "clinicaltrials" and (state.get("full_date") or "") < due:
+            since = None
+        n += pipeline.ingest(store, [source], since=since)[source]
+        last = store.recent_runs(1)[0]
+        if last["status"] == "error":
+            errors.append(source + " · " + last["message"])
+    return n, errors
 
 
 def refresh(store, now=None, notifier=None):
@@ -70,20 +88,7 @@ def refresh(store, now=None, notifier=None):
             if alerts.setting(store, "baseline") is None:
                 alerts.observe(store, now=now)
                 alerts.research(store, [g.summary() for g in analysis.rank_mechanisms(store)], now)
-            for source in pipeline.ALL_SOURCES:
-                state = previous.get(source, {})
-                since = (
-                    date.fromisoformat(state["watermark"]) - timedelta(days=2)
-                    if state.get("watermark")
-                    else None
-                )
-                due = (now.date() - timedelta(days=int(now.hour < 2))).isoformat()
-                if source == "clinicaltrials" and (state.get("full_date") or "") < due:
-                    since = None
-                n += pipeline.ingest(store, [source], since=since)[source]
-                last = store.recent_runs(1)[0]
-                if last["status"] == "error":
-                    errors.append(source + " · " + last["message"])
+            n, errors = refresh_sources(store, previous, now)
             taxonomy, profile = signatures(now)
             if alerts.setting(store, "taxonomy_signature") != taxonomy:
                 pipeline.retag(store)

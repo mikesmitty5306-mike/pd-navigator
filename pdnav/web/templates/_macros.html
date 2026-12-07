@@ -14,6 +14,9 @@
       {% if a.is_preprint %}<span class="badge warn">Preprint, not peer reviewed</span>{% endif %}
       <span class="badge">{{ EVID.get(a.evidence, a.evidence) }}</span>
       <span class="badge">{{ a.kind }} · {{ a.outcome }}</span>
+      {% if dispositions is defined and a.uid in dispositions %}
+        <span class="badge">{% if dispositions[a.uid] in ('positive', 'negative', 'mixed') %}Graded {{ dispositions[a.uid] }}{% else %}Reading only{% endif %}</span>
+      {% endif %}
       {% if a.outcome_text %}<details><summary>Outcome evidence</summary>{{ a.outcome_text }}</details>{% endif %}
       <small>{{ a.evidence_text }} · {{ a.category }}{% if a.category_text %} · {{ a.category_text }}{% endif %}</small>
       {% for mid, snippets in tags.items() %}<small>{{ MECH[mid].name }} · {{ snippets|join(', ') }}</small>{% endfor %}

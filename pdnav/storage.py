@@ -41,7 +41,6 @@ CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY,value TEXT);
 CREATE TABLE IF NOT EXISTS trials (
     nct_id TEXT PRIMARY KEY,
     status TEXT,
-    fit TEXT,
     data TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
@@ -72,7 +71,8 @@ def _now() -> str:
 
 
 class Store:
-    def __init__(self, path: str | Path):
+    def __init__(self, path: str | Path, *, public=False):
+        self.public = public
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.conn = sqlite3.connect(str(path), timeout=60)
@@ -80,6 +80,8 @@ class Store:
         if str(path) != ":memory:":
             self.conn.execute("PRAGMA journal_mode=WAL")
         self.conn.executescript(SCHEMA)
+        if not public and "fit" not in {r[1] for r in self.conn.execute("PRAGMA table_info(trials)")}:
+            self.conn.execute("ALTER TABLE trials ADD COLUMN fit TEXT")
 
     def close(self) -> None:
         self.conn.close()
@@ -210,12 +212,18 @@ class Store:
         return Trial.from_dict(json.loads(row["data"])) if row else None
 
     def put_trial(self, t: Trial, tags: dict[str, list[str]]) -> None:
+        record = t.to_dict()
+        if self.public:
+            record.pop("fit")
+            record.pop("fit_reasons")
         self.conn.execute(
-            """INSERT INTO trials(nct_id,status,fit,data,updated_at) VALUES (?,?,?,?,?)
-               ON CONFLICT(nct_id) DO UPDATE SET status=excluded.status, fit=excluded.fit,
-                 data=excluded.data, updated_at=excluded.updated_at""",
-            (t.nct_id, t.status, t.fit, json.dumps(t.to_dict()), _now()),
+            """INSERT INTO trials(nct_id,status,data,updated_at) VALUES (?,?,?,?)
+               ON CONFLICT(nct_id) DO UPDATE SET status=excluded.status,
+               data=excluded.data, updated_at=excluded.updated_at""",
+            (t.nct_id, t.status, json.dumps(record), _now()),
         )
+        if not self.public:
+            self.conn.execute("UPDATE trials SET fit=? WHERE nct_id=?", (t.fit, t.nct_id))
         self._set_tags("trial", t.nct_id, tags)
 
     def delete_trial(self, nct_id: str) -> None:

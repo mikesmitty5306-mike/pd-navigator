@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>{{ m.name }}</h1><p>{{ m.description }}</p>
-<section class="stats"><div><strong>{{ grade.grade }}</strong><span>Success grade · {{ grade.success }}/100{% if grade.limited %} · Limited evidence{% endif %}</span></div><div><strong>{{ grade.clinSupport }}</strong><span>Clinical support</span></div><div><strong>{{ grade.preSupport }}</strong><span>Lab support</span></div><div><strong>{{ grade.trialRecord.score }}</strong><span>Trial record</span></div></section>
-<p>{{ grade.trialRecord.active }} active interventional trials · Furthest phase {{ grade.trialRecord.phase }} · Publication momentum {{ grade.momentum or 'unavailable' }}</p>
+<section class="stats"><div><strong>{{ grade.grade }}</strong><span>Success grade · {{ grade.success }}/100{% if grade.limited %} · Limited evidence{% endif %}</span></div><div><strong>{{ grade.clinSupport }}</strong><span>Clinical support</span><p>{{ grade.clinicalExplanation }}</p></div><div><strong>{{ grade.preSupport }}</strong><span>Lab support</span><p>{{ grade.labExplanation }}</p></div><div><strong>{{ grade.trialRecord.score }}</strong><span>Trial record</span><p>{{ grade.trialExplanation }}</p></div></section>
+<p>Publication momentum {{ grade.momentum or 'unavailable' }}</p>
 {% for stop in grade.trialRecord.stopped %}<p><a href="/trials/{{ stop.id }}">{{ stop.id }}</a> · {{ stop.reason }}</p>{% endfor %}
-<h2>Results</h2><p><a href="/articles?mechanism={{ m.id }}&kind=clinical">Every human result</a> · <a href="/articles?mechanism={{ m.id }}&kind=lab">Every lab result</a></p>
+<h2>Reading list</h2><p><a href="/articles?mechanism={{ m.id }}&kind=clinical">All human papers</a> · <a href="/articles?mechanism={{ m.id }}&kind=lab">All lab papers</a></p>
 {% for heading,items in [('Matches my profile',matched),('Recent research',recent)] %}<h3>{{ heading }}</h3><ul>{% for a in items %}<li><a href="{{ a.url }}">{{ a.title }}</a> · {{ a.year }} · {{ a.outcome }}</li>{% else %}<li>No records.</li>{% endfor %}</ul>{% endfor %}
-<h2>Studies</h2><ul>{% for t in trials %}<li><a href="/trials/{{ t.nct_id }}">{{ t.title }}</a> · {{ t.phase_label }} · {{ t.status_label }}</li>{% endfor %}</ul>
+<h2>Related studies</h2><ul>{% for t in trials %}<li><a href="/trials/{{ t.nct_id }}">{{ t.title }}</a> · {{ t.phase_label }} · {{ t.status_label }} · {{ "Counted in trial record" if t.nct_id in counted_trials else "Reading only" }}</li>{% endfor %}</ul>
 {% endblock %}

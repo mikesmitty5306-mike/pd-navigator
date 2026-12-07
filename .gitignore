@@ -9,3 +9,7 @@ __pycache__/
 *.bundle
 *.sqlite3*
 profile.toml.lock
+seed/
+_site/
+dist/
+public-repo/

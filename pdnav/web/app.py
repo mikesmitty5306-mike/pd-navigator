@@ -2,7 +2,7 @@
 
 from flask import Flask, abort, g, jsonify, redirect, render_template, request
 
-from .. import analysis, config
+from .. import analysis, config, grading
 from .. import mechanisms as mech
 from ..places import locate
 from ..storage import Store
@@ -75,11 +75,17 @@ def create_app(db_path=None):
         score = next(g for g in analysis.rank_mechanisms(store()) if g.mechanism.id == mid)
         recent, _ = store().search_articles(mechanism=mid, limit=10)
         matched, _ = store().search_articles(mechanism=mid, matching_profile=config.profile(), limit=5)
-        trials = [store().get_trial(nct) for nct in score.trial_ids]
+        trials = [
+            store().get_trial(row[0])
+            for row in store().conn.execute(
+                "SELECT item_id FROM tags WHERE item_type='trial' AND mechanism_id=?", (mid,)
+            )
+        ]
         return render_template(
             "mechanism.html",
             m=mech.BY_ID[mid],
             grade=score.summary(),
+            counted_trials=set(score.trial_ids),
             recent=recent,
             matched=matched,
             trials=sorted(trials, key=lambda t: (not t.is_active, -t.max_phase, t.title)),
@@ -106,13 +112,21 @@ def create_app(db_path=None):
             limit=25,
             offset=25 * (page - 1),
         )
+        tags = {x.uid: store().tags_for("article", x.uid) for x in items}
+        mid = a.get("mechanism")
+        dispositions = {
+            x.uid: grading.paper_results(x.title, x.abstract, x.outcome, tags[x.uid])[mid]
+            for x in items
+            if mid in tags[x.uid]
+        }
         return render_template(
             "articles.html",
             items=items,
             total=total,
             page=page,
             pages=(total + 24) // 25,
-            tags={x.uid: store().tags_for("article", x.uid) for x in items},
+            tags=tags,
+            dispositions=dispositions,
             args=a,
         )
 

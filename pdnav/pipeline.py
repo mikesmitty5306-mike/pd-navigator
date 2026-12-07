@@ -18,11 +18,17 @@ def annotate_article(a):
     return tag_text(a.text)
 
 
+def trial_tags(t):
+    from .mechanisms import tag_text
+
+    return tag_text(t.text + " " + " ".join(alias for i in t.interventions for alias in i.get("aliases", [])))
+
+
 def annotate_trial(t, profile=None):
-    from .mechanisms import tag_text, trial_fit
+    from .mechanisms import trial_fit
 
     t.fit, t.fit_reasons = trial_fit(t, profile)
-    return tag_text(t.text + " " + " ".join(alias for i in t.interventions for alias in i.get("aliases", [])))
+    return trial_tags(t)
 
 
 def save_article(store, article):
@@ -52,7 +58,7 @@ def save_trial(store, t, profile=None, *, force=False):
     if not relevant(t):
         store.delete_trial(t.nct_id)
         return False
-    tags = annotate_trial(t, profile)
+    tags = trial_tags(t) if store.public else annotate_trial(t, profile)
     if not force and store.get_trial(t.nct_id) == t:
         return True
     store.put_trial(t, tags)

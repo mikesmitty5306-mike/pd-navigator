@@ -32,14 +32,14 @@ def verify(browser, url):
             for dark in (False, True):
                 expect(page.locator("#theme")).to_have_text("Light theme" if dark else "Dark theme")
                 expect(page.locator("body")).to_have_css("color-scheme", "dark" if dark else "light")
-                for section in ("home", "grades", "top", "find", "about"):
+                for section in ("home", "grades", "top", "find", "details", "about"):
                     tab = page.locator(f'nav a[href="#{section}"]')
                     if mobile:
                         tab.tap()
                     else:
                         tab.click()
                     expect(page.locator(f"#{section}")).to_be_visible()
-                    expect(page.locator("main section:visible")).to_have_count(1 if phone else 5)
+                    expect(page.locator("main section:visible")).to_have_count(1 if phone else 6)
                     if phone:
                         # The bottom bar must be reachable without scrolling to the end of the tab.
                         assert page.locator("nav").evaluate("""nav => {
@@ -55,6 +55,18 @@ def verify(browser, url):
                 expect(trial.locator('a[href^="mailto:"]')).to_be_visible()
                 page.locator("#city").fill("")
                 page.locator("#theme").click()
+            page.locator('nav a[href="#details"]').click()
+            age = page.locator('#personal [name="age"]')
+            age.fill("65")
+            page.get_by_role("button", name="Save details").click()
+            expect(page.locator("#details-status")).to_contain_text("Saved on this device")
+            page.reload()
+            expect(age).to_have_value("65")
+            expect(page.locator("#age")).to_have_value("65")
+            page.get_by_role("button", name="Clear details").click()
+            page.reload()
+            expect(age).to_have_value("")
+            expect(page.locator("#age")).to_have_value("")
             print(f"{layout} passed in both themes", flush=True)
         finally:
             context.close()

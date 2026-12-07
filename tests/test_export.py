@@ -43,3 +43,44 @@ def test_refresh_completion_preserves_snapshot_source_time(tmp_path):
     assert [row["source"] for row in after["history"]] == ["europepmc", "pubmed"]
     assert b"Data updated " + source_time.encode() in create_app(db).test_client().get("/articles").data
     store.close()
+
+
+def test_explained_grades_in_both_editions(tmp_path):
+    from pdnav.models import Article
+
+    path = tmp_path / "test.db"
+    store = Store(path)
+    pipeline.save_article(
+        store,
+        Article(
+            "one",
+            title="Ambroxol in LRRK2 carriers",
+            pub_types=["Clinical Trial"],
+            abstract="Ambroxol significantly improved motor scores.",
+            sources=["pubmed", "europepmc"],
+        ),
+    )
+    store.commit()
+    client = create_app(path).test_client()
+    for html in (client.get("/").get_data(as_text=True), export(store, tmp_path / "out.html").read_text()):
+        assert "How grades work" in html
+        assert "PubMed + Europe PMC − papers in both = total papers" in html
+        assert "Each paper is counted once." in html
+        data = json.loads(re.search(r'id="data">(.*?)</script>', html, re.S)[1])
+        assert data["funnel"] == {
+            "PubMed": 1,
+            "Europe PMC": 1,
+            "In both (counted once)": 1,
+            "Studies found": 0,
+            "Parkinson's studies kept (after filtering)": 0,
+        }
+        for grade in data["grades"]:
+            assert f"→ {grade['clinSupport']:g} " in grade["clinicalExplanation"]
+            assert f"→ {grade['preSupport']:g} " in grade["labExplanation"]
+            assert f"→ {grade['trialRecord']['score']:g} " in grade["trialExplanation"]
+    detail = client.get("/mechanisms/lysosome").get_data(as_text=True)
+    assert "1 positive, 0 negative, 0 mixed human result → 42.67" in detail
+    assert "0 positive, 0 negative, 0 mixed lab results → 40" in detail
+    assert "0 matching interventional trials" in detail
+    assert "Reading only" in client.get("/articles?mechanism=lrrk2").get_data(as_text=True)
+    assert "Graded positive" in client.get("/articles?mechanism=lysosome").get_data(as_text=True)

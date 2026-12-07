@@ -48,7 +48,7 @@ def test_transition_site_dedup_privacy():
     ]
     assert len(f.messages) == 1
     text = f.messages[0][1]
-    assert "not yet recruiting → recruiting" in text and "Near Clinic" in text and " mi)" in text
+    assert "Near Clinic" not in text and " mi)" not in text
     assert "not yet recruiting → recruiting" in text.splitlines()[0]
     from json import dumps
 
@@ -57,7 +57,7 @@ def test_transition_site_dedup_privacy():
         "nct": t.nct_id,
         "details": dumps({"nearest": {"site": "Dr Jones Parkinson Center", "unit": "mi", "distance": 7}}),
     }
-    assert "Study site (7 mi)" in alerts.event_message(sensitive)
+    assert "7 mi" not in alerts.event_message(sensitive)
     assert "Jones" not in alerts.event_message(sensitive)
     for private in ("Parkinson", "Secret Doctor", "Boston", "61 years", "profile.toml"):
         assert private not in text

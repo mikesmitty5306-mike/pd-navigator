@@ -1,0 +1,145 @@
+name: Refresh Trial Navigator
+on:
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      refresh_data:
+        description: Fetch source updates before publishing
+        type: boolean
+        default: true
+      send_test_push:
+        description: Send one ntfy test message
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: pdnav-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        id: restore
+        with:
+          path: data/pdnav.sqlite3
+          key: pdnav-v1-${{ github.run_id }}
+          restore-keys: pdnav-v1-
+      - name: Download the release seed on a cold start
+        if: steps.restore.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data
+          gh release download seed-db --pattern pdnav.sqlite3.gz --dir "$RUNNER_TEMP"
+          gzip -dc "$RUNNER_TEMP/pdnav.sqlite3.gz" > data/seed.tmp
+          mv data/seed.tmp data/pdnav.sqlite3
+      - name: Validate restored public database
+        id: ready
+        run: python -m pdnav.publication check
+      - name: Write private alert configuration
+        if: github.event_name != 'workflow_dispatch' || inputs.refresh_data
+        env:
+          PROFILE_TOML: ${{ secrets.PROFILE_TOML }}
+        run: |
+          umask 077
+          if [[ -n "$PROFILE_TOML" ]]; then
+            printf '%s\n' "$PROFILE_TOML" > profile.toml
+          fi
+      - name: Refresh registry and literature
+        if: github.event_name != 'workflow_dispatch' || inputs.refresh_data
+        env:
+          PDNAV_PUBLIC_RUN: '1'
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: python -m pdnav refresh
+      - name: Remove private configuration
+        if: always()
+        run: rm -f profile.toml
+      - name: Checkpoint the database and check cache contents
+        id: checkpoint
+        if: always() && steps.ready.outcome == 'success'
+        run: |
+          python -m pdnav.publication checkpoint
+          python -m pdnav.publication check
+      - uses: actions/cache/save@v4
+        if: always() && steps.checkpoint.outcome == 'success' && steps.restore.outputs.cache-hit != 'true'
+        with:
+          path: data/pdnav.sqlite3
+          key: pdnav-v1-${{ github.run_id }}
+      - name: Export cached data
+        if: github.event_name == 'workflow_dispatch' && !inputs.refresh_data
+        env:
+          PDNAV_PUBLIC_RUN: '1'
+        run: python -m pdnav export
+      - name: Assemble public files
+        run: python -m pdnav.publication assemble
+      - name: Test code and assembled artifacts
+        run: python -m pytest -q
+      - name: Check the offline site in Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python scripts/check_browser.py
+      - name: Commit changed public data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- public-data/counts.json public-data/snapshot.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update public research data' -- public-data/counts.json public-data/snapshot.json
+            gh auth setup-git
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+
+  test-push:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.send_test_push && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - name: Send one test message
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: python -m pdnav.hosted

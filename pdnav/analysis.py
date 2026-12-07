@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
-from . import config
+from . import config, grading
 from . import mechanisms as mech
 from .models import Trial
 from .storage import Store
@@ -164,6 +164,7 @@ class Grade:
     mechanism: mech.Mechanism
     clinical: Counter = field(default_factory=Counter)
     lab: Counter = field(default_factory=Counter)
+    paper_dispositions: dict = field(default_factory=dict)
     trial_ids: list = field(default_factory=list)
     active: int = 0
     phase: float = 0
@@ -173,16 +174,47 @@ class Grade:
 
     @staticmethod
     def support(counts):
-        # Two neutral pseudo-observations shrink very small samples.
-        n = counts["positive"] + counts["negative"] + counts["mixed"]
-        return 100 * (1 + counts["positive"] + 0.5 * counts["mixed"]) / (2 + n) if n else 0
+        n = sum(counts[k] for k in grading.DIRECTIONS)
+        support = (counts["positive"] + 0.5 * counts["mixed"] + 1) / (n + 2)
+        confidence = min(n / 10, 1)
+        return 40 + confidence * (100 * support - 40)
+
+    @staticmethod
+    def support_line(counts, kind, score):
+        n = sum(counts[k] for k in grading.DIRECTIONS)
+        results = "result" if n == 1 else "results"
+        why = (
+            "no graded results"
+            if not n
+            else "few results, so pulled toward neutral"
+            if n < 10
+            else "full weight"
+        )
+        return (
+            f"{counts['positive']} positive, {counts['negative']} negative, "
+            f"{counts['mixed']} mixed {kind} {results} → {score:g} (40 is neutral, {why})."
+        )
 
     def summary(self):
         c, p = self.support(self.clinical), self.support(self.lab)
-        t = max(0, min(100, 20 * self.phase + 5 * min(self.active, 4) - 12 * len(self.stopped)))
+        stops = len(self.stopped)
+        t = max(0, min(100, 20 * self.phase + 5 * min(self.active, 4) - 12 * stops))
         score = round(0.5 * c + 0.25 * p + 0.25 * t, 2)
         n = sum(self.clinical.values()) + sum(self.lab.values())
-        interpretable = sum(self.clinical[k] for k in ("positive", "mixed", "negative"))
+        limited = sum(self.clinical[k] for k in grading.DIRECTIONS) < 3
+        grade = "C" if score >= 45 else "D"
+        if self.mechanism.kind == "biomarker":
+            grade = "n/a"
+        elif not limited and score >= 55:
+            grade = "A" if score >= 65 else "B"
+        total = len(self.trial_ids)
+        phase = f"highest phase {self.phase:g}" if self.phase else "no numbered phase"
+        trial_line = (
+            f"{total} matching interventional {'trial' if total == 1 else 'trials'}, "
+            f"{phase} (×20), {self.active} active (5 each, up to 4), "
+            f"{stops} safety or futility {'stop' if stops == 1 else 'stops'} (−12 each) "
+            f"→ {t:g} on a 0–100 scale."
+        )
         return dict(
             id=self.mechanism.id,
             name=self.mechanism.name,
@@ -192,16 +224,11 @@ class Grade:
             preSupport=round(p, 2),
             trialRecord=dict(score=t, phase=self.phase, active=self.active, stopped=self.stopped),
             success=score,
-            grade="n/a"
-            if self.mechanism.kind == "biomarker"
-            else "A"
-            if score >= 65
-            else "B"
-            if score >= 55
-            else "C"
-            if score >= 45
-            else "D",
-            limited=interpretable < 3,
+            grade=grade,
+            limited=limited and grade != "n/a",
+            clinicalExplanation=self.support_line(self.clinical, "human", round(c, 2)),
+            labExplanation=self.support_line(self.lab, "lab", round(p, 2)),
+            trialExplanation=trial_line,
             articles=n,
             clinical=dict(self.clinical),
             lab=dict(self.lab),
@@ -236,21 +263,32 @@ def rank_mechanisms(store: Store, today=None, kinds=None):
     rows = store.conn.execute(
         """SELECT mechanism_id,kind,outcome,count(*) n,
         sum(year BETWEEN ? AND ?) recent,sum(year BETWEEN ? AND ?) prior
-        FROM tags JOIN articles ON uid=item_id WHERE item_type='article' GROUP BY mechanism_id,kind,outcome""",
+        FROM tags JOIN articles INDEXED BY idx_outcome_facts ON uid=item_id WHERE item_type='article' GROUP BY mechanism_id,kind,outcome""",
         (y - 2, y, y - 5, y - 3),
     )
     for mid, kind, outcome, n, recent, prior in rows:
         s = scores[mid]
-        getattr(s, kind)[outcome] += n
+        if outcome not in grading.DIRECTIONS:
+            getattr(s, kind)[outcome] += n
         s.recent += recent or 0
         s.prior += prior or 0
+    # Only directional papers need attribution. Group their topic tags so an
+    # ambiguous result in a multi-intervention paper is evaluated just once.
+    rows = store.conn.execute("""
+        SELECT title, abstract, outcome, kind, uid, group_concat(mechanism_id)
+        FROM tags JOIN articles INDEXED BY idx_outcome_facts ON uid=item_id WHERE item_type='article'
+        AND outcome IN ('positive','negative','mixed') GROUP BY uid
+    """)
+    for title, abstract, outcome, kind, uid, topics in rows:
+        for mid, disposition in grading.paper_results(title, abstract, outcome, topics.split(",")).items():
+            s = scores[mid]
+            getattr(s, kind)[disposition] += 1
+            s.paper_dispositions[uid] = disposition
     tags = store.all_tags("trial")
     for t in store.iter_trials():
-        for mid in tags.get(t.nct_id, []):
+        for mid in grading.trial_mechanisms(t, tags.get(t.nct_id, [])):
             s = scores[mid]
             s.trial_ids.append(t.nct_id)
-            if t.study_type != "INTERVENTIONAL":
-                continue
             s.phase = max(s.phase, t.max_phase)
             s.active += int(t.is_active)
             if t.status in ("SUSPENDED", "WITHDRAWN", "TERMINATED") and adverse_stop(t.why_stopped):
@@ -262,7 +300,7 @@ def rank_mechanisms(store: Store, today=None, kinds=None):
     )
 
 
-def rank_trials(trials, tags, grades, open_to_me=True):
+def rank_trials(trials, tags, grades, open_to_me=True, *, include_fit=True):
     lookup = {g["id"]: g for g in grades}
     result = []
     for t in trials:
@@ -297,9 +335,11 @@ def rank_trials(trials, tags, grades, open_to_me=True):
             phase=round(25 * min(1, t.max_phase / 3), 2),
             design=round(15 * design, 2),
             target=round(15 * target, 2),
-            fit={"likely_eligible": 10, "check_with_team": 5, "likely_excluded": 0}[t.fit],
         )
-        result.append(
-            dict(id=t.nct_id, title=t.title, fit=t.fit, parts=parts, score=round(sum(parts.values()), 2))
-        )
+        row = dict(id=t.nct_id, title=t.title, parts=parts)
+        if include_fit:
+            row["fit"] = t.fit
+            parts["fit"] = {"likely_eligible": 10, "check_with_team": 5, "likely_excluded": 0}[t.fit]
+        row["score"] = round(sum(parts.values()), 2)
+        result.append(row)
     return sorted(result, key=lambda r: (-r["score"], r["id"]))

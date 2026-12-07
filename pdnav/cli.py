@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from datetime import date
 
 from . import analysis, config, pipeline
@@ -53,7 +54,7 @@ def main(argv=None):
 
         create_app(a.db).run(host=a.host, port=a.port)
         return
-    store = Store(a.db)
+    store = Store(a.db, public=os.getenv("PDNAV_PUBLIC_RUN") == "1")
     try:
         run(a, store)
         if a.command in ("mechanisms", "trials", "trial", "report"):
@@ -126,7 +127,12 @@ def run(a, store):
     elif cmd == "refresh":
         from .refresh import refresh
 
-        refresh(store)
+        if store.public:
+            from .hosted import refresh_public
+
+            refresh_public(store)
+        else:
+            refresh(store)
     elif cmd in ("watch", "notify"):
         from .alerts import command
 

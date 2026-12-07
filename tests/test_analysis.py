@@ -59,7 +59,7 @@ def test_results_drive_grades():
             ),
         )
     g = next(g.summary() for g in analysis.rank_mechanisms(store) if g.mechanism.id == "lysosome")
-    assert g["clinSupport"] == 87.5 and not g["limited"]
+    assert g["clinSupport"] == 68.5 and not g["limited"]
 
 
 def test_report_uses_recruiting_site_distance():
@@ -81,12 +81,12 @@ def test_grade_boundaries_from_evidence_and_phase():
 
     from pdnav.mechanisms import BY_ID
 
-    g = analysis.Grade(BY_ID["lrrk2"], clinical=Counter(positive=2, negative=1))
+    g = analysis.Grade(BY_ID["lrrk2"], clinical=Counter(positive=8, negative=5))
     for phase, boundary, grade_at, grade_below in ((4, 65, "A", "B"), (2, 55, "B", "C"), (0, 45, "C", "D")):
         g.phase = phase
-        g.lab = Counter(positive=2, negative=1)
+        g.lab = Counter(positive=8, negative=5)
         row = g.summary()
         assert (row["success"], row["grade"]) == (boundary, grade_at)
-        g.lab = Counter(positive=1, negative=1)
+        g.lab = Counter(positive=5, negative=5)
         row = g.summary()
         assert (row["success"], row["grade"]) == (boundary - 2.5, grade_below)

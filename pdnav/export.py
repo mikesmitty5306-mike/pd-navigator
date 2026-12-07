@@ -8,7 +8,7 @@ import tempfile
 from functools import lru_cache
 from pathlib import Path
 
-from . import analysis, config, mechanisms
+from . import analysis, config, grading, mechanisms
 from .places import ASSETS
 
 WEB = Path(__file__).parent / "web"
@@ -35,8 +35,7 @@ def public_trial(t, tags):
         tags=tags,
         age=[analysis.parse_age_years(t.min_age), analysis.parse_age_years(t.max_age)],
         sex=t.sex,
-        fit=t.fit,
-        reasons=t.fit_reasons,
+        ageText=[t.min_age, t.max_age],
         sites=t.locations,
         contacts=t.central_contacts,
         criteria=t.eligibility,
@@ -50,14 +49,16 @@ def public_trial(t, tags):
 
 def compact_trial(t, tags):
     row = public_trial(t, dict.fromkeys(tags, []))
-    for key in ("criteria", "summary", "contacts", "reasons"):
+    for key in ("criteria", "summary", "contacts", "ageText"):
         row.pop(key)
+    row["fit"] = t.fit
     row["sites"] = [{k: site.get(k) for k in ("country", "lat", "lon", "status")} for site in t.locations]
     return row
 
 
 def snapshot(store, private=False):
-    grades = [g.summary() for g in analysis.rank_mechanisms(store)]
+    scores = analysis.rank_mechanisms(store)
+    grades = [g.summary() for g in scores]
     tags = store.all_tags("trial")
     trials = list(store.iter_trials())
     p = config.profile() if private else {}
@@ -71,21 +72,26 @@ def snapshot(store, private=False):
             t.fit, t.fit_reasons = mechanisms.trial_fit(t, p)
         else:
             t.fit = "check_with_team"
-    top = analysis.rank_trials(trials, tags, grades, False)
+    top = analysis.rank_trials(trials, tags, grades, False, include_fit=private)
     ranking = {r["id"]: r["score"] for r in top}
     trials.sort(key=lambda t: (t.status != "RECRUITING", -ranking.get(t.nct_id, 0), t.nct_id))
     ids = set()
-    for g in grades:
+    for score, g in zip(scores, grades, strict=True):
         papers = []
+        graded_ids = json.dumps(
+            [uid for uid, result in score.paper_dispositions.items() if result in grading.DIRECTIONS]
+        )
         for kind in ("clinical", "lab"):
             rows = store.conn.execute(
-                """SELECT uid,matches FROM tags JOIN articles ON item_id=uid
+                """SELECT uid,matches FROM tags JOIN articles INDEXED BY idx_outcome_facts ON item_id=uid
                 WHERE item_type='article' AND mechanism_id=? AND kind=?
-                ORDER BY (outcome!='unclear') DESC,year DESC,cited_by DESC,uid LIMIT ?""",
-                (g["id"], kind, TOP_PAPERS),
+                ORDER BY (uid IN (SELECT value FROM json_each(?))) DESC,
+                    (outcome!='unclear') DESC,year DESC,cited_by DESC,uid LIMIT ?""",
+                (g["id"], kind, graded_ids, TOP_PAPERS),
             )
             for uid, matches in rows:
                 a = store.get_article(uid)
+                disposition = score.paper_dispositions.get(uid, a.outcome)
                 papers.append(
                     dict(
                         title=a.title,
@@ -93,6 +99,8 @@ def snapshot(store, private=False):
                         year=a.year,
                         kind=kind,
                         outcome=a.outcome,
+                        gradedOutcome=disposition if disposition in grading.DIRECTIONS else None,
+                        disposition=disposition,
                         quote=a.outcome_text,
                         tags=json.loads(matches),
                         preprint=a.is_preprint,
@@ -108,28 +116,24 @@ def snapshot(store, private=False):
         ids.update(t.nct_id for t in [t for t in group if t.status != "RECRUITING"][:3])
     ids.update(r["id"] for r in top[:25])
     selected = [t for t in trials if private or t.nct_id in ids]
-    for t in selected:
-        if not has_profile:
-            t.fit, t.fit_reasons = mechanisms.trial_fit(t, {}) if not private else ("check_with_team", [])
     rows = store.conn.execute("SELECT sources,count(*) FROM articles GROUP BY sources")
     funnel = {
         "PubMed": 0,
         "Europe PMC": 0,
-        "Both": 0,
-        "CT.gov raw": store.conn.execute("SELECT count(*) FROM source_trials").fetchone()[0],
-        "CT.gov kept": len(trials),
+        "In both (counted once)": 0,
+        "Studies found": store.conn.execute("SELECT count(*) FROM source_trials").fetchone()[0],
+        "Parkinson's studies kept (after filtering)": len(trials),
     }
     for sources, n in rows:
         src = json.loads(sources)
         funnel["PubMed"] += n * ("pubmed" in src)
         funnel["Europe PMC"] += n * ("europepmc" in src)
-        funnel["Both"] += n * ("pubmed" in src and "europepmc" in src)
+        funnel["In both (counted once)"] += n * ("pubmed" in src and "europepmc" in src)
     history = [
         {k: r[k] for k in ("source", "started_at", "finished_at", "status", "n_items")}
         for r in store.recent_runs(6, sources_only=True)
     ]
-    p = config.profile() if private else {}
-    return dict(
+    data = dict(
         grades=grades,
         top=[r for r in top if private or r["id"] in ids],
         trials=[
@@ -156,12 +160,14 @@ def snapshot(store, private=False):
             and store.conn.execute("SELECT name FROM sqlite_master WHERE name='watchlist'").fetchone()
             else []
         ),
-        defaults={
+    )
+    if private:
+        data["defaults"] = {
             k: p[k]
             for k in ("home_city", "max_distance", "distance_unit", "age", "sex")
             if config.known(p.get(k))
-        },
-    )
+        }
+    return data
 
 
 @lru_cache(maxsize=1)
@@ -186,7 +192,10 @@ def render(store, private=False):
     template = (
         (WEB / "templates/navigator.html")
         .read_text()
+        .replace("<!--DETAILS_SCREEN-->", "" if private else (WEB / "templates/details.html").read_text())
+        .replace("<!--DETAILS_TAB-->", "" if private else '<a href="#details">My details</a>')
         .replace("/*STYLES*/", css)
+        .replace("/*FIT*/", (WEB / "static/fit.js").read_text())
         .replace("/*SCRIPT*/", (WEB / "static/navigator.js").read_text())
     )
     while True:

@@ -1,0 +1,15 @@
+<section id="details"><h2>My details</h2><p>Save details on this device to check trial eligibility and find nearby sites. Leave anything you are unsure of blank.</p>
+<form id="personal" method="dialog" autocomplete="off">
+<label>Age in years<input name="age" type="number" min="0" max="125"></label>
+<label>Sex<select name="sex"><option value="">Unknown</option><option value="FEMALE">Female</option><option value="MALE">Male</option></select></label>
+<label>City or town<input name="home_city" list="detail-places" placeholder="City, country"><datalist id="detail-places"></datalist></label>
+<label>Travel distance<input name="max_distance" type="number" min="0" step="any"></label>
+<label>Distance unit<select name="distance_unit"><option>mi</option><option>km</option></select></label>
+<label>Diagnosis year<input name="diagnosis_year" type="number" min="1900" max="9999"></label>
+<label>Hoehn and Yahr stage<input name="hoehn_yahr" type="number" min="0" max="5" step="0.5"></label>
+<label>Taking levodopa<select name="on_levodopa"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>
+<label>Prior deep brain stimulation (DBS)<select name="dbs"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>
+<label>Motor fluctuations<select name="motor_fluctuations"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>
+<label>Genetic findings<input name="genetics" placeholder="Genes, separated by commas"></label>
+<button type="submit">Save details</button><button type="button" id="forget">Clear details</button></form>
+<p id="details-status" role="status"></p></section>

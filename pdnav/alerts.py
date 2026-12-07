@@ -282,8 +282,8 @@ class Notifier(Protocol):
 class Ntfy:
     name = "ntfy"
 
-    def __init__(self, profile):
-        self.url = topic_url(profile)
+    def __init__(self, profile, *, server=None):
+        self.url = topic_url(profile, server)
 
     def send(self, title, message):
         headers = {"Title": title, "Content-Type": "text/plain; charset=utf-8"}
@@ -310,10 +310,11 @@ class Email:
             smtp.send_message(mail)
 
 
-def topic_url(p):
-    base = os.getenv("NTFY_URL", "https://ntfy.sh").rstrip("/")
+def topic_url(p, server=None):
+    base = (server or os.getenv("NTFY_URL", "https://ntfy.sh")).rstrip("/")
     topic = p.get("ntfy_topic", "")
-    if not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", topic):
+    min_length = 1 if server else 20
+    if not re.fullmatch(rf"[A-Za-z0-9_-]{{{min_length},100}}", topic):
         raise ValueError("Run notify setup to create a private topic.")
     if urlsplit(base).scheme not in ("http", "https"):
         raise ValueError("Invalid ntfy base URL")
@@ -332,17 +333,6 @@ def event_message(row):
     reason = row["kind"]
     if reason == "status changed":
         reason = f"{d['prior'].replace('_', ' ').lower()} → {d['status'].replace('_', ' ').lower()}"
-    site = (d.get("opened") or [d.get("nearest") or {}])[0]
-    near = site.get("site") or "Site unlisted"
-    if re.search(
-        r"Parkinson|parkinsonism|movement disorders?|levodopa|neurodegenerat|deep brain|"
-        r"\b(?:PD|DBS|LRRK2|GBA1?|SNCA|PRKN|PINK1|RBD|Dr|Doctor|Prof)\b|@|[\n\r]",
-        near,
-        re.I,
-    ):
-        near = "Study site"
-    if site.get("distance") is not None:
-        near += f" ({site['distance']} {site['unit']})"
     # A free-text title can reveal a condition or genotype on a locked phone.
     acronym = d.get("acronym", "")
     safe_acronym = re.fullmatch(r"[A-Z][A-Z0-9-]{1,14}", acronym) and not re.search(
@@ -354,7 +344,7 @@ def event_message(row):
         if stop:
             reason += f" ({stop})"
     return (
-        f"{short}{nct} · {reason}\n{near}\n{app_url()}/trials/{nct}\nhttps://clinicaltrials.gov/study/{nct}"
+        f"{short}{nct} · {reason}\n{app_url()}/trials/{nct}\nhttps://clinicaltrials.gov/study/{nct}"
     )
 
 

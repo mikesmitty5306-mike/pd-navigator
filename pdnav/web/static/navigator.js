@@ -71,7 +71,8 @@ function phoneLayout() {
 }
 function nav() {
   let id = location.hash.slice(1) || "home";
-  if (!["home", "grades", "top", "find", "about"].includes(id)) id = "home";
+  if (!["home", "grades", "top", "find", ...(data.private ? [] : ["details"]), "about"].includes(id))
+    id = "home";
   document.querySelectorAll("main section").forEach((s) => s.classList.toggle("current", s.id === id));
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("active", a.hash === "#" + id));
   el("mode").textContent = phoneLayout() ? "Website" : "Phone app";
@@ -198,17 +199,19 @@ function grades() {
         esc(g.description) +
         "</p>" +
         bar("Clinical support", g.clinSupport, 100) +
+        "<p>" +
+        esc(g.clinicalExplanation) +
+        "</p>" +
         bar("Lab support", g.preSupport, 100) +
+        "<p>" +
+        esc(g.labExplanation) +
+        "</p>" +
         bar("Trial record", g.trialRecord.score, 100) +
         "<p>" +
+        esc(g.trialExplanation) +
+        "</p><p>" +
         fmt(g.articles) +
-        " papers · " +
-        g.trials +
-        " trials · phase " +
-        g.trialRecord.phase +
-        " reached · " +
-        g.trialRecord.active +
-        " active interventional · " +
+        " papers in the reading list · " +
         (g.momentum === null ? "no earlier comparison" : g.momentum + "× publication momentum") +
         "</p>" +
         g.trialRecord.stopped
@@ -218,7 +221,7 @@ function grades() {
           .map(
             (k) =>
               "<h3>" +
-              (k === "clinical" ? "Human results" : "Lab results") +
+              (k === "clinical" ? "Human reading list" : "Lab reading list") +
               "</h3><p>" +
               Object.entries(g[k])
                 .map(([key, n]) => fmt(n) + " " + key)
@@ -233,7 +236,11 @@ function grades() {
                     '<div class="meta">' +
                     esc(a.year) +
                     " · " +
-                    a.outcome +
+                    (a.gradedOutcome
+                      ? "Graded " + esc(a.gradedOutcome)
+                      : a.disposition === "reading only"
+                        ? "Reading only"
+                        : "Reading only · " + esc(a.disposition)) +
                     (a.preprint ? " · preprint" : "") +
                     " · " +
                     esc(a.tags.join(", ")) +
@@ -421,7 +428,17 @@ document.addEventListener("click", async (e) => {
   }
 });
 function ranking() {
-  const rows = data.top.filter((r) => !el("likely").checked || r.fit !== "likely_excluded");
+  let ranked = data.top;
+  if (!data.private) {
+    ranked = ranked
+      .map((r) => {
+        const fit = byId.get(r.id).fit;
+        const points = { likely_eligible: 10, check_with_team: 5, likely_excluded: 0 }[fit];
+        return { ...r, fit, score: +(r.score + points).toFixed(2), parts: { ...r.parts, fit: points } };
+      })
+      .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+  }
+  const rows = ranked.filter((r) => !el("likely").checked || r.fit !== "likely_excluded");
   el("ranking").innerHTML =
     rows
       .slice(0, 25)
@@ -439,20 +456,21 @@ function ranking() {
       )
       .join("") || "<p>No recruiting treatment trials in this selection.</p>";
 }
-function searchPlaces() {
-  const q = norm(el("city").value);
+function suggestPlaces(q, list) {
   const matches =
     q.length > 1 ? places.filter((p) => p.key.startsWith(q) || p.full.startsWith(q)).slice(0, 12) : [];
-  el("suggestions").innerHTML = matches
-    .map((p) => '<option value="' + esc(p.display) + '"></option>')
-    .join("");
+  list.innerHTML = matches.map((p) => '<option value="' + esc(p.display) + '"></option>').join("");
+  return matches;
+}
+function searchPlaces() {
+  const q = norm(el("city").value);
+  const matches = suggestPlaces(q, el("suggestions"));
   const exact =
     matches.find((p) => p.full === q || p.key === q || p.short === q || p.country === q) ||
     places.find((p) => p.full === q || p.short === q || p.country === q);
   origin = exact ? [exact.lat, exact.lon] : null;
   const coords = q.match(/^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/);
-  if (coords && Math.abs(+coords[1]) <= 90 && Math.abs(+coords[2]) <= 180)
-    origin = [+coords[1], +coords[2]];
+  if (coords && Math.abs(+coords[1]) <= 90 && Math.abs(+coords[2]) <= 180) origin = [+coords[1], +coords[2]];
   el("location-message").textContent =
     q && !origin
       ? "Choose a listed place or enter latitude, longitude."
@@ -513,6 +531,75 @@ function find() {
       find();
     };
 }
+function setupDetails() {
+  const form = el("personal");
+  const key = "pdnav.details." + location.pathname.replace(/index\.html$/, "");
+  let profile = {};
+  try {
+    profile = JSON.parse(localStorage.getItem(key)) || {};
+  } catch {}
+  for (const control of form.elements) {
+    if (control.name && profile[control.name] != null) {
+      const v = profile[control.name];
+      control.value = Array.isArray(v) ? v.join(", ") : v;
+    }
+  }
+  form.elements.diagnosis_year.max = new Date().getFullYear();
+  function apply() {
+    for (const t of trials) Object.assign(t, trialFit(t, profile));
+    for (const [id, field] of Object.entries({
+      city: "home_city",
+      radius: "max_distance",
+      age: "age",
+      sex: "sex",
+      unit: "distance_unit",
+    }))
+      el(id).value = profile[field] ?? (id === "unit" ? "mi" : "");
+    searchPlaces();
+    shown = 25;
+    find();
+    ranking();
+  }
+  form.elements.home_city.oninput = (e) => suggestPlaces(norm(e.target.value), el("detail-places"));
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    profile = {};
+    for (const control of form.elements) {
+      const value = control.value.trim();
+      if (!control.name || !value) continue;
+      if (control.type === "number") profile[control.name] = control.valueAsNumber;
+      else if (control.name === "genetics")
+        profile.genetics = value
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+      else if (value === "true" || value === "false") profile[control.name] = value === "true";
+      else profile[control.name] = value;
+    }
+    try {
+      localStorage.setItem(key, JSON.stringify(profile));
+      el("details-status").textContent = "Saved on this device. Trial matches updated.";
+    } catch {
+      el("details-status").textContent =
+        "Device storage is unavailable. Details apply while this page is open.";
+    }
+    apply();
+  };
+  el("forget").onclick = () => {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      el("details-status").textContent =
+        "Device storage is unavailable. Clear site data in browser settings.";
+      return;
+    }
+    profile = {};
+    form.reset();
+    el("details-status").textContent = "Details cleared.";
+    apply();
+  };
+  apply();
+}
 async function start() {
   home();
   grades();
@@ -545,23 +632,27 @@ async function start() {
   el("mechanism").innerHTML += data.grades
     .map((g) => '<option value="' + g.id + '">' + esc(g.name) + "</option>")
     .join("");
-  const params = new URLSearchParams(location.search);
-  for (const [id, key] of Object.entries({
-    age: "age",
-    sex: "sex",
-    city: "home_city",
-    radius: "max_distance",
-    unit: "distance_unit",
-    fit: "fit",
-    country: "country",
-    mechanism: "mechanism",
-  })) {
-    const value = params.get(id) ?? data.defaults[key];
-    if (value != null) el(id).value = value;
+  if (data.private) {
+    const params = new URLSearchParams(location.search);
+    for (const [id, key] of Object.entries({
+      age: "age",
+      sex: "sex",
+      city: "home_city",
+      radius: "max_distance",
+      unit: "distance_unit",
+      fit: "fit",
+      country: "country",
+      mechanism: "mechanism",
+    })) {
+      const value = params.get(id) ?? data.defaults[key];
+      if (value != null) el(id).value = value;
+    }
+    searchPlaces();
+    find();
+    ranking();
+  } else {
+    setupDetails();
   }
-  searchPlaces();
-  find();
-  ranking();
   el("likely").onchange = ranking;
   el("filters").onsubmit = (e) => e.preventDefault();
   el("filters").oninput = (e) => {
