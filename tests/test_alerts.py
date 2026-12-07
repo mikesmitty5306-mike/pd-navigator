@@ -208,7 +208,7 @@ def test_old_digest_and_baseline_use_named_stages():
     row["stage"] = "Being tested in people"
     alerts.research(store, [row], NOW)
     (message,) = store.conn.execute("SELECT body FROM digest_items").fetchone()
-    assert "Early human testing → Being tested in people" in message and message.endswith("/#research")
+    assert "Early human testing → Being tested in people" in message and message.endswith("/#grades")
     assert alerts.digest_text("Cell replacement · C → B · https://example.org/#grades") == (
-        "Cell replacement · Early human testing → Being tested in people · https://example.org/#research"
+        "Cell replacement · Early human testing → Being tested in people · https://example.org/#grades"
     )

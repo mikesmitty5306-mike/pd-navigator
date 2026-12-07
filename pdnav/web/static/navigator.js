@@ -75,11 +75,11 @@ function phoneLayout() {
 }
 function nav() {
   let id = location.hash.slice(1) || "top";
-  if (id === "grades") {
-    id = "research";
-    history.replaceState(null, "", "#research");
+  if (id === "research") {
+    id = "grades";
+    location.replace("#grades");
   }
-  if (!["top", "research", "home", "find", "details", "about"].includes(id)) id = "top";
+  if (!["top", "grades", "home", "find", "details", "about"].includes(id)) id = "top";
   document.querySelectorAll("main section").forEach((s) => s.classList.toggle("current", s.id === id));
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("active", a.hash === "#" + id));
   el("mode").textContent = phoneLayout() ? "Website" : "Phone app";
@@ -195,7 +195,10 @@ function researchCard(g) {
     "<article><h3>" +
     esc(g.name) +
     "</h3>" +
-    (g.stage ? '<p class="stage">' + esc(g.stage + ": " + g.stageReason) + "</p>" : "") +
+    (g.stage
+      ? '<p class="stage"><strong class="grade-badge">' + esc(g.grade) + "</strong> · <strong>" +
+        esc(g.stage) + "</strong>: " + esc(g.stageReason) + "</p>"
+      : "") +
     "<p><strong>" +
     fmt(g.trialRecord.active) +
     (g.trialRecord.active === 1 ? " active trial" : " active trials") +

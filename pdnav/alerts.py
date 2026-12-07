@@ -227,10 +227,7 @@ def observe(store, profile=None, now=None):
 
 # Stored digests and baselines from earlier versions use single-letter stages.
 LEGACY_STAGES = {
-    "A": analysis.ENCOURAGING,
-    "B": analysis.TESTING_IN_PEOPLE,
-    "C": analysis.EARLY_HUMAN,
-    "D": analysis.EARLY_RESEARCH,
+    **{grade: stage for stage, grade in analysis.STAGE_GRADES.items()},
     "n/a": None,
 }
 
@@ -239,7 +236,7 @@ def digest_text(body):
     match = re.fullmatch(r"(.+) · ([A-D]) → ([A-D]) · (.+)/#grades", body)
     if match:
         name, previous, current, url = match.groups()
-        return f"{name} · {LEGACY_STAGES[previous]} → {LEGACY_STAGES[current]} · {url}/#research"
+        return f"{name} · {LEGACY_STAGES[previous]} → {LEGACY_STAGES[current]} · {url}/#grades"
     return body
 
 
@@ -281,7 +278,7 @@ def research(store, mechanisms, now):
                 "INSERT OR IGNORE INTO digest_items(id,body,created) VALUES (?,?,?)",
                 (
                     fingerprint([g["id"], old[g["id"]], g["stage"], stamp]),
-                    f"{g['name']} · {old[g['id']]} → {g['stage']} · {app_url()}/#research",
+                    f"{g['name']} · {old[g['id']]} → {g['stage']} · {app_url()}/#grades",
                     stamp,
                 ),
             )

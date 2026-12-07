@@ -146,12 +146,16 @@ def test_stage_counts_active_trials_of_the_intervention_once_per_mechanism():
     assert result()["stage"] == "Early research"
     add("first", ["PHASE1"])
     row = result()
-    assert (row["stage"], row["stageReason"]) == ("Early human testing", "1 active phase 1 trial.")
+    assert (row["grade"], row["stage"], row["stageReason"]) == (
+        "C", "Early human testing", "1 active phase 1 trial."
+    )
     add("second", ["PHASE1", "PHASE2"], "NOT_YET_RECRUITING")
     add("third", ["PHASE3"], "ACTIVE_NOT_RECRUITING")
     add("combined", ["PHASE2", "PHASE3"])
     row = result()
-    assert (row["stage"], row["stageReason"]) == ("Being tested in people", "3 active phase 2–3 trials.")
+    assert (row["grade"], row["stage"], row["stageReason"]) == (
+        "B", "Being tested in people", "3 active phase 2–3 trials."
+    )
     # Safety-only studies establish testing activity without contributing to the evidence score.
     assert row["success"] == 30 and row["trialRecord"]["score"] == 0
 

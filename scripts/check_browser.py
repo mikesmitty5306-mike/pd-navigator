@@ -34,7 +34,7 @@ def verify(browser, url):
             for dark in (False, True):
                 expect(page.locator("#theme")).to_have_text("Light theme" if dark else "Dark theme")
                 expect(page.locator("body")).to_have_css("color-scheme", "dark" if dark else "light")
-                for section in ("top", "research", "home", "find", "details", "about"):
+                for section in ("top", "grades", "home", "find", "details", "about"):
                     tab = page.locator(f'nav a[href="#{section}"]')
                     if mobile:
                         tab.tap()
@@ -42,15 +42,20 @@ def verify(browser, url):
                         tab.click()
                     expect(page.locator(f"#{section}")).to_be_visible()
                     expect(page.locator("main section:visible")).to_have_count(1 if phone else 6)
-                    if section == "research":
+                    if section == "grades":
                         card = page.locator("#mechanism-list article").first
-                        expect(page.locator("#research article").first).to_contain_text("Proven for symptoms")
+                        established = page.locator("#grades article").first
+                        expect(established.locator(".grade-badge")).to_have_text("A")
+                        expect(established.locator(".stage")).to_have_text(
+                            "A · Proven for symptoms: these treatments can ease movement symptoms."
+                        )
                         for grade in page.locator("#data").evaluate("el => JSON.parse(el.textContent).research"):
                             if grade["stage"]:
-                                line = f"{grade['stage']}: {grade['stageReason']}"
-                                group = page.locator("#research article").filter(
+                                line = f"{grade['grade']} · {grade['stage']}: {grade['stageReason']}"
+                                group = page.locator("#grades article").filter(
                                     has=page.get_by_role("heading", name=grade["name"], exact=True)
                                 )
+                                expect(group.locator(".grade-badge")).to_have_text(grade["grade"])
                                 expect(group.locator(".stage")).to_have_text(line)
                         expect(card).to_contain_text("active trial")
                         expect(card).to_contain_text("Furthest phase")
@@ -62,7 +67,7 @@ def verify(browser, url):
                         expect(score).to_be_visible()
                         measured.click()
                         expect(page.locator("#symptom-research article")).to_have_count(1)
-                        expect(page.get_by_role("heading", name="Proven for symptoms")).to_be_visible()
+                        expect(page.locator("#biomarker-research .grade-badge")).to_have_count(0)
                     if phone:
                         # The bottom bar must be reachable without scrolling to the end of the tab.
                         assert page.locator("nav").evaluate("""nav => {
@@ -90,6 +95,9 @@ def verify(browser, url):
             page.reload()
             expect(age).to_have_value("")
             expect(page.locator("#age")).to_have_value("")
+            page.goto(url + "#research")
+            expect(page.locator("nav .active")).to_have_text("Grades")
+            expect(page).to_have_url(url + "#grades")
             print(f"{layout} passed in both themes", flush=True)
         finally:
             context.close()

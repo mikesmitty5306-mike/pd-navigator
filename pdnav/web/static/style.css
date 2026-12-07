@@ -136,6 +136,15 @@ ol.ranked .meta {
   border: 1px solid var(--line);
   margin-left: 0.25rem;
 }
+.grade-badge {
+  display: inline-block;
+  text-align: center;
+  min-width: 1.8em;
+  padding: 0.1em 0.5em;
+  border-radius: 5px;
+  color: var(--accent);
+  border: 1px solid currentColor;
+}
 .badge.open,
 .badge.fit-likely_eligible {
   color: var(--ok);

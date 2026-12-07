@@ -163,6 +163,7 @@ EARLY_RESEARCH = "Early research"
 EARLY_HUMAN = "Early human testing"
 TESTING_IN_PEOPLE = "Being tested in people"
 ENCOURAGING = "Encouraging human results"
+STAGE_GRADES = {ENCOURAGING: "A", TESTING_IN_PEOPLE: "B", EARLY_HUMAN: "C", EARLY_RESEARCH: "D"}
 STAGE_ACTIVE_STATUSES = {"RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING"}
 
 
@@ -264,6 +265,7 @@ class MechanismScore:
             preSupport=round(p, 2),
             trialRecord=dict(score=t, phase=self.phase, active=self.active, stopped=self.stopped),
             success=score,
+            grade=STAGE_GRADES[stage] if stage else None,
             stage=stage,
             stageReason=reason,
             limited=limited and stage is not None,

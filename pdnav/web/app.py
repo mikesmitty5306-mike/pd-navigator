@@ -74,7 +74,7 @@ def create_app(db_path=None):
 
     @app.get("/mechanisms")
     def mechanisms_page():
-        return redirect("/#research")
+        return redirect("/#grades")
 
     @app.get("/mechanisms/<mid>")
     def mechanism_page(mid):

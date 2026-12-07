@@ -33,7 +33,8 @@ def test_ranking():
     pipeline.save_trial(store, t)
     stages = [g.summary() for g in analysis.rank_mechanisms(store)]
     assert next(g for g in stages if g["id"] == "lysosome")["trialRecord"]["phase"] == 2
-    assert next(g for g in stages if g["id"] == "biomarkers")["stage"] is None
+    biomarkers = next(g for g in stages if g["id"] == "biomarkers")
+    assert biomarkers["grade"] is biomarkers["stage"] is biomarkers["stageReason"] is None
     items, total = store.search_articles(q="LRRK2", mechanism="lrrk2")
     assert total == 1 and items[0].category == "genetic_pd"
     (r,) = analysis.rank_trials([t], store.all_tags("trial"), stages)
@@ -82,18 +83,18 @@ def test_stage_boundaries_from_evidence_and_phase():
     from pdnav.mechanisms import BY_ID
 
     g = analysis.MechanismScore(BY_ID["lrrk2"], clinical=Counter(positive=8, negative=5))
-    for phase, boundary, stage_at, stage_below in (
-        (4, 65, "Encouraging human results", "Being tested in people"),
-        (2, 55, "Being tested in people", "Early human testing"),
-        (0, 45, "Early human testing", "Early research"),
+    for phase, boundary, at, below in (
+        (4, 65, ("A", "Encouraging human results"), ("B", "Being tested in people")),
+        (2, 55, ("B", "Being tested in people"), ("C", "Early human testing")),
+        (0, 45, ("C", "Early human testing"), ("D", "Early research")),
     ):
         g.phase = phase
         g.lab = Counter(positive=8, negative=5)
         row = g.summary()
-        assert (row["success"], row["stage"]) == (boundary, stage_at)
+        assert row["success"] == boundary and (row["grade"], row["stage"]) == at
         g.lab = Counter(positive=5, negative=5)
         row = g.summary()
-        assert (row["success"], row["stage"]) == (boundary - 2.5, stage_below)
+        assert row["success"] == boundary - 2.5 and (row["grade"], row["stage"]) == below
 
     g.active_phase1 = 2
     assert g.research_stage(55)[0] == "Being tested in people"

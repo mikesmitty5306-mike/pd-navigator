@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>{{ m.name }}</h1>
-{% if research.stage %}<p><strong>{{ research.stage }}</strong>: {{ research.stageReason }}</p>{% endif %}
+{% if research.stage %}<p class="stage"><strong class="grade-badge">{{ research.grade }}</strong> · <strong>{{ research.stage }}</strong>: {{ research.stageReason }}</p>{% endif %}
 <p>{{ research.trialRecord.active }} active trial{{ '' if research.trialRecord.active == 1 else 's' }} counted in the evidence score · Furthest phase: {{ research.furthestPhase }}</p>
 <p>Research momentum: {{ research.momentumText }}</p><p>{{ m.description }}</p>
 <details><summary>How this is measured</summary>

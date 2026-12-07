@@ -1,23 +1,23 @@
 {
   "evidence": {
-    "animal": 24122,
+    "animal": 24120,
     "clinical": 9438,
-    "human_observational": 52749,
+    "human_observational": 52743,
     "in_vitro": 5168,
-    "other": 31956,
+    "other": 31953,
     "postmortem": 2002,
-    "review": 40864
+    "review": 40857
   },
   "funnel": {
-    "Europe PMC": 146233,
-    "In both (counted once)": 144271,
+    "Europe PMC": 146215,
+    "In both (counted once)": 144254,
     "Parkinson's studies kept (after filtering)": 4162,
-    "PubMed": 164337,
+    "PubMed": 164320,
     "Studies found": 5107
   },
   "research": [
     {
-      "articles": 35043,
+      "articles": 35042,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,11 +25,12 @@
         "positive": 23,
         "reading only": 772,
         "safety": 333,
-        "unclear": 29140
+        "unclear": 29139
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
       "furthestPhase": "Phase 4",
+      "grade": "A",
       "id": "symptomatic",
       "kind": "symptomatic",
       "lab": {
@@ -276,6 +277,7 @@
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are testing whether transplanted cells can replace cells that make dopamine, a chemical that helps control movement.",
       "furthestPhase": "Phase 3",
+      "grade": "B",
       "id": "cell",
       "kind": "mechanism",
       "lab": {
@@ -489,6 +491,7 @@
       "clinicalExplanation": "0 positive, 1 negative, 0 mixed human result → 39.33 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies use antibodies or vaccines to help the immune system recognise a protein called alpha-synuclein.",
       "furthestPhase": "Phase 3",
+      "grade": "B",
       "id": "asyn_immunity",
       "kind": "mechanism",
       "lab": {
@@ -706,6 +709,7 @@
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are testing whether reducing the amount or activity of a protein called LRRK2 can help people with Parkinson’s.",
       "furthestPhase": "Phase 3",
+      "grade": "B",
       "id": "lrrk2",
       "kind": "mechanism",
       "lab": {
@@ -916,29 +920,30 @@
       "trials": 2
     },
     {
-      "articles": 7082,
+      "articles": 7078,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4823
+        "unclear": 4820
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
       "furthestPhase": "Phase 3",
+      "grade": "B",
       "id": "lysosome",
       "kind": "mechanism",
       "lab": {
         "positive": 3,
         "reading only": 143,
         "safety": 11,
-        "unclear": 2087
+        "unclear": 2086
       },
       "labExplanation": "3 positive, 0 negative, 0 mixed lab results → 52 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
-      "momentum": 1.26,
-      "momentumText": "26% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.25,
+      "momentumText": "25% more papers in the latest three calendar years compared with the three before.",
       "name": "GBA1 / lysosome / autophagy",
       "papers": [
         {
@@ -1160,16 +1165,17 @@
       "trials": 8
     },
     {
-      "articles": 5190,
+      "articles": 5188,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
         "safety": 6,
-        "unclear": 2897
+        "unclear": 2895
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying ways to stop a protein called alpha-synuclein from clumping together and spreading between cells.",
       "furthestPhase": "Phase 3",
+      "grade": "B",
       "id": "asyn_aggregation",
       "kind": "mechanism",
       "lab": {
@@ -1371,23 +1377,24 @@
       "trials": 4
     },
     {
-      "articles": 11179,
+      "articles": 11175,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6607
+        "unclear": 6604
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
       "furthestPhase": "Phase 3",
+      "grade": "C",
       "id": "oxidative",
       "kind": "mechanism",
       "lab": {
         "positive": 1,
         "reading only": 503,
         "safety": 38,
-        "unclear": 4007
+        "unclear": 4006
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -1600,6 +1607,7 @@
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are testing ways to deliver genes or growth signals to support brain cells.",
       "furthestPhase": "Phase 2",
+      "grade": "B",
       "id": "gene_therapy",
       "kind": "mechanism",
       "lab": {
@@ -1816,13 +1824,14 @@
       "clinSupport": 39.33,
       "clinical": {
         "negative": 1,
-        "reading only": 3,
+        "reading only": 4,
         "safety": 2,
-        "unclear": 402
+        "unclear": 401
       },
       "clinicalExplanation": "0 positive, 1 negative, 0 mixed human result → 39.33 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies explore how hormones that help the body manage blood sugar might affect brain cells.",
       "furthestPhase": "Phase 3",
+      "grade": "C",
       "id": "glp1",
       "kind": "mechanism",
       "lab": {
@@ -1856,6 +1865,20 @@
           "title": "Safety, tolerability, and efficacy of NLY01 in early untreated Parkinson's disease: a randomised, double-blind, placebo-controlled trial.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/38101901/",
           "year": 2024
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "clinical",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "Our Rg3 research group has found that in MPTP Parkinson disease model, Rg3 reduced motor deficits, antagonized Tumor-necrosis-factor, interleukin 1 & 6, and attenuated apoptosis.",
+          "tags": [
+            "Insulin signaling"
+          ],
+          "title": "Abstract Supplement: Basic Science and Pathogenesis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43136644/",
+          "year": 2026
         },
         {
           "countedOutcome": null,
@@ -1925,21 +1948,6 @@
           "title": "What Effects Might Exenatide have on Non-Motor Symptoms in Parkinson's Disease: A Post Hoc Analysis.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/29843254/",
           "year": 2018
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "safety",
-          "kind": "clinical",
-          "outcome": "safety",
-          "preprint": false,
-          "quote": "Exenatide was well tolerated, although weight loss was common and l-dopa dose failures occurred in a single patient.",
-          "tags": [
-            "Exenatide",
-            "exenatide"
-          ],
-          "title": "Exenatide and the treatment of patients with Parkinson's disease.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/23728174/",
-          "year": 2013
         },
         {
           "countedOutcome": "mixed",
@@ -2065,6 +2073,7 @@
       "clinicalExplanation": "0 positive, 2 negative, 0 mixed human results → 37 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies test ways to change how calcium enters cells or how the body handles a substance called urate.",
       "furthestPhase": "Phase 3",
+      "grade": "C",
       "id": "calcium",
       "kind": "mechanism",
       "lab": {
@@ -2276,17 +2285,18 @@
       "trials": 4
     },
     {
-      "articles": 2590,
+      "articles": 2589,
       "clinSupport": 34.0,
       "clinical": {
         "negative": 3,
         "reading only": 13,
         "safety": 6,
-        "unclear": 2012
+        "unclear": 2011
       },
       "clinicalExplanation": "0 positive, 3 negative, 0 mixed human results → 34 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies explore how microbes in the gut interact with the brain.",
       "furthestPhase": "Phase 3",
+      "grade": "C",
       "id": "gut",
       "kind": "mechanism",
       "lab": {
@@ -2519,6 +2529,7 @@
       "clinicalExplanation": "0 positive, 1 negative, 0 mixed human result → 39.33 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies test whether blocking a protein called c-Abl can help protect brain cells.",
       "furthestPhase": "Phase 2",
+      "grade": "D",
       "id": "cabl",
       "kind": "mechanism",
       "lab": {
@@ -2733,28 +2744,29 @@
       "trials": 3
     },
     {
-      "articles": 13806,
+      "articles": 13800,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8849
+        "unclear": 8846
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
       "furthestPhase": "No numbered phase reported",
+      "grade": "D",
       "id": "mitochondria",
       "kind": "mechanism",
       "lab": {
         "positive": 2,
         "reading only": 379,
         "safety": 36,
-        "unclear": 4526
+        "unclear": 4523
       },
       "labExplanation": "2 positive, 0 negative, 0 mixed lab results → 47 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
-      "momentum": 1.34,
-      "momentumText": "34% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.33,
+      "momentumText": "33% more papers in the latest three calendar years compared with the three before.",
       "name": "Mitochondria & PINK1–Parkin",
       "papers": [
         {
@@ -2955,24 +2967,25 @@
       "trials": 0
     },
     {
-      "articles": 8671,
+      "articles": 8666,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5067
+        "unclear": 5064
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
       "furthestPhase": "No numbered phase reported",
+      "grade": "D",
       "id": "neuroinflammation",
       "kind": "mechanism",
       "lab": {
         "positive": 1,
         "reading only": 507,
         "safety": 17,
-        "unclear": 3060
+        "unclear": 3058
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -3175,17 +3188,18 @@
       "trials": 0
     },
     {
-      "articles": 23192,
+      "articles": 23185,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
-        "reading only": 28,
+        "reading only": 29,
         "safety": 23,
-        "unclear": 16886
+        "unclear": 16878
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
       "furthestPhase": "No numbered phase reported",
+      "grade": "D",
       "id": "genetics",
       "kind": "mechanism",
       "lab": {
@@ -3244,6 +3258,20 @@
         },
         {
           "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "clinical",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "Our Rg3 research group has found that in MPTP Parkinson disease model, Rg3 reduced motor deficits, antagonized Tumor-necrosis-factor, interleukin 1 & 6, and attenuated apoptosis.",
+          "tags": [
+            "genetics"
+          ],
+          "title": "Abstract Supplement: Basic Science and Pathogenesis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43136644/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
           "disposition": "safety",
           "kind": "clinical",
           "outcome": "safety",
@@ -3272,20 +3300,6 @@
           "title": "A Phase 1 Study of Convection-Enhanced Delivery of Intraputaminal AAV2-GDNF in Advanced Parkinson's Disease.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42405844/",
           "year": 2026
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "safety",
-          "kind": "clinical",
-          "outcome": "safety",
-          "preprint": false,
-          "quote": "CONCLUSIONS: Bilateral intraputaminal AAV2-GDNF gene therapy was well tolerated and associated with numerical stability (mild cohort) and improvement (moderate cohort) in clinical assessments at 18 months posttreatment.",
-          "tags": [
-            "Genetic"
-          ],
-          "title": "Intraputaminal Delivery of Adeno-Associated Virus Serotype 2-Glial Cell Line-Derived Neurotrophic Factor in Mild or Moderate Parkinson's Disease.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/40395017/",
-          "year": 2025
         },
         {
           "countedOutcome": null,
@@ -3395,23 +3409,24 @@
       "trials": 0
     },
     {
-      "articles": 11823,
+      "articles": 11818,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10202
+        "unclear": 10198
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
       "furthestPhase": "Phase 2",
+      "grade": null,
       "id": "biomarkers",
       "kind": "biomarker",
       "lab": {
         "reading only": 89,
         "safety": 7,
-        "unclear": 1457
+        "unclear": 1456
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": false,
@@ -28014,12 +28029,12 @@
     [
       2026,
       "general_pd",
-      9730
+      9715
     ],
     [
       2026,
       "genetic_pd",
-      759
+      756
     ],
     [
       2026,

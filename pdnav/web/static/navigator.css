@@ -211,12 +211,11 @@ summary {
 p {
   max-width: 85ch;
 }
-.stage {
+.grade-badge {
   display: inline-block;
   text-align: center;
-  min-width: 2.4em;
+  min-width: 1.8em;
   padding: 0.1em 0.5em;
-  margin-right: 8px;
   background: var(--tint);
   color: var(--accent);
   border-radius: 5px;
