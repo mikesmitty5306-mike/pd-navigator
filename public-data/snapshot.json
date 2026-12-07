@@ -1,18 +1,18 @@
 {
   "evidence": {
-    "animal": 24120,
-    "clinical": 9438,
-    "human_observational": 52743,
+    "animal": 24119,
+    "clinical": 9437,
+    "human_observational": 52745,
     "in_vitro": 5168,
     "other": 31953,
     "postmortem": 2002,
-    "review": 40857
+    "review": 40860
   },
   "funnel": {
-    "Europe PMC": 146215,
-    "In both (counted once)": 144254,
+    "Europe PMC": 146217,
+    "In both (counted once)": 144255,
     "Parkinson's studies kept (after filtering)": 4162,
-    "PubMed": 164320,
+    "PubMed": 164322,
     "Studies found": 5107
   },
   "research": [
@@ -1816,9 +1816,9 @@
       "clinSupport": 39.33,
       "clinical": {
         "negative": 1,
-        "reading only": 4,
+        "reading only": 3,
         "safety": 2,
-        "unclear": 401
+        "unclear": 402
       },
       "clinicalExplanation": "0 positive, 1 negative, 0 mixed human result → 39.33 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies explore how hormones that help the body manage blood sugar might affect brain cells.",
@@ -1856,20 +1856,6 @@
           "title": "Safety, tolerability, and efficacy of NLY01 in early untreated Parkinson's disease: a randomised, double-blind, placebo-controlled trial.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/38101901/",
           "year": 2024
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "clinical",
-          "outcome": "positive",
-          "preprint": false,
-          "quote": "Our Rg3 research group has found that in MPTP Parkinson disease model, Rg3 reduced motor deficits, antagonized Tumor-necrosis-factor, interleukin 1 & 6, and attenuated apoptosis.",
-          "tags": [
-            "Insulin signaling"
-          ],
-          "title": "Abstract Supplement: Basic Science and Pathogenesis.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43136644/",
-          "year": 2026
         },
         {
           "countedOutcome": null,
@@ -1939,6 +1925,21 @@
           "title": "What Effects Might Exenatide have on Non-Motor Symptoms in Parkinson's Disease: A Post Hoc Analysis.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/29843254/",
           "year": 2018
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "safety",
+          "kind": "clinical",
+          "outcome": "safety",
+          "preprint": false,
+          "quote": "Exenatide was well tolerated, although weight loss was common and l-dopa dose failures occurred in a single patient.",
+          "tags": [
+            "Exenatide",
+            "exenatide"
+          ],
+          "title": "Exenatide and the treatment of patients with Parkinson's disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23728174/",
+          "year": 2013
         },
         {
           "countedOutcome": "mixed",
@@ -2954,13 +2955,13 @@
       "trials": 0
     },
     {
-      "articles": 8666,
+      "articles": 8667,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5064
+        "unclear": 5065
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3174,13 +3175,13 @@
       "trials": 0
     },
     {
-      "articles": 23185,
+      "articles": 23186,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
-        "reading only": 29,
+        "reading only": 28,
         "safety": 23,
-        "unclear": 16878
+        "unclear": 16881
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3190,7 +3191,7 @@
       "lab": {
         "reading only": 353,
         "safety": 43,
-        "unclear": 5858
+        "unclear": 5857
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -3243,20 +3244,6 @@
         },
         {
           "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "clinical",
-          "outcome": "positive",
-          "preprint": false,
-          "quote": "Our Rg3 research group has found that in MPTP Parkinson disease model, Rg3 reduced motor deficits, antagonized Tumor-necrosis-factor, interleukin 1 & 6, and attenuated apoptosis.",
-          "tags": [
-            "genetics"
-          ],
-          "title": "Abstract Supplement: Basic Science and Pathogenesis.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43136644/",
-          "year": 2026
-        },
-        {
-          "countedOutcome": null,
           "disposition": "safety",
           "kind": "clinical",
           "outcome": "safety",
@@ -3285,6 +3272,20 @@
           "title": "A Phase 1 Study of Convection-Enhanced Delivery of Intraputaminal AAV2-GDNF in Advanced Parkinson's Disease.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42405844/",
           "year": 2026
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "safety",
+          "kind": "clinical",
+          "outcome": "safety",
+          "preprint": false,
+          "quote": "CONCLUSIONS: Bilateral intraputaminal AAV2-GDNF gene therapy was well tolerated and associated with numerical stability (mild cohort) and improvement (moderate cohort) in clinical assessments at 18 months posttreatment.",
+          "tags": [
+            "Genetic"
+          ],
+          "title": "Intraputaminal Delivery of Adeno-Associated Virus Serotype 2-Glial Cell Line-Derived Neurotrophic Factor in Mild or Moderate Parkinson's Disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40395017/",
+          "year": 2025
         },
         {
           "countedOutcome": null,
@@ -3394,13 +3395,13 @@
       "trials": 0
     },
     {
-      "articles": 11818,
+      "articles": 11819,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10198
+        "unclear": 10199
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -28013,7 +28014,7 @@
     [
       2026,
       "general_pd",
-      9715
+      9718
     ],
     [
       2026,
