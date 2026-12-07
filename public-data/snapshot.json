@@ -2,9 +2,9 @@
   "evidence": {
     "animal": 24122,
     "clinical": 9438,
-    "human_observational": 52749,
+    "human_observational": 52751,
     "in_vitro": 5168,
-    "other": 31956,
+    "other": 31957,
     "postmortem": 2002,
     "review": 40864
   },
@@ -12,12 +12,12 @@
     "Europe PMC": 146233,
     "In both (counted once)": 144271,
     "Parkinson's studies kept (after filtering)": 4162,
-    "PubMed": 164337,
+    "PubMed": 164340,
     "Studies found": 5107
   },
   "research": [
     {
-      "articles": 35043,
+      "articles": 35044,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 772,
         "safety": 333,
-        "unclear": 29140
+        "unclear": 29141
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -1596,13 +1596,13 @@
       "trials": 5
     },
     {
-      "articles": 4409,
+      "articles": 4410,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 18,
         "safety": 22,
-        "unclear": 2371
+        "unclear": 2372
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are testing ways to deliver genes or growth signals to support brain cells.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23192,
+      "articles": 23193,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16886
+        "unclear": 16887
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -28030,7 +28030,7 @@
     [
       2026,
       "general_pd",
-      9730
+      9732
     ],
     [
       2026,
@@ -28040,7 +28040,7 @@
     [
       2026,
       "prodromal",
-      512
+      513
     ],
     [
       2027,
