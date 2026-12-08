@@ -1,18 +1,18 @@
 {
   "evidence": {
-    "animal": 24126,
+    "animal": 24127,
     "clinical": 9441,
-    "human_observational": 52761,
+    "human_observational": 52763,
     "in_vitro": 5168,
-    "other": 31959,
+    "other": 31961,
     "postmortem": 2002,
-    "review": 40870
+    "review": 40874
   },
   "funnel": {
-    "Europe PMC": 146237,
-    "In both (counted once)": 144274,
+    "Europe PMC": 146249,
+    "In both (counted once)": 144286,
     "Parkinson's studies kept (after filtering)": 4165,
-    "PubMed": 164364,
+    "PubMed": 164373,
     "Studies found": 5111
   },
   "research": [
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7082,
+      "articles": 7083,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4823
+        "unclear": 4824
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -1165,7 +1165,7 @@
       "trials": 8
     },
     {
-      "articles": 5191,
+      "articles": 5192,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
@@ -1179,7 +1179,7 @@
       "id": "asyn_aggregation",
       "kind": "mechanism",
       "lab": {
-        "reading only": 140,
+        "reading only": 141,
         "safety": 16,
         "unclear": 2130
       },
@@ -1377,12 +1377,12 @@
       "trials": 4
     },
     {
-      "articles": 11180,
+      "articles": 11182,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6607
+        "unclear": 6608
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
@@ -1392,7 +1392,7 @@
       "kind": "mechanism",
       "lab": {
         "positive": 1,
-        "reading only": 503,
+        "reading only": 504,
         "safety": 38,
         "unclear": 4008
       },
@@ -2286,13 +2286,13 @@
       "trials": 4
     },
     {
-      "articles": 2593,
+      "articles": 2594,
       "clinSupport": 34.0,
       "clinical": {
         "negative": 3,
         "reading only": 13,
         "safety": 6,
-        "unclear": 2015
+        "unclear": 2016
       },
       "clinicalExplanation": "0 positive, 3 negative, 0 mixed human results → 34 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies explore how microbes in the gut interact with the brain.",
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13806,
+      "articles": 13808,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8849
+        "unclear": 8850
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2760,7 +2760,7 @@
       "kind": "mechanism",
       "lab": {
         "positive": 2,
-        "reading only": 379,
+        "reading only": 380,
         "safety": 36,
         "unclear": 4526
       },
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8674,
+      "articles": 8679,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5069
+        "unclear": 5073
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -2984,14 +2984,14 @@
       "kind": "mechanism",
       "lab": {
         "positive": 1,
-        "reading only": 507,
+        "reading only": 508,
         "safety": 17,
         "unclear": 3061
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
-      "momentum": 1.87,
-      "momentumText": "87% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.88,
+      "momentumText": "88% more papers in the latest three calendar years compared with the three before.",
       "name": "Neuroinflammation & immune modulation",
       "papers": [
         {
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23195,
+      "articles": 23198,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16888
+        "unclear": 16891
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11828,
+      "articles": 11829,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10207
+        "unclear": 10208
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -28030,12 +28030,12 @@
     [
       2026,
       "general_pd",
-      9752
+      9760
     ],
     [
       2026,
       "genetic_pd",
-      761
+      762
     ],
     [
       2026,
