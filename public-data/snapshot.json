@@ -2,9 +2,9 @@
   "evidence": {
     "animal": 24127,
     "clinical": 9441,
-    "human_observational": 52763,
+    "human_observational": 52766,
     "in_vitro": 5168,
-    "other": 31961,
+    "other": 31962,
     "postmortem": 2002,
     "review": 40874
   },
@@ -12,7 +12,7 @@
     "Europe PMC": 146261,
     "In both (counted once)": 144298,
     "Parkinson's studies kept (after filtering)": 4165,
-    "PubMed": 164373,
+    "PubMed": 164377,
     "Studies found": 5111
   },
   "research": [
@@ -28030,7 +28030,7 @@
     [
       2026,
       "general_pd",
-      9760
+      9763
     ],
     [
       2026,
@@ -28040,7 +28040,7 @@
     [
       2026,
       "prodromal",
-      515
+      516
     ],
     [
       2027,
