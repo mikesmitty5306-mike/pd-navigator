@@ -1,18 +1,18 @@
 {
   "evidence": {
-    "animal": 24122,
-    "clinical": 9438,
-    "human_observational": 52751,
+    "animal": 24123,
+    "clinical": 9439,
+    "human_observational": 52752,
     "in_vitro": 5168,
-    "other": 31957,
+    "other": 31956,
     "postmortem": 2002,
-    "review": 40864
+    "review": 40866
   },
   "funnel": {
     "Europe PMC": 146233,
     "In both (counted once)": 144271,
     "Parkinson's studies kept (after filtering)": 4162,
-    "PubMed": 164340,
+    "PubMed": 164344,
     "Studies found": 5107
   },
   "research": [
@@ -2286,13 +2286,13 @@
       "trials": 4
     },
     {
-      "articles": 2590,
+      "articles": 2591,
       "clinSupport": 34.0,
       "clinical": {
         "negative": 3,
         "reading only": 13,
         "safety": 6,
-        "unclear": 2012
+        "unclear": 2013
       },
       "clinicalExplanation": "0 positive, 3 negative, 0 mixed human results → 34 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies explore how microbes in the gut interact with the brain.",
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8671,
+      "articles": 8672,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5067
+        "unclear": 5068
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11823,
+      "articles": 11824,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10202
+        "unclear": 10203
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -28030,7 +28030,7 @@
     [
       2026,
       "general_pd",
-      9732
+      9735
     ],
     [
       2026,
@@ -28050,7 +28050,7 @@
     [
       2027,
       "general_pd",
-      112
+      113
     ],
     [
       2027,
