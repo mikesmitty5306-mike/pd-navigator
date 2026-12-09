@@ -1,15 +1,15 @@
 {
   "evidence": {
-    "animal": 24127,
+    "animal": 24128,
     "clinical": 9441,
     "human_observational": 52766,
-    "in_vitro": 5168,
+    "in_vitro": 5169,
     "other": 31962,
     "postmortem": 2002,
-    "review": 40874
+    "review": 40875
   },
   "funnel": {
-    "Europe PMC": 146270,
+    "Europe PMC": 146273,
     "In both (counted once)": 144307,
     "Parkinson's studies kept (after filtering)": 4165,
     "PubMed": 164377,
@@ -17,7 +17,7 @@
   },
   "research": [
     {
-      "articles": 35049,
+      "articles": 35050,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 772,
         "safety": 333,
-        "unclear": 29146
+        "unclear": 29147
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -41,8 +41,8 @@
       },
       "labExplanation": "14 positive, 0 negative, 0 mixed lab results → 93.75 (40 is neutral, full weight).",
       "limited": false,
-      "momentum": 1.17,
-      "momentumText": "17% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.18,
+      "momentumText": "18% more papers in the latest three calendar years compared with the three before.",
       "name": "Research on symptom relief",
       "papers": [
         {
@@ -699,7 +699,7 @@
       "trials": 8
     },
     {
-      "articles": 3732,
+      "articles": 3733,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 3,
@@ -716,7 +716,7 @@
         "positive": 4,
         "reading only": 46,
         "safety": 13,
-        "unclear": 992
+        "unclear": 993
       },
       "labExplanation": "4 positive, 0 negative, 0 mixed lab results → 57.33 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -920,7 +920,7 @@
       "trials": 2
     },
     {
-      "articles": 7083,
+      "articles": 7084,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
@@ -938,7 +938,7 @@
         "positive": 3,
         "reading only": 143,
         "safety": 11,
-        "unclear": 2087
+        "unclear": 2088
       },
       "labExplanation": "3 positive, 0 negative, 0 mixed lab results → 52 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -1165,7 +1165,7 @@
       "trials": 8
     },
     {
-      "articles": 5192,
+      "articles": 5193,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
@@ -1181,7 +1181,7 @@
       "lab": {
         "reading only": 141,
         "safety": 16,
-        "unclear": 2130
+        "unclear": 2131
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -3189,7 +3189,7 @@
       "trials": 0
     },
     {
-      "articles": 23198,
+      "articles": 23199,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
@@ -3206,7 +3206,7 @@
       "lab": {
         "reading only": 354,
         "safety": 43,
-        "unclear": 5858
+        "unclear": 5859
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -28030,12 +28030,12 @@
     [
       2026,
       "general_pd",
-      9763
+      9765
     ],
     [
       2026,
       "genetic_pd",
-      762
+      763
     ],
     [
       2026,
