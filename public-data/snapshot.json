@@ -1,18 +1,18 @@
 {
   "evidence": {
-    "animal": 24128,
+    "animal": 24130,
     "clinical": 9441,
     "human_observational": 52766,
     "in_vitro": 5169,
     "other": 31962,
     "postmortem": 2002,
-    "review": 40875
+    "review": 40876
   },
   "funnel": {
     "Europe PMC": 146273,
     "In both (counted once)": 144307,
     "Parkinson's studies kept (after filtering)": 4165,
-    "PubMed": 164377,
+    "PubMed": 164380,
     "Studies found": 5111
   },
   "research": [
@@ -1377,7 +1377,7 @@
       "trials": 4
     },
     {
-      "articles": 11182,
+      "articles": 11183,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
@@ -1394,7 +1394,7 @@
         "positive": 1,
         "reading only": 504,
         "safety": 38,
-        "unclear": 4008
+        "unclear": 4009
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -2968,7 +2968,7 @@
       "trials": 0
     },
     {
-      "articles": 8679,
+      "articles": 8681,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
@@ -2986,7 +2986,7 @@
         "positive": 1,
         "reading only": 508,
         "safety": 17,
-        "unclear": 3061
+        "unclear": 3063
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -28030,7 +28030,7 @@
     [
       2026,
       "general_pd",
-      9765
+      9768
     ],
     [
       2026,
