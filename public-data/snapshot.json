@@ -11,9 +11,9 @@
   "funnel": {
     "Europe PMC": 146273,
     "In both (counted once)": 144307,
-    "Parkinson's studies kept (after filtering)": 4165,
+    "Parkinson's studies kept (after filtering)": 4166,
     "PubMed": 164390,
-    "Studies found": 5111
+    "Studies found": 5113
   },
   "research": [
     {
@@ -243,9 +243,9 @@
       "stage": "Encouraging human results",
       "stageReason": "the evidence score reached the 65-point threshold.",
       "success": 82.29,
-      "trialExplanation": "633 matching interventional trials, highest phase 4 (×20), 141 active (5 each, up to 4), 3 safety or futility stops (−12 each) → 64 on a 0–100 scale.",
+      "trialExplanation": "633 matching interventional trials, highest phase 4 (×20), 140 active (5 each, up to 4), 3 safety or futility stops (−12 each) → 64 on a 0–100 scale.",
       "trialRecord": {
-        "active": 141,
+        "active": 140,
         "phase": 4,
         "score": 64,
         "stopCount": 3,
@@ -4232,15 +4232,15 @@
       "title": "Exploratory Clinical Trial of UX-DA003 Injection for the Treatment of Patients With Parkinson's Disease"
     },
     {
-      "id": "NCT07299240",
+      "id": "NCT07984561",
       "parts": {
-        "design": 12.4,
+        "design": 13.0,
         "mechanism": 0.0,
         "phase": 0.0,
         "target": 3.75
       },
-      "score": 16.15,
-      "title": "Remote Ischemic Conditioning for Sleep Disturbances and Other Non-motor Symptoms in Parkinson's Disease"
+      "score": 16.75,
+      "title": "Noninvasive Neuromodulation in Essential Tremor and Parkinson's Disease"
     }
   ],
   "trials": [
@@ -14836,7 +14836,7 @@
             {
               "email": "cwang15@mgh.harvard.edu",
               "name": "Changning Wang",
-              "phone": "617-724-3983",
+              "phone": "6177243983",
               "role": "CONTACT"
             }
           ],
@@ -14860,7 +14860,7 @@
         ]
       },
       "title": "PET Imaging Evaluation of [11C]SY08",
-      "updated": "2025-12-24"
+      "updated": "2026-12-09"
     },
     {
       "age": [
@@ -19941,7 +19941,7 @@
           "city": "Milan",
           "contacts": [
             {
-              "name": "Alessio DiFonzo",
+              "name": "Edoardo Monfrini",
               "role": "CONTACT"
             }
           ],
@@ -20069,7 +20069,7 @@
         ]
       },
       "title": "Prevent Cognitive Decline in GBA-associated Parkinson's Disease",
-      "updated": "2026-10-23"
+      "updated": "2026-12-09"
     },
     {
       "age": [
@@ -20235,7 +20235,7 @@
         ]
       },
       "title": "Parkinson's Research In Metagenomic Early Stage Biomarkers",
-      "updated": "2026-11-25"
+      "updated": "2026-12-09"
     },
     {
       "age": [
@@ -24151,61 +24151,6 @@
     },
     {
       "age": [
-        50.0,
-        70.0
-      ],
-      "ageText": [
-        "50 Years",
-        "70 Years"
-      ],
-      "contacts": [
-        {
-          "email": "735690822@qq.com",
-          "name": "Haochen Sun, MD",
-          "phone": "+86-025-82296261",
-          "role": "CONTACT"
-        }
-      ],
-      "criteria": "Inclusion Criteria:\n\n* Diagnosis of Parkinson's disease according to the Movement Disorder Society (MDS) clinical diagnostic criteria.\n* Age between 50 and 70 years.\n* Disease duration ≤ 5 years.\n* Hoehn and Yahr stage I-III in the \"on\" state.\n* Presence of insomnia that meets the Diagnostic and Statistical Manual of Mental Disorders (DSM-IV) criteria and clinically significant sleep complaints (for example, Parkinson's Disease Sleep Scale-2 \\[PDSS-2\\] total score ≥ 18 points).\n* On a stable regimen of antiparkinsonian medications for at least 4 weeks prior to enrollment, with no expected dose changes during the study period.\n* Able to understand the study procedures and provide written informed consent (or consent provided by a legally authorized representative when appropriate).\n\nExclusion Criteria:\n\n* Secondary insomnia due to other severe medical conditions (e.g., uncontrolled cardiopulmonary, hepatic, renal, or endocrine diseases).\n* Current psychotic symptoms or severe anxiety or depression (e.g., Hamilton Anxiety Scale score ≥ 14 or Hamilton Depression Scale score ≥ 17).\n* Other primary sleep disorders such as moderate-to-severe obstructive sleep apnea, restless legs syndrome, periodic limb movement disorder, or rapid eye movement sleep behavior disorder that require specific treatment.\n* History of significant cerebrovascular disease, brain tumor, central nervous system infection, or other neurological disorders that may interfere with sleep or study assessments.\n* Contraindications to remote ischemic conditioning (RIC), including severe peripheral arterial disease of the upper limbs, local soft tissue infection or damage at the cuff site, subclavian artery thrombosis, malignant hypertension, severe cardiac disease, active bleeding disorders, or other conditions judged unsafe by the investigator.\n* Contraindications to MRI or EEG examinations (e.g., pacemaker, severe claustrophobia, metallic implants incompatible with MRI).\n* Participation in another interventional clinical trial within the past 3 months.\n* Inability to comply with the study procedures or follow-up visits, as judged by the investigator.",
-      "id": "NCT07299240",
-      "phase": "N/A",
-      "results": false,
-      "sex": "ALL",
-      "sites": [
-        {
-          "city": "Nanjing",
-          "contacts": [
-            {
-              "email": "735690822@qq.com",
-              "name": "Haochen Sun, MD",
-              "phone": "+86-025-82296261",
-              "role": "CONTACT"
-            }
-          ],
-          "country": "China",
-          "facility": "The Affiliated Brain Hospital of Nanjing Medical University, 264 Guangzhou Road",
-          "lat": 32.06167,
-          "lon": 118.77778,
-          "state": "Jiangsu",
-          "status": "RECRUITING",
-          "zip": "210029"
-        }
-      ],
-      "sponsor": "Jiangsu Province Nanjing Brain Hospital",
-      "status": "RECRUITING",
-      "stopped": "",
-      "study": "INTERVENTIONAL",
-      "summary": "This single-center, randomized, single-blind, sham-controlled clinical trial aims to evaluate whether remote ischemic conditioning (RIC) can improve sleep disturbances and other non-motor symptoms in patients with Parkinson's disease (PD). Forty-eight PD patients with insomnia will be randomly assigned in a 1:1 ratio to receive either active RIC (cuff inflation to high pressure) or sham RIC (cuff inflation to low pressure) for 7 consecutive days, in addition to their standard antiparkinsonian medications. Subjective sleep scales, sleep diaries, validated rating scales for motor and non-motor symptoms, and overnight polysomnography will be used to assess treatment effects at baseline, after the 7-day intervention, and during short-term follow-up. The study will also explore potential mechanisms of RIC by combining EEG, functional MRI, retinal optical coherence tomography, and blood biomarkers.",
-      "tags": {
-        "biomarkers": [
-          "biomarkers"
-        ]
-      },
-      "title": "Remote Ischemic Conditioning for Sleep Disturbances and Other Non-motor Symptoms in Parkinson's Disease",
-      "updated": "2026-07-28"
-    },
-    {
-      "age": [
         30.0,
         80.0
       ],
@@ -25701,6 +25646,22 @@
           "zip": ""
         },
         {
+          "city": "Sydney",
+          "contacts": [
+            {
+              "name": "Simon J G Lewis, Prof",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "country": "Australia",
+          "facility": "Parkinson's Disease Research Centre",
+          "lat": -33.86785,
+          "lon": 151.20732,
+          "state": "",
+          "status": "NOT_YET_RECRUITING",
+          "zip": ""
+        },
+        {
           "city": "Lille",
           "contacts": [
             {
@@ -25937,7 +25898,7 @@
         ]
       },
       "title": "A Phase I Study in Healthy Volunteers and Parkinson's Disease (PD) Patients.",
-      "updated": "2026-12-08"
+      "updated": "2026-12-09"
     },
     {
       "age": [
@@ -26989,6 +26950,61 @@
       },
       "title": "Exploratory Clinical Trial of UX-DA003 Injection for the Treatment of Patients With Parkinson's Disease",
       "updated": "2026-11-03"
+    },
+    {
+      "age": [
+        null,
+        null
+      ],
+      "ageText": [
+        null,
+        null
+      ],
+      "contacts": [
+        {
+          "email": "paipai247@163.com",
+          "name": "Yinlian Han",
+          "phone": "+86 18896535259",
+          "role": "CONTACT"
+        }
+      ],
+      "criteria": "Inclusion Criteria:\n\n* Patients diagnosed with essential tremor (ET) or Parkinson's disease (PD) according to the diagnostic criteria of the International Parkinson and Movement Disorder Society (MDS).\n* Willingness to participate in the study and provision of written informed consent.\n\nExclusion Criteria:\n\n* Presence of organic brain disorders, epilepsy, other psychiatric disorders, or a family history of dementia.\n* Presence of implanted metallic devices or other contraindications to repetitive transcranial magnetic stimulation (rTMS) or transcranial temporal interference stimulation (tTIS).\n* History of cranial or brain surgery.\n* Inability to cooperate with rTMS, tTIS, or wearable electrical stimulation, clinical assessments, or other study-related examinations.\n* Significant artifacts in transcranial magnetic stimulation combined with electroencephalography (TMS-EEG) recordings, or other technical issues that prevent data analysis.",
+      "id": "NCT07984561",
+      "phase": "N/A",
+      "results": false,
+      "sex": "ALL",
+      "sites": [
+        {
+          "city": "Suzhou",
+          "contacts": [
+            {
+              "email": "paipai247@163.com",
+              "name": "Yinlian Han",
+              "phone": "+86 18896535259",
+              "role": "CONTACT"
+            }
+          ],
+          "country": "China",
+          "facility": "The Second Affiliated Hospital of Soochow University",
+          "lat": 31.30408,
+          "lon": 120.59538,
+          "state": "Jiangsu",
+          "status": "RECRUITING",
+          "zip": "215000"
+        }
+      ],
+      "sponsor": "Second Affiliated Hospital of Soochow University",
+      "status": "RECRUITING",
+      "stopped": "",
+      "study": "INTERVENTIONAL",
+      "summary": "This study aims to investigate the clinical effects, safety, and underlying mechanisms of noninvasive neuromodulation in patients with essential tremor (ET) or Parkinson's disease (PD). The interventions include repetitive transcranial magnetic stimulation (rTMS), transcranial temporal interference stimulation (tTIS), and wearable electrical stimulation for tremor suppression.\n\nClinical assessments will be performed before and after treatment and during follow-up to evaluate motor symptoms, non-motor symptoms, and quality of life. Brain imaging and electrophysiological assessments will be used to investigate changes in brain activity, functional connectivity, and brain-muscle interactions.\n\nThe study also aims to explore optimal stimulation parameters and identify potential biomarkers associated with treatment response. Adverse events will be monitored to assess the safety of the interventions.",
+      "tags": {
+        "biomarkers": [
+          "biomarkers"
+        ]
+      },
+      "title": "Noninvasive Neuromodulation in Essential Tremor and Parkinson's Disease",
+      "updated": "2026-12-09"
     }
   ],
   "years": [
