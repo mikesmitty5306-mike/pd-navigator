@@ -1,15 +1,15 @@
 {
   "evidence": {
     "animal": 24136,
-    "clinical": 9442,
-    "human_observational": 52771,
+    "clinical": 9445,
+    "human_observational": 52774,
     "in_vitro": 5169,
-    "other": 31965,
+    "other": 31967,
     "postmortem": 2002,
-    "review": 40883
+    "review": 40885
   },
   "funnel": {
-    "Europe PMC": 146299,
+    "Europe PMC": 146309,
     "In both (counted once)": 144333,
     "Parkinson's studies kept (after filtering)": 4166,
     "PubMed": 164402,
@@ -17,15 +17,15 @@
   },
   "research": [
     {
-      "articles": 35055,
+      "articles": 35057,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
         "negative": 3,
         "positive": 23,
         "reading only": 772,
-        "safety": 333,
-        "unclear": 29152
+        "safety": 334,
+        "unclear": 29153
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -1165,12 +1165,12 @@
       "trials": 8
     },
     {
-      "articles": 5195,
+      "articles": 5197,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
         "safety": 6,
-        "unclear": 2898
+        "unclear": 2900
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying ways to stop a protein called alpha-synuclein from clumping together and spreading between cells.",
@@ -1185,8 +1185,8 @@
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
-      "momentum": 1.39,
-      "momentumText": "39% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.4,
+      "momentumText": "40% more papers in the latest three calendar years compared with the three before.",
       "name": "α-Synuclein aggregation & spread",
       "papers": [
         {
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13809,
+      "articles": 13810,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8851
+        "unclear": 8852
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23203,
+      "articles": 23207,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16893
+        "unclear": 16897
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11832,
+      "articles": 11833,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10210
+        "unclear": 10211
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -28041,12 +28041,12 @@
     [
       2026,
       "early_onset",
-      108
+      109
     ],
     [
       2026,
       "general_pd",
-      9789
+      9797
     ],
     [
       2026,
@@ -28056,7 +28056,7 @@
     [
       2026,
       "prodromal",
-      516
+      517
     ],
     [
       2027,
