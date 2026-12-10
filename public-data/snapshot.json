@@ -1,8 +1,8 @@
 {
   "evidence": {
-    "animal": 24134,
+    "animal": 24136,
     "clinical": 9442,
-    "human_observational": 52770,
+    "human_observational": 52771,
     "in_vitro": 5169,
     "other": 31965,
     "postmortem": 2002,
@@ -12,12 +12,12 @@
     "Europe PMC": 146290,
     "In both (counted once)": 144324,
     "Parkinson's studies kept (after filtering)": 4166,
-    "PubMed": 164399,
+    "PubMed": 164402,
     "Studies found": 5113
   },
   "research": [
     {
-      "articles": 35054,
+      "articles": 35055,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 772,
         "safety": 333,
-        "unclear": 29151
+        "unclear": 29152
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -2286,7 +2286,7 @@
       "trials": 4
     },
     {
-      "articles": 2594,
+      "articles": 2595,
       "clinSupport": 34.0,
       "clinical": {
         "negative": 3,
@@ -2303,12 +2303,12 @@
       "lab": {
         "reading only": 95,
         "safety": 1,
-        "unclear": 460
+        "unclear": 461
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": false,
-      "momentum": 1.58,
-      "momentumText": "58% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.59,
+      "momentumText": "59% more papers in the latest three calendar years compared with the three before.",
       "name": "Gut–brain axis & microbiome",
       "papers": [
         {
@@ -3410,7 +3410,7 @@
       "trials": 0
     },
     {
-      "articles": 11831,
+      "articles": 11832,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
@@ -3427,7 +3427,7 @@
       "lab": {
         "reading only": 89,
         "safety": 7,
-        "unclear": 1457
+        "unclear": 1458
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": false,
@@ -28046,7 +28046,7 @@
     [
       2026,
       "general_pd",
-      9786
+      9789
     ],
     [
       2026,
