@@ -1,23 +1,23 @@
 {
   "evidence": {
-    "animal": 24142,
+    "animal": 24143,
     "clinical": 9445,
-    "human_observational": 52782,
-    "in_vitro": 5169,
+    "human_observational": 52784,
+    "in_vitro": 5170,
     "other": 31971,
     "postmortem": 2002,
-    "review": 40893
+    "review": 40896
   },
   "funnel": {
     "Europe PMC": 146326,
     "In both (counted once)": 144347,
     "Parkinson's studies kept (after filtering)": 4166,
-    "PubMed": 164425,
+    "PubMed": 164432,
     "Studies found": 5113
   },
   "research": [
     {
-      "articles": 35062,
+      "articles": 35064,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 772,
         "safety": 334,
-        "unclear": 29157
+        "unclear": 29159
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -1165,7 +1165,7 @@
       "trials": 8
     },
     {
-      "articles": 5198,
+      "articles": 5199,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
@@ -1181,7 +1181,7 @@
       "lab": {
         "reading only": 141,
         "safety": 17,
-        "unclear": 2133
+        "unclear": 2134
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8690,
+      "articles": 8691,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5077
+        "unclear": 5078
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -28046,7 +28046,7 @@
     [
       2026,
       "general_pd",
-      9818
+      9825
     ],
     [
       2026,
