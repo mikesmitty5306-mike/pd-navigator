@@ -1,23 +1,23 @@
 {
   "evidence": {
-    "animal": 24139,
+    "animal": 24140,
     "clinical": 9445,
     "human_observational": 52777,
     "in_vitro": 5169,
-    "other": 31968,
+    "other": 31970,
     "postmortem": 2002,
     "review": 40889
   },
   "funnel": {
-    "Europe PMC": 146309,
-    "In both (counted once)": 144333,
+    "Europe PMC": 146326,
+    "In both (counted once)": 144347,
     "Parkinson's studies kept (after filtering)": 4166,
     "PubMed": 164413,
     "Studies found": 5113
   },
   "research": [
     {
-      "articles": 35059,
+      "articles": 35060,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 772,
         "safety": 334,
-        "unclear": 29154
+        "unclear": 29155
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -2968,7 +2968,7 @@
       "trials": 0
     },
     {
-      "articles": 8687,
+      "articles": 8688,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
@@ -2986,7 +2986,7 @@
         "positive": 1,
         "reading only": 508,
         "safety": 17,
-        "unclear": 3066
+        "unclear": 3067
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -25690,7 +25690,7 @@
           "lat": 48.85341,
           "lon": 2.3488,
           "state": "",
-          "status": "NOT_YET_RECRUITING",
+          "status": "RECRUITING",
           "zip": ""
         },
         {
@@ -25898,7 +25898,7 @@
         ]
       },
       "title": "A Phase I Study in Healthy Volunteers and Parkinson's Disease (PD) Patients.",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "age": [
@@ -28046,7 +28046,7 @@
     [
       2026,
       "general_pd",
-      9807
+      9808
     ],
     [
       2026,
