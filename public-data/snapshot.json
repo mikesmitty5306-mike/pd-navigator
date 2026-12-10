@@ -1,18 +1,18 @@
 {
   "evidence": {
-    "animal": 24138,
+    "animal": 24139,
     "clinical": 9445,
-    "human_observational": 52776,
+    "human_observational": 52777,
     "in_vitro": 5169,
     "other": 31968,
     "postmortem": 2002,
-    "review": 40888
+    "review": 40889
   },
   "funnel": {
     "Europe PMC": 146309,
     "In both (counted once)": 144333,
     "Parkinson's studies kept (after filtering)": 4166,
-    "PubMed": 164410,
+    "PubMed": 164413,
     "Studies found": 5113
   },
   "research": [
@@ -920,7 +920,7 @@
       "trials": 2
     },
     {
-      "articles": 7089,
+      "articles": 7090,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
@@ -937,7 +937,7 @@
       "lab": {
         "positive": 3,
         "reading only": 143,
-        "safety": 11,
+        "safety": 12,
         "unclear": 2090
       },
       "labExplanation": "3 positive, 0 negative, 0 mixed lab results → 52 (40 is neutral, few results, so pulled toward neutral).",
@@ -1165,7 +1165,7 @@
       "trials": 8
     },
     {
-      "articles": 5197,
+      "articles": 5198,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
@@ -1180,7 +1180,7 @@
       "kind": "mechanism",
       "lab": {
         "reading only": 141,
-        "safety": 16,
+        "safety": 17,
         "unclear": 2133
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
@@ -3189,7 +3189,7 @@
       "trials": 0
     },
     {
-      "articles": 23208,
+      "articles": 23209,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
@@ -3205,7 +3205,7 @@
       "kind": "mechanism",
       "lab": {
         "reading only": 354,
-        "safety": 43,
+        "safety": 44,
         "unclear": 5861
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11836,
+      "articles": 11837,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10214
+        "unclear": 10215
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -28046,12 +28046,12 @@
     [
       2026,
       "general_pd",
-      9805
+      9807
     ],
     [
       2026,
       "genetic_pd",
-      763
+      764
     ],
     [
       2026,
