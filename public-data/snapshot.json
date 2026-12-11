@@ -1,18 +1,18 @@
 {
   "evidence": {
-    "animal": 24143,
+    "animal": 24145,
     "clinical": 9445,
     "human_observational": 52784,
     "in_vitro": 5170,
-    "other": 31971,
+    "other": 31972,
     "postmortem": 2002,
-    "review": 40896
+    "review": 40898
   },
   "funnel": {
-    "Europe PMC": 146338,
+    "Europe PMC": 146339,
     "In both (counted once)": 144359,
     "Parkinson's studies kept (after filtering)": 4166,
-    "PubMed": 164432,
+    "PubMed": 164436,
     "Studies found": 5113
   },
   "research": [
@@ -699,12 +699,12 @@
       "trials": 8
     },
     {
-      "articles": 3733,
+      "articles": 3734,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 3,
         "safety": 1,
-        "unclear": 2673
+        "unclear": 2674
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are testing whether reducing the amount or activity of a protein called LRRK2 can help people with Parkinson’s.",
@@ -1165,12 +1165,12 @@
       "trials": 8
     },
     {
-      "articles": 5199,
+      "articles": 5200,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
         "safety": 6,
-        "unclear": 2900
+        "unclear": 2901
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying ways to stop a protein called alpha-synuclein from clumping together and spreading between cells.",
@@ -1377,12 +1377,12 @@
       "trials": 4
     },
     {
-      "articles": 11192,
+      "articles": 11193,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6613
+        "unclear": 6614
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
@@ -2519,13 +2519,13 @@
       "trials": 6
     },
     {
-      "articles": 133,
+      "articles": 134,
       "clinSupport": 39.33,
       "clinical": {
         "negative": 1,
         "reading only": 1,
         "safety": 4,
-        "unclear": 76
+        "unclear": 77
       },
       "clinicalExplanation": "0 positive, 1 negative, 0 mixed human result → 39.33 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies test whether blocking a protein called c-Abl can help protect brain cells.",
@@ -2539,8 +2539,8 @@
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
-      "momentum": 0.85,
-      "momentumText": "15% fewer papers in the latest three calendar years compared with the three before.",
+      "momentum": 0.88,
+      "momentumText": "12% fewer papers in the latest three calendar years compared with the three before.",
       "name": "c-Abl kinase inhibition",
       "papers": [
         {
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13815,
+      "articles": 13817,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8856
+        "unclear": 8858
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8691,
+      "articles": 8694,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5078
+        "unclear": 5080
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -2986,7 +2986,7 @@
         "positive": 1,
         "reading only": 508,
         "safety": 17,
-        "unclear": 3068
+        "unclear": 3069
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23211,
+      "articles": 23212,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16899
+        "unclear": 16900
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -28046,12 +28046,12 @@
     [
       2026,
       "general_pd",
-      9825
+      9829
     ],
     [
       2026,
       "genetic_pd",
-      764
+      765
     ],
     [
       2026,
