@@ -1,23 +1,23 @@
 {
   "evidence": {
     "animal": 24147,
-    "clinical": 9445,
-    "human_observational": 52788,
+    "clinical": 9446,
+    "human_observational": 52792,
     "in_vitro": 5171,
-    "other": 31972,
-    "postmortem": 2002,
-    "review": 40903
+    "other": 31973,
+    "postmortem": 2003,
+    "review": 40906
   },
   "funnel": {
     "Europe PMC": 146362,
     "In both (counted once)": 144382,
     "Parkinson's studies kept (after filtering)": 4167,
-    "PubMed": 164448,
+    "PubMed": 164458,
     "Studies found": 5114
   },
   "research": [
     {
-      "articles": 35067,
+      "articles": 35070,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 772,
         "safety": 334,
-        "unclear": 29162
+        "unclear": 29165
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -480,7 +480,7 @@
       "trials": 6
     },
     {
-      "articles": 325,
+      "articles": 326,
       "clinSupport": 39.33,
       "clinical": {
         "negative": 1,
@@ -496,12 +496,12 @@
       "kind": "mechanism",
       "lab": {
         "reading only": 5,
-        "unclear": 99
+        "unclear": 100
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
-      "momentum": 1.09,
-      "momentumText": "9% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.1,
+      "momentumText": "10% more papers in the latest three calendar years compared with the three before.",
       "name": "α-Synuclein immunotherapy",
       "papers": [
         {
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7091,
+      "articles": 7092,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4828
+        "unclear": 4829
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -1165,7 +1165,7 @@
       "trials": 8
     },
     {
-      "articles": 5201,
+      "articles": 5202,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
@@ -1181,7 +1181,7 @@
       "lab": {
         "reading only": 142,
         "safety": 17,
-        "unclear": 2134
+        "unclear": 2135
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8698,
+      "articles": 8699,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5082
+        "unclear": 5083
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23213,
+      "articles": 23214,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16901
+        "unclear": 16902
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11843,
+      "articles": 11846,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10221
+        "unclear": 10224
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -28046,7 +28046,7 @@
     [
       2026,
       "general_pd",
-      9840
+      9850
     ],
     [
       2026,
