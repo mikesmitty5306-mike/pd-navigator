@@ -6,13 +6,13 @@
     "in_vitro": 5171,
     "other": 31973,
     "postmortem": 2003,
-    "review": 40906
+    "review": 40907
   },
   "funnel": {
     "Europe PMC": 146362,
     "In both (counted once)": 144382,
     "Parkinson's studies kept (after filtering)": 4167,
-    "PubMed": 164458,
+    "PubMed": 164459,
     "Studies found": 5114
   },
   "research": [
@@ -28046,7 +28046,7 @@
     [
       2026,
       "general_pd",
-      9850
+      9851
     ],
     [
       2026,
