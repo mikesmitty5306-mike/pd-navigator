@@ -11,9 +11,9 @@
   "funnel": {
     "Europe PMC": 146362,
     "In both (counted once)": 144382,
-    "Parkinson's studies kept (after filtering)": 4166,
+    "Parkinson's studies kept (after filtering)": 4167,
     "PubMed": 164448,
-    "Studies found": 5113
+    "Studies found": 5114
   },
   "research": [
     {
@@ -243,9 +243,9 @@
       "stage": "Encouraging human results",
       "stageReason": "the evidence score reached the 65-point threshold.",
       "success": 82.29,
-      "trialExplanation": "633 matching interventional trials, highest phase 4 (×20), 140 active (5 each, up to 4), 3 safety or futility stops (−12 each) → 64 on a 0–100 scale.",
+      "trialExplanation": "633 matching interventional trials, highest phase 4 (×20), 138 active (5 each, up to 4), 3 safety or futility stops (−12 each) → 64 on a 0–100 scale.",
       "trialRecord": {
-        "active": 140,
+        "active": 138,
         "phase": 4,
         "score": 64,
         "stopCount": 3,
