@@ -1,15 +1,15 @@
 {
   "evidence": {
-    "animal": 24147,
+    "animal": 24148,
     "clinical": 9446,
-    "human_observational": 52792,
+    "human_observational": 52793,
     "in_vitro": 5171,
-    "other": 31973,
+    "other": 31975,
     "postmortem": 2003,
-    "review": 40907
+    "review": 40909
   },
   "funnel": {
-    "Europe PMC": 146371,
+    "Europe PMC": 146377,
     "In both (counted once)": 144391,
     "Parkinson's studies kept (after filtering)": 4167,
     "PubMed": 164459,
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7092,
+      "articles": 7093,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4829
+        "unclear": 4830
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23214,
+      "articles": 23217,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16902
+        "unclear": 16904
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3206,7 +3206,7 @@
       "lab": {
         "reading only": 354,
         "safety": 44,
-        "unclear": 5862
+        "unclear": 5863
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -28046,12 +28046,12 @@
     [
       2026,
       "general_pd",
-      9851
+      9856
     ],
     [
       2026,
       "genetic_pd",
-      766
+      767
     ],
     [
       2026,
