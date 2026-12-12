@@ -1,23 +1,23 @@
 {
   "evidence": {
-    "animal": 24148,
-    "clinical": 9446,
-    "human_observational": 52793,
+    "animal": 24150,
+    "clinical": 9447,
+    "human_observational": 52796,
     "in_vitro": 5171,
-    "other": 31975,
+    "other": 31976,
     "postmortem": 2003,
-    "review": 40909
+    "review": 40910
   },
   "funnel": {
     "Europe PMC": 146377,
     "In both (counted once)": 144391,
     "Parkinson's studies kept (after filtering)": 4167,
-    "PubMed": 164459,
+    "PubMed": 164467,
     "Studies found": 5114
   },
   "research": [
     {
-      "articles": 35070,
+      "articles": 35072,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 772,
         "safety": 334,
-        "unclear": 29165
+        "unclear": 29167
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -699,12 +699,12 @@
       "trials": 8
     },
     {
-      "articles": 3734,
+      "articles": 3735,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 3,
         "safety": 1,
-        "unclear": 2674
+        "unclear": 2675
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are testing whether reducing the amount or activity of a protein called LRRK2 can help people with Parkinson’s.",
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7093,
+      "articles": 7095,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4830
+        "unclear": 4831
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -938,7 +938,7 @@
         "positive": 3,
         "reading only": 143,
         "safety": 12,
-        "unclear": 2090
+        "unclear": 2091
       },
       "labExplanation": "3 positive, 0 negative, 0 mixed lab results → 52 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -2286,13 +2286,13 @@
       "trials": 4
     },
     {
-      "articles": 2597,
+      "articles": 2598,
       "clinSupport": 34.0,
       "clinical": {
         "negative": 3,
         "reading only": 13,
         "safety": 6,
-        "unclear": 2018
+        "unclear": 2019
       },
       "clinicalExplanation": "0 positive, 3 negative, 0 mixed human results → 34 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies explore how microbes in the gut interact with the brain.",
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13819,
+      "articles": 13820,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8859
+        "unclear": 8860
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8699,
+      "articles": 8701,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5083
+        "unclear": 5084
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -2986,12 +2986,12 @@
         "positive": 1,
         "reading only": 509,
         "safety": 17,
-        "unclear": 3070
+        "unclear": 3071
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
-      "momentum": 1.88,
-      "momentumText": "88% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.89,
+      "momentumText": "89% more papers in the latest three calendar years compared with the three before.",
       "name": "Neuroinflammation & immune modulation",
       "papers": [
         {
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23217,
+      "articles": 23219,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16904
+        "unclear": 16906
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -28046,12 +28046,12 @@
     [
       2026,
       "general_pd",
-      9856
+      9863
     ],
     [
       2026,
       "genetic_pd",
-      767
+      768
     ],
     [
       2026,
