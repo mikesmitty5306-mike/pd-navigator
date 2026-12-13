@@ -2,17 +2,17 @@
   "evidence": {
     "animal": 24154,
     "clinical": 9450,
-    "human_observational": 52808,
+    "human_observational": 52809,
     "in_vitro": 5172,
     "other": 31980,
-    "postmortem": 2003,
-    "review": 40928
+    "postmortem": 2004,
+    "review": 40929
   },
   "funnel": {
     "Europe PMC": 146417,
     "In both (counted once)": 144429,
     "Parkinson's studies kept (after filtering)": 4167,
-    "PubMed": 164507,
+    "PubMed": 164510,
     "Studies found": 5114
   },
   "research": [
@@ -2745,7 +2745,7 @@
       "trials": 3
     },
     {
-      "articles": 13825,
+      "articles": 13826,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
@@ -2762,12 +2762,12 @@
         "positive": 2,
         "reading only": 380,
         "safety": 36,
-        "unclear": 4530
+        "unclear": 4531
       },
       "labExplanation": "2 positive, 0 negative, 0 mixed lab results → 47 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
-      "momentum": 1.34,
-      "momentumText": "34% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.35,
+      "momentumText": "35% more papers in the latest three calendar years compared with the three before.",
       "name": "Mitochondria & PINK1–Parkin",
       "papers": [
         {
@@ -28046,7 +28046,7 @@
     [
       2026,
       "general_pd",
-      9902
+      9905
     ],
     [
       2026,
