@@ -2,14 +2,14 @@
   "evidence": {
     "animal": 24151,
     "clinical": 9449,
-    "human_observational": 52804,
+    "human_observational": 52805,
     "in_vitro": 5172,
     "other": 31980,
     "postmortem": 2003,
     "review": 40925
   },
   "funnel": {
-    "Europe PMC": 146400,
+    "Europe PMC": 146401,
     "In both (counted once)": 144413,
     "Parkinson's studies kept (after filtering)": 4167,
     "PubMed": 164497,
@@ -28056,7 +28056,7 @@
     [
       2026,
       "prodromal",
-      519
+      520
     ],
     [
       2027,
