@@ -1,29 +1,29 @@
 {
   "evidence": {
-    "animal": 24154,
-    "clinical": 9450,
-    "human_observational": 52810,
+    "animal": 24155,
+    "clinical": 9451,
+    "human_observational": 52811,
     "in_vitro": 5172,
-    "other": 31985,
+    "other": 31986,
     "postmortem": 2004,
-    "review": 40929
+    "review": 40930
   },
   "funnel": {
     "Europe PMC": 146431,
     "In both (counted once)": 144441,
     "Parkinson's studies kept (after filtering)": 4167,
-    "PubMed": 164514,
+    "PubMed": 164519,
     "Studies found": 5114
   },
   "research": [
     {
-      "articles": 35078,
+      "articles": 35079,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
         "negative": 3,
         "positive": 23,
-        "reading only": 772,
+        "reading only": 773,
         "safety": 334,
         "unclear": 29172
       },
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7098,
+      "articles": 7099,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4833
+        "unclear": 4834
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -942,8 +942,8 @@
       },
       "labExplanation": "3 positive, 0 negative, 0 mixed lab results → 52 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
-      "momentum": 1.26,
-      "momentumText": "26% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.27,
+      "momentumText": "27% more papers in the latest three calendar years compared with the three before.",
       "name": "GBA1 / lysosome / autophagy",
       "papers": [
         {
@@ -1377,12 +1377,12 @@
       "trials": 4
     },
     {
-      "articles": 11201,
+      "articles": 11202,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6619
+        "unclear": 6620
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13826,
+      "articles": 13827,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8863
+        "unclear": 8864
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2968,7 +2968,7 @@
       "trials": 0
     },
     {
-      "articles": 8707,
+      "articles": 8708,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
@@ -2986,7 +2986,7 @@
         "positive": 1,
         "reading only": 510,
         "safety": 17,
-        "unclear": 3071
+        "unclear": 3072
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -28046,7 +28046,7 @@
     [
       2026,
       "general_pd",
-      9910
+      9915
     ],
     [
       2026,
