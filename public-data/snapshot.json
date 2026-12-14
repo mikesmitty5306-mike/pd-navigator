@@ -4,7 +4,7 @@
     "clinical": 9450,
     "human_observational": 52810,
     "in_vitro": 5172,
-    "other": 31983,
+    "other": 31985,
     "postmortem": 2004,
     "review": 40929
   },
@@ -12,7 +12,7 @@
     "Europe PMC": 146431,
     "In both (counted once)": 144441,
     "Parkinson's studies kept (after filtering)": 4167,
-    "PubMed": 164512,
+    "PubMed": 164514,
     "Studies found": 5114
   },
   "research": [
@@ -2063,13 +2063,13 @@
       "trials": 8
     },
     {
-      "articles": 726,
+      "articles": 727,
       "clinSupport": 37.0,
       "clinical": {
         "negative": 2,
         "reading only": 7,
         "safety": 2,
-        "unclear": 497
+        "unclear": 498
       },
       "clinicalExplanation": "0 positive, 2 negative, 0 mixed human results → 37 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies test ways to change how calcium enters cells or how the body handles a substance called urate.",
@@ -2084,8 +2084,8 @@
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
-      "momentum": 1.32,
-      "momentumText": "32% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.33,
+      "momentumText": "33% more papers in the latest three calendar years compared with the three before.",
       "name": "Calcium channels & urate",
       "papers": [
         {
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23224,
+      "articles": 23225,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16910
+        "unclear": 16911
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -28046,7 +28046,7 @@
     [
       2026,
       "general_pd",
-      9908
+      9910
     ],
     [
       2026,
