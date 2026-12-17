@@ -1,31 +1,31 @@
 {
   "evidence": {
-    "animal": 24168,
-    "clinical": 9463,
-    "human_observational": 52887,
-    "in_vitro": 5174,
-    "other": 32010,
-    "postmortem": 2010,
-    "review": 40963
+    "animal": 24171,
+    "clinical": 9468,
+    "human_observational": 52898,
+    "in_vitro": 5176,
+    "other": 32014,
+    "postmortem": 2013,
+    "review": 40970
   },
   "funnel": {
-    "Europe PMC": 146555,
-    "In both (counted once)": 144550,
-    "Parkinson's studies kept (after filtering)": 4172,
-    "PubMed": 164670,
-    "Studies found": 5119
+    "Europe PMC": 146638,
+    "In both (counted once)": 144623,
+    "Parkinson's studies kept (after filtering)": 4175,
+    "PubMed": 164695,
+    "Studies found": 5123
   },
   "research": [
     {
-      "articles": 35095,
+      "articles": 35101,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
         "negative": 3,
         "positive": 23,
-        "reading only": 773,
+        "reading only": 774,
         "safety": 334,
-        "unclear": 29185
+        "unclear": 29190
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -41,8 +41,8 @@
       },
       "labExplanation": "14 positive, 0 negative, 0 mixed lab results → 93.75 (40 is neutral, full weight).",
       "limited": false,
-      "momentum": 1.18,
-      "momentumText": "18% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.19,
+      "momentumText": "19% more papers in the latest three calendar years compared with the three before.",
       "name": "Research on symptom relief",
       "papers": [
         {
@@ -243,9 +243,9 @@
       "stage": "Encouraging human results",
       "stageReason": "the evidence score reached the 65-point threshold.",
       "success": 82.29,
-      "trialExplanation": "633 matching interventional trials, highest phase 4 (×20), 138 active (5 each, up to 4), 3 safety or futility stops (−12 each) → 64 on a 0–100 scale.",
+      "trialExplanation": "634 matching interventional trials, highest phase 4 (×20), 139 active (5 each, up to 4), 3 safety or futility stops (−12 each) → 64 on a 0–100 scale.",
       "trialRecord": {
-        "active": 138,
+        "active": 139,
         "phase": 4,
         "score": 64,
         "stopCount": 3,
@@ -264,7 +264,7 @@
           }
         ]
       },
-      "trials": 633
+      "trials": 634
     },
     {
       "articles": 2051,
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7108,
+      "articles": 7110,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4843
+        "unclear": 4844
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -938,7 +938,7 @@
         "positive": 3,
         "reading only": 143,
         "safety": 12,
-        "unclear": 2092
+        "unclear": 2093
       },
       "labExplanation": "3 positive, 0 negative, 0 mixed lab results → 52 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -1165,12 +1165,12 @@
       "trials": 8
     },
     {
-      "articles": 5213,
+      "articles": 5215,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
         "safety": 6,
-        "unclear": 2908
+        "unclear": 2909
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying ways to stop a protein called alpha-synuclein from clumping together and spreading between cells.",
@@ -1181,7 +1181,7 @@
       "lab": {
         "reading only": 143,
         "safety": 17,
-        "unclear": 2138
+        "unclear": 2139
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -1377,12 +1377,12 @@
       "trials": 4
     },
     {
-      "articles": 11211,
+      "articles": 11215,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6628
+        "unclear": 6629
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
@@ -1392,9 +1392,9 @@
       "kind": "mechanism",
       "lab": {
         "positive": 1,
-        "reading only": 504,
+        "reading only": 505,
         "safety": 38,
-        "unclear": 4017
+        "unclear": 4019
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -1596,13 +1596,13 @@
       "trials": 5
     },
     {
-      "articles": 4416,
+      "articles": 4417,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 18,
         "safety": 22,
-        "unclear": 2376
+        "unclear": 2377
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are testing ways to deliver genes or growth signals to support brain cells.",
@@ -2063,13 +2063,13 @@
       "trials": 8
     },
     {
-      "articles": 728,
+      "articles": 729,
       "clinSupport": 37.0,
       "clinical": {
         "negative": 2,
         "reading only": 7,
         "safety": 2,
-        "unclear": 499
+        "unclear": 500
       },
       "clinicalExplanation": "0 positive, 2 negative, 0 mixed human results → 37 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies test ways to change how calcium enters cells or how the body handles a substance called urate.",
@@ -2084,8 +2084,8 @@
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
-      "momentum": 1.34,
-      "momentumText": "34% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.35,
+      "momentumText": "35% more papers in the latest three calendar years compared with the three before.",
       "name": "Calcium channels & urate",
       "papers": [
         {
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13839,
+      "articles": 13845,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8874
+        "unclear": 8878
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2762,7 +2762,7 @@
         "positive": 2,
         "reading only": 381,
         "safety": 36,
-        "unclear": 4532
+        "unclear": 4534
       },
       "labExplanation": "2 positive, 0 negative, 0 mixed lab results → 47 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8725,
+      "articles": 8727,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5101
+        "unclear": 5103
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23244,
+      "articles": 23247,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16926
+        "unclear": 16928
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3206,7 +3206,7 @@
       "lab": {
         "reading only": 355,
         "safety": 44,
-        "unclear": 5867
+        "unclear": 5868
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11947,
+      "articles": 11951,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 47,
         "safety": 21,
-        "unclear": 10314
+        "unclear": 10317
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -3427,7 +3427,7 @@
       "lab": {
         "reading only": 89,
         "safety": 7,
-        "unclear": 1467
+        "unclear": 1468
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": false,
@@ -28046,17 +28046,17 @@
     [
       2026,
       "general_pd",
-      10055
+      10086
     ],
     [
       2026,
       "genetic_pd",
-      775
+      776
     ],
     [
       2026,
       "prodromal",
-      536
+      537
     ],
     [
       2027,
@@ -28066,7 +28066,7 @@
     [
       2027,
       "general_pd",
-      115
+      116
     ],
     [
       2027,
