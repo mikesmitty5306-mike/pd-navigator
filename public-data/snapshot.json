@@ -2,22 +2,22 @@
   "evidence": {
     "animal": 24171,
     "clinical": 9468,
-    "human_observational": 52898,
-    "in_vitro": 5176,
-    "other": 32014,
+    "human_observational": 52899,
+    "in_vitro": 5177,
+    "other": 32016,
     "postmortem": 2013,
-    "review": 40970
+    "review": 40975
   },
   "funnel": {
     "Europe PMC": 146638,
     "In both (counted once)": 144623,
     "Parkinson's studies kept (after filtering)": 4175,
-    "PubMed": 164695,
+    "PubMed": 164704,
     "Studies found": 5123
   },
   "research": [
     {
-      "articles": 35101,
+      "articles": 35102,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29190
+        "unclear": 29191
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -699,12 +699,12 @@
       "trials": 8
     },
     {
-      "articles": 3738,
+      "articles": 3740,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 3,
         "safety": 1,
-        "unclear": 2678
+        "unclear": 2679
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are testing whether reducing the amount or activity of a protein called LRRK2 can help people with Parkinson’s.",
@@ -716,7 +716,7 @@
         "positive": 4,
         "reading only": 46,
         "safety": 13,
-        "unclear": 993
+        "unclear": 994
       },
       "labExplanation": "4 positive, 0 negative, 0 mixed lab results → 57.33 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7110,
+      "articles": 7112,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4844
+        "unclear": 4846
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -1165,12 +1165,12 @@
       "trials": 8
     },
     {
-      "articles": 5215,
+      "articles": 5217,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
         "safety": 6,
-        "unclear": 2909
+        "unclear": 2910
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying ways to stop a protein called alpha-synuclein from clumping together and spreading between cells.",
@@ -1181,7 +1181,7 @@
       "lab": {
         "reading only": 143,
         "safety": 17,
-        "unclear": 2139
+        "unclear": 2140
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -1377,12 +1377,12 @@
       "trials": 4
     },
     {
-      "articles": 11215,
+      "articles": 11217,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6629
+        "unclear": 6631
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
@@ -1596,13 +1596,13 @@
       "trials": 5
     },
     {
-      "articles": 4417,
+      "articles": 4418,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 18,
         "safety": 22,
-        "unclear": 2377
+        "unclear": 2378
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are testing ways to deliver genes or growth signals to support brain cells.",
@@ -1618,8 +1618,8 @@
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
-      "momentum": 1.28,
-      "momentumText": "28% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.29,
+      "momentumText": "29% more papers in the latest three calendar years compared with the three before.",
       "name": "Neurotrophic & gene therapy",
       "papers": [
         {
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13845,
+      "articles": 13847,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8878
+        "unclear": 8880
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8727,
+      "articles": 8730,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5103
+        "unclear": 5105
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -2986,7 +2986,7 @@
         "positive": 1,
         "reading only": 511,
         "safety": 17,
-        "unclear": 3076
+        "unclear": 3077
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23247,
+      "articles": 23250,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16928
+        "unclear": 16930
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3206,7 +3206,7 @@
       "lab": {
         "reading only": 355,
         "safety": 44,
-        "unclear": 5868
+        "unclear": 5869
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11951,
+      "articles": 11953,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 47,
         "safety": 21,
-        "unclear": 10317
+        "unclear": 10319
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -28046,17 +28046,17 @@
     [
       2026,
       "general_pd",
-      10086
+      10092
     ],
     [
       2026,
       "genetic_pd",
-      776
+      778
     ],
     [
       2026,
       "prodromal",
-      537
+      538
     ],
     [
       2027,
