@@ -2,22 +2,22 @@
   "evidence": {
     "animal": 24175,
     "clinical": 9472,
-    "human_observational": 52915,
+    "human_observational": 52922,
     "in_vitro": 5177,
-    "other": 32020,
+    "other": 32023,
     "postmortem": 2013,
-    "review": 40983
+    "review": 40988
   },
   "funnel": {
-    "Europe PMC": 146653,
-    "In both (counted once)": 144632,
+    "Europe PMC": 146692,
+    "In both (counted once)": 144669,
     "Parkinson's studies kept (after filtering)": 4175,
-    "PubMed": 164734,
+    "PubMed": 164747,
     "Studies found": 5123
   },
   "research": [
     {
-      "articles": 35105,
+      "articles": 35106,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29194
+        "unclear": 29195
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7112,
+      "articles": 7114,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4846
+        "unclear": 4848
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13849,
+      "articles": 13850,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8880
+        "unclear": 8881
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2766,8 +2766,8 @@
       },
       "labExplanation": "2 positive, 0 negative, 0 mixed lab results → 47 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
-      "momentum": 1.35,
-      "momentumText": "35% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.36,
+      "momentumText": "36% more papers in the latest three calendar years compared with the three before.",
       "name": "Mitochondria & PINK1–Parkin",
       "papers": [
         {
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8732,
+      "articles": 8733,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5106
+        "unclear": 5107
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23253,
+      "articles": 23255,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16933
+        "unclear": 16934
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3204,7 +3204,7 @@
       "id": "genetics",
       "kind": "mechanism",
       "lab": {
-        "reading only": 355,
+        "reading only": 356,
         "safety": 44,
         "unclear": 5869
       },
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11956,
+      "articles": 11931,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
-        "reading only": 47,
+        "reading only": 45,
         "safety": 21,
-        "unclear": 10322
+        "unclear": 10304
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -3427,12 +3427,12 @@
       "lab": {
         "reading only": 89,
         "safety": 7,
-        "unclear": 1468
+        "unclear": 1463
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": false,
-      "momentum": 1.81,
-      "momentumText": "81% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.79,
+      "momentumText": "79% more papers in the latest three calendar years compared with the three before.",
       "name": "Biomarkers & early diagnosis",
       "papers": [
         {
@@ -3485,40 +3485,40 @@
           "kind": "clinical",
           "outcome": "negative",
           "preprint": false,
-          "quote": "DTI-ALPS did not differ between PD-NC and controls, whilst cognitively impaired groups (PDD, DLB) had reduced DTI-ALPS relative to PD-NC and to controls(pFDR < .05).",
-          "tags": [
-            "Biomarkers"
-          ],
-          "title": "Abstract Supplement: Biomarkers.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43183395/",
-          "year": 2026
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "clinical",
-          "outcome": "negative",
-          "preprint": false,
-          "quote": "RESULTS: There were no significant differences in age, sex, time since diagnosis and BMI across the groups.",
-          "tags": [
-            "Biomarkers"
-          ],
-          "title": "Abstract Supplement: Biomarkers.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/43183704/",
-          "year": 2026
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "clinical",
-          "outcome": "negative",
-          "preprint": false,
           "quote": "The primary outcome was a change in Hamilton Depression Rating Scale (HDRS) score at 6 months, with response defined as ≥50% reduction in HDRS-17 scores.ResultsWhile all groups showed improvement at 3 and 6 months, no significant differences were found among them.",
           "tags": [
             "biomarkers"
           ],
           "title": "Deep Brain Stimulation to the Subgenual Cingulate Gyrus for Treatment-Resistant Depression: A Randomized Controlled Trial and 2-Year Long-Term Follow-Up: Stimulation cérébrale profonde du gyrus cingulaire subgénual pour traiter la dépression résistante au traitement : Essai contrôlé à répartition aléatoire et suivi à long terme sur deux ans.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/41171999/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "safety",
+          "kind": "clinical",
+          "outcome": "safety",
+          "preprint": false,
+          "quote": "Discussion and Conclusions: Repeated WBC sessions were safe and well-tolerated and were associated with biochemical and psychological improvements.",
+          "tags": [
+            "Biomarkers"
+          ],
+          "title": "Effects of Whole-Body Cryostimulation on Stress Biomarkers and Psychological Well-Being in Parkinson's Disease: A Pilot Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41753288/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "clinical",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "RESULTS: Walking significantly improved constipation and PD severity.",
+          "tags": [
+            "biomarker"
+          ],
+          "title": "Effects of daily walking exercise on constipation in patients with Parkinson's disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41853800/",
           "year": 2026
         },
         {
@@ -28046,7 +28046,7 @@
     [
       2026,
       "general_pd",
-      10119
+      10133
     ],
     [
       2026,
@@ -28066,7 +28066,7 @@
     [
       2027,
       "general_pd",
-      116
+      117
     ],
     [
       2027,
