@@ -4,7 +4,7 @@
     "clinical": 9479,
     "human_observational": 52942,
     "in_vitro": 5178,
-    "other": 32035,
+    "other": 32036,
     "postmortem": 2013,
     "review": 41007
   },
@@ -12,12 +12,12 @@
     "Europe PMC": 146736,
     "In both (counted once)": 144707,
     "Parkinson's studies kept (after filtering)": 4175,
-    "PubMed": 164812,
+    "PubMed": 164813,
     "Studies found": 5123
   },
   "research": [
     {
-      "articles": 35113,
+      "articles": 35114,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29202
+        "unclear": 29203
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -28046,7 +28046,7 @@
     [
       2026,
       "general_pd",
-      10191
+      10192
     ],
     [
       2026,
