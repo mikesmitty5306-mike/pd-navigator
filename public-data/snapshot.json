@@ -2,22 +2,22 @@
   "evidence": {
     "animal": 24189,
     "clinical": 9479,
-    "human_observational": 52945,
-    "in_vitro": 5179,
-    "other": 32041,
+    "human_observational": 52947,
+    "in_vitro": 5180,
+    "other": 32039,
     "postmortem": 2013,
-    "review": 41011
+    "review": 41013
   },
   "funnel": {
     "Europe PMC": 146768,
     "In both (counted once)": 144738,
-    "Parkinson's studies kept (after filtering)": 4175,
-    "PubMed": 164827,
-    "Studies found": 5123
+    "Parkinson's studies kept (after filtering)": 4181,
+    "PubMed": 164830,
+    "Studies found": 5129
   },
   "research": [
     {
-      "articles": 35117,
+      "articles": 35118,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29206
+        "unclear": 29207
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -1377,12 +1377,245 @@
       "trials": 4
     },
     {
+      "articles": 2606,
+      "clinSupport": 34.0,
+      "clinical": {
+        "negative": 3,
+        "reading only": 13,
+        "safety": 6,
+        "unclear": 2027
+      },
+      "clinicalExplanation": "0 positive, 3 negative, 0 mixed human results → 34 (40 is neutral, few results, so pulled toward neutral).",
+      "description": "These studies explore how microbes in the gut interact with the brain.",
+      "furthestPhase": "Phase 3",
+      "grade": "B",
+      "id": "gut",
+      "kind": "mechanism",
+      "lab": {
+        "reading only": 95,
+        "safety": 1,
+        "unclear": 461
+      },
+      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
+      "limited": false,
+      "momentum": 1.6,
+      "momentumText": "60% more papers in the latest three calendar years compared with the three before.",
+      "name": "Gut–brain axis & microbiome",
+      "papers": [
+        {
+          "countedOutcome": "negative",
+          "disposition": "negative",
+          "kind": "clinical",
+          "outcome": "negative",
+          "preprint": false,
+          "quote": "No significant differences were observed in the MDS-UPDRS III \"OFF\" state score at 12 months between groups (1.50 points, 95% confidence interval [CI] = -4.28 to 7.28, p = 1.00), however, some non-motor symptoms improved in different study timepoints.",
+          "tags": [
+            "Microbiota",
+            "microbiome",
+            "microbiota",
+            "gut-brain"
+          ],
+          "title": "Safety and Efficacy of Fecal Microbiota Transplantation in Alleviating Symptoms of Parkinson's Disease: A Randomized, Placebo-Controlled, Double-Blinded Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41674471/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": "negative",
+          "disposition": "negative",
+          "kind": "clinical",
+          "outcome": "negative",
+          "preprint": true,
+          "quote": "FMT administered as liquid enema was safe and well tolerated, associated with mild and self-resolving gastrointestinal symptoms. We found no significant improvement in non-motor symptoms of PD after 6-months of FMT, however showed improvement in quality of life and non-motor symptom scores at 2 months as well as a trend towards improvement in parts 1 and 2 of the MDS-UPDRS.",
+          "tags": [
+            "Microbiota",
+            "microbiota",
+            "microbiome"
+          ],
+          "title": "Faecal Microbiota Transplant in Parkinson's Disease: Pilot Study to Establish Safety & Tolerability",
+          "url": "https://doi.org/10.21203/rs.3.rs-6190300/v1",
+          "year": 2025
+        },
+        {
+          "countedOutcome": "negative",
+          "disposition": "negative",
+          "kind": "clinical",
+          "outcome": "negative",
+          "preprint": false,
+          "quote": "There were no significant differences in other clinical indexes, gastrointestinal function or fecal character scores between the two groups.",
+          "tags": [
+            "microbiota",
+            "microbiome",
+            "Microbiota"
+          ],
+          "title": "[A preliminary study on the effects of fecal microbiota transplantation on the intestinal microecology of patients with severe pneumonia during the convalescence period].",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37308187/",
+          "year": 2023
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "safety",
+          "kind": "clinical",
+          "outcome": "safety",
+          "preprint": false,
+          "quote": "These findings demonstrate that repeated dFMT is safe, well tolerated, and yields clinically meaningful motor and gastrointestinal improvements in drug-naïve PD, providing integrated mechanistic and clinical evidence that microbiota-targeted modulation represents a promising nonpharmacologic therapeutic strategy for neurodegenerative disease.",
+          "tags": [
+            "microbiota",
+            "gut-brain",
+            "Microbiome",
+            "Microbiota"
+          ],
+          "title": "Gut microbiota modulation via repeated donor fecal transplantation improves motor and gastrointestinal symptoms in drug-naïve Parkinson's disease: a randomized phase 2 trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41826284/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "clinical",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "Results : Microbiome analysis revealed significantly reduced evenness (α-diversity) and significant shifts in β-diversity over five years, as assessed by Permutational Multivariate Analysis of Variance (PERMANOVA).",
+          "tags": [
+            "Microbiome",
+            "gut-brain",
+            "microbiome",
+            "microbiomes"
+          ],
+          "title": "Five-Year Follow-Up of Photobiomodulation in Parkinson's Disease: A Case Series Exploring Clinical Stability and Microbiome Modulation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41517622/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "clinical",
+          "outcome": "negative",
+          "preprint": false,
+          "quote": "While the multi-strain probiotic did not reduce anxiety more than placebo, its potential cognitive effects warrant further investigation in larger trials.",
+          "tags": [
+            "microbiota"
+          ],
+          "title": "Probiotic supplementation for anxiety symptoms in people with Parkinson's disease: a randomized, double-blind, placebo-controlled trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42034654/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "lab",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "Fecal microbiota transplantation (FMT) increased serum AA levels and improved motor performance, providing functional support for a link between gut microbiota alterations and disrupted AA homeostasis.",
+          "tags": [
+            "microbiota",
+            "Microbiota",
+            "Microbiome"
+          ],
+          "title": "Reversal of gut dysbiosis-related arachidonic acid deficiency alleviates Parkinsonian motor deficits and neuroinflammation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42976978/",
+          "year": 2027
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "lab",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "coprocola), a gut bacterium producing short-chain fatty acids (SCFAs), was significantly reduced in PD patients.",
+          "tags": [
+            "microbiota",
+            "Microbiota",
+            "Microbiome"
+          ],
+          "title": "Bacteroides coprocola protects dopaminergic neurons in rotenone-induced Parkinson's disease mouse model by modulating gut microbiota dysbiosis and inhibiting the NLRP3 signaling pathway.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41761283/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "lab",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "Treatment of α-synuclein overexpressing (Thy1-ASO) mice, an animal model of PD, with this consortium improved motor and GI deficits.",
+          "tags": [
+            "microbiome"
+          ],
+          "title": "Faecalibacterium prausnitzii, depleted in the Parkinson's disease microbiome, improves motor deficits in α-synuclein overexpressing mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41786774/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "lab",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "Combined DBS and BCI markedly improved motor deficits, suppressed aberrant β oscillations, restored gut barrier integrity and microbial homeostasis, and reduced pathological α-synuclein (αSyn) aggregation.",
+          "tags": [
+            "Microbiome"
+          ],
+          "title": "Multi-omics analysis of deep brain stimulation associated with brain-gut axis modulation and symptom amelioration in a Parkinson's disease mouse model.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42092952/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "lab",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "Results: Yam supplementation improved motor function, preserved nigrostriatal dopaminergic neurons, and restored striatal dopamine levels in PD mice.",
+          "tags": [
+            "Microbiota",
+            "microbiota",
+            "gut-brain",
+            "gut–brain",
+            "Microbiome"
+          ],
+          "title": "Dietary Yam (<i>Dioscorea opposita</i> Thunb.) Ameliorates Parkinson's Disease in Mice via Gut Microbiota-Driven Mitochondrial Improvement and Neuroinflammation Inhibition.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42075021/",
+          "year": 2026
+        },
+        {
+          "countedOutcome": null,
+          "disposition": "reading only",
+          "kind": "lab",
+          "outcome": "positive",
+          "preprint": false,
+          "quote": "FMT from AS-IV-treated to ROT mice improved motor function, suppressed TH⁺ neuron loss, and inhibited microglial/NLRP3 activation.",
+          "tags": [
+            "microbiota",
+            "gut-brain",
+            "Microbiome",
+            "Microbiota"
+          ],
+          "title": "AS-IV attenuates nigral NLRP3 inflammasome in a Parkinson's disease mouse model via gut microbiota.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42251131/",
+          "year": 2026
+        }
+      ],
+      "preSupport": 40.0,
+      "stage": "Being tested in people",
+      "stageReason": "1 active phase 2–3 trial.",
+      "success": 45.75,
+      "trialExplanation": "7 matching interventional trials, highest phase 3 (×20), 3 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 75 on a 0–100 scale.",
+      "trialRecord": {
+        "active": 3,
+        "phase": 3,
+        "score": 75,
+        "stopCount": 0,
+        "stopped": []
+      },
+      "trials": 7
+    },
+    {
       "articles": 11225,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6638
+        "unclear": 6637
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
@@ -1394,7 +1627,7 @@
         "positive": 1,
         "reading only": 505,
         "safety": 38,
-        "unclear": 4020
+        "unclear": 4021
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -2286,239 +2519,6 @@
       "trials": 4
     },
     {
-      "articles": 2606,
-      "clinSupport": 34.0,
-      "clinical": {
-        "negative": 3,
-        "reading only": 13,
-        "safety": 6,
-        "unclear": 2027
-      },
-      "clinicalExplanation": "0 positive, 3 negative, 0 mixed human results → 34 (40 is neutral, few results, so pulled toward neutral).",
-      "description": "These studies explore how microbes in the gut interact with the brain.",
-      "furthestPhase": "Phase 3",
-      "grade": "C",
-      "id": "gut",
-      "kind": "mechanism",
-      "lab": {
-        "reading only": 95,
-        "safety": 1,
-        "unclear": 461
-      },
-      "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
-      "limited": false,
-      "momentum": 1.6,
-      "momentumText": "60% more papers in the latest three calendar years compared with the three before.",
-      "name": "Gut–brain axis & microbiome",
-      "papers": [
-        {
-          "countedOutcome": "negative",
-          "disposition": "negative",
-          "kind": "clinical",
-          "outcome": "negative",
-          "preprint": false,
-          "quote": "No significant differences were observed in the MDS-UPDRS III \"OFF\" state score at 12 months between groups (1.50 points, 95% confidence interval [CI] = -4.28 to 7.28, p = 1.00), however, some non-motor symptoms improved in different study timepoints.",
-          "tags": [
-            "Microbiota",
-            "microbiome",
-            "microbiota",
-            "gut-brain"
-          ],
-          "title": "Safety and Efficacy of Fecal Microbiota Transplantation in Alleviating Symptoms of Parkinson's Disease: A Randomized, Placebo-Controlled, Double-Blinded Study.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41674471/",
-          "year": 2026
-        },
-        {
-          "countedOutcome": "negative",
-          "disposition": "negative",
-          "kind": "clinical",
-          "outcome": "negative",
-          "preprint": true,
-          "quote": "FMT administered as liquid enema was safe and well tolerated, associated with mild and self-resolving gastrointestinal symptoms. We found no significant improvement in non-motor symptoms of PD after 6-months of FMT, however showed improvement in quality of life and non-motor symptom scores at 2 months as well as a trend towards improvement in parts 1 and 2 of the MDS-UPDRS.",
-          "tags": [
-            "Microbiota",
-            "microbiota",
-            "microbiome"
-          ],
-          "title": "Faecal Microbiota Transplant in Parkinson's Disease: Pilot Study to Establish Safety & Tolerability",
-          "url": "https://doi.org/10.21203/rs.3.rs-6190300/v1",
-          "year": 2025
-        },
-        {
-          "countedOutcome": "negative",
-          "disposition": "negative",
-          "kind": "clinical",
-          "outcome": "negative",
-          "preprint": false,
-          "quote": "There were no significant differences in other clinical indexes, gastrointestinal function or fecal character scores between the two groups.",
-          "tags": [
-            "microbiota",
-            "microbiome",
-            "Microbiota"
-          ],
-          "title": "[A preliminary study on the effects of fecal microbiota transplantation on the intestinal microecology of patients with severe pneumonia during the convalescence period].",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/37308187/",
-          "year": 2023
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "safety",
-          "kind": "clinical",
-          "outcome": "safety",
-          "preprint": false,
-          "quote": "These findings demonstrate that repeated dFMT is safe, well tolerated, and yields clinically meaningful motor and gastrointestinal improvements in drug-naïve PD, providing integrated mechanistic and clinical evidence that microbiota-targeted modulation represents a promising nonpharmacologic therapeutic strategy for neurodegenerative disease.",
-          "tags": [
-            "microbiota",
-            "gut-brain",
-            "Microbiome",
-            "Microbiota"
-          ],
-          "title": "Gut microbiota modulation via repeated donor fecal transplantation improves motor and gastrointestinal symptoms in drug-naïve Parkinson's disease: a randomized phase 2 trial.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41826284/",
-          "year": 2026
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "clinical",
-          "outcome": "positive",
-          "preprint": false,
-          "quote": "Results : Microbiome analysis revealed significantly reduced evenness (α-diversity) and significant shifts in β-diversity over five years, as assessed by Permutational Multivariate Analysis of Variance (PERMANOVA).",
-          "tags": [
-            "Microbiome",
-            "gut-brain",
-            "microbiome",
-            "microbiomes"
-          ],
-          "title": "Five-Year Follow-Up of Photobiomodulation in Parkinson's Disease: A Case Series Exploring Clinical Stability and Microbiome Modulation.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41517622/",
-          "year": 2026
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "clinical",
-          "outcome": "negative",
-          "preprint": false,
-          "quote": "While the multi-strain probiotic did not reduce anxiety more than placebo, its potential cognitive effects warrant further investigation in larger trials.",
-          "tags": [
-            "microbiota"
-          ],
-          "title": "Probiotic supplementation for anxiety symptoms in people with Parkinson's disease: a randomized, double-blind, placebo-controlled trial.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42034654/",
-          "year": 2026
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "lab",
-          "outcome": "positive",
-          "preprint": false,
-          "quote": "Fecal microbiota transplantation (FMT) increased serum AA levels and improved motor performance, providing functional support for a link between gut microbiota alterations and disrupted AA homeostasis.",
-          "tags": [
-            "microbiota",
-            "Microbiota",
-            "Microbiome"
-          ],
-          "title": "Reversal of gut dysbiosis-related arachidonic acid deficiency alleviates Parkinsonian motor deficits and neuroinflammation.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42976978/",
-          "year": 2027
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "lab",
-          "outcome": "positive",
-          "preprint": false,
-          "quote": "coprocola), a gut bacterium producing short-chain fatty acids (SCFAs), was significantly reduced in PD patients.",
-          "tags": [
-            "microbiota",
-            "Microbiota",
-            "Microbiome"
-          ],
-          "title": "Bacteroides coprocola protects dopaminergic neurons in rotenone-induced Parkinson's disease mouse model by modulating gut microbiota dysbiosis and inhibiting the NLRP3 signaling pathway.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41761283/",
-          "year": 2026
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "lab",
-          "outcome": "positive",
-          "preprint": false,
-          "quote": "Treatment of α-synuclein overexpressing (Thy1-ASO) mice, an animal model of PD, with this consortium improved motor and GI deficits.",
-          "tags": [
-            "microbiome"
-          ],
-          "title": "Faecalibacterium prausnitzii, depleted in the Parkinson's disease microbiome, improves motor deficits in α-synuclein overexpressing mice.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41786774/",
-          "year": 2026
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "lab",
-          "outcome": "positive",
-          "preprint": false,
-          "quote": "Combined DBS and BCI markedly improved motor deficits, suppressed aberrant β oscillations, restored gut barrier integrity and microbial homeostasis, and reduced pathological α-synuclein (αSyn) aggregation.",
-          "tags": [
-            "Microbiome"
-          ],
-          "title": "Multi-omics analysis of deep brain stimulation associated with brain-gut axis modulation and symptom amelioration in a Parkinson's disease mouse model.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42092952/",
-          "year": 2026
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "lab",
-          "outcome": "positive",
-          "preprint": false,
-          "quote": "Results: Yam supplementation improved motor function, preserved nigrostriatal dopaminergic neurons, and restored striatal dopamine levels in PD mice.",
-          "tags": [
-            "Microbiota",
-            "microbiota",
-            "gut-brain",
-            "gut–brain",
-            "Microbiome"
-          ],
-          "title": "Dietary Yam (<i>Dioscorea opposita</i> Thunb.) Ameliorates Parkinson's Disease in Mice via Gut Microbiota-Driven Mitochondrial Improvement and Neuroinflammation Inhibition.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42075021/",
-          "year": 2026
-        },
-        {
-          "countedOutcome": null,
-          "disposition": "reading only",
-          "kind": "lab",
-          "outcome": "positive",
-          "preprint": false,
-          "quote": "FMT from AS-IV-treated to ROT mice improved motor function, suppressed TH⁺ neuron loss, and inhibited microglial/NLRP3 activation.",
-          "tags": [
-            "microbiota",
-            "gut-brain",
-            "Microbiome",
-            "Microbiota"
-          ],
-          "title": "AS-IV attenuates nigral NLRP3 inflammasome in a Parkinson's disease mouse model via gut microbiota.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42251131/",
-          "year": 2026
-        }
-      ],
-      "preSupport": 40.0,
-      "stage": "Early human testing",
-      "stageReason": "1 active phase 1 trial.",
-      "success": 44.5,
-      "trialExplanation": "6 matching interventional trials, highest phase 3 (×20), 2 active (5 each, up to 4), 0 safety or futility stops (−12 each) → 70 on a 0–100 scale.",
-      "trialRecord": {
-        "active": 2,
-        "phase": 3,
-        "score": 70,
-        "stopCount": 0,
-        "stopped": []
-      },
-      "trials": 6
-    },
-    {
       "articles": 135,
       "clinSupport": 39.33,
       "clinical": {
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8745,
+      "articles": 8747,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5113
+        "unclear": 5114
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -2984,7 +2984,7 @@
       "kind": "mechanism",
       "lab": {
         "positive": 1,
-        "reading only": 511,
+        "reading only": 512,
         "safety": 17,
         "unclear": 3084
       },
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23269,
+      "articles": 23270,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16940
+        "unclear": 16941
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11943,
+      "articles": 11944,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10315
+        "unclear": 10316
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -3792,6 +3792,17 @@
       "title": "Celecoxib in Parkinson Disease as Adjuvant Therapy"
     },
     {
+      "id": "NCT08005452",
+      "parts": {
+        "design": 14.0,
+        "mechanism": 28.8,
+        "phase": 16.67,
+        "target": 7.5
+      },
+      "score": 66.97,
+      "title": "A Study of CP-012B for Early Morning OFF Episodes in Participants With Parkinson's Disease"
+    },
+    {
       "id": "NCT06765668",
       "parts": {
         "design": 5.0,
@@ -3889,17 +3900,6 @@
       },
       "score": 56.63,
       "title": "SAD Study in Patients With Parkinson's Disease and Motor Fluctuations"
-    },
-    {
-      "id": "NCT07662837",
-      "parts": {
-        "design": 12.5,
-        "mechanism": 28.8,
-        "phase": 0.0,
-        "target": 15
-      },
-      "score": 56.3,
-      "title": "Effects of Tai Chi Therapy Versus Qi-Gong in Stage-I Parkinson's Patients."
     },
     {
       "id": "NCT07299279",
@@ -4089,6 +4089,17 @@
       "title": "A Phase I Study in Healthy Volunteers and Parkinson's Disease (PD) Patients."
     },
     {
+      "id": "NCT07213856",
+      "parts": {
+        "design": 12.7,
+        "mechanism": 16.01,
+        "phase": 0.0,
+        "target": 3.75
+      },
+      "score": 32.46,
+      "title": "Nutritional Intervention for Constipation Symptoms in Patients With Parkinson's Disease"
+    },
+    {
       "id": "NCT07005180",
       "parts": {
         "design": 11.8,
@@ -4098,17 +4109,6 @@
       },
       "score": 32.22,
       "title": "Low-dose Carbon Monoxide (HBI-002) Trial to Evaluate Safety, Tolerability, PK, and Biomarkers in Parkinson's Disease"
-    },
-    {
-      "id": "NCT07213856",
-      "parts": {
-        "design": 12.7,
-        "mechanism": 15.57,
-        "phase": 0.0,
-        "target": 3.75
-      },
-      "score": 32.02,
-      "title": "Nutritional Intervention for Constipation Symptoms in Patients With Parkinson's Disease"
     },
     {
       "id": "NCT06978920",
@@ -4125,11 +4125,11 @@
       "id": "NCT06207136",
       "parts": {
         "design": 12.0,
-        "mechanism": 15.57,
+        "mechanism": 16.01,
         "phase": 0.0,
         "target": 3.75
       },
-      "score": 31.32,
+      "score": 31.76,
       "title": "Microbiome and Diet in Parkinson's Disease"
     },
     {
@@ -22736,7 +22736,7 @@
           "role": "CONTACT"
         }
       ],
-      "criteria": "Inclusion Criteria:\n\n* Clinical diagnosis of Parkinson's Disease (PD) determined by a board-certified neurologist with specialty training in movement disorders\n* An Incontinence Questionnaire-Overactive Bladder module (ICIQ-OAB) Symptom Score of 7 or higher, which indicates clinically significant symptoms of overactive bladder (OAB), defined as presence of urinary urgency with or without urgency incontinence usually with increased daytime frequency and nocturia in the absence of infection or other obvious pathology\n\nExclusion Criteria:\n\n* Significant cognitive impairment, as indicated by a Montreal Cognitive Assessment (MoCA) score of \\< 18 or a telephone-MoCA score \\< 13, which is the recommended diagnostic cut point for dementia in Parkinson's Disease (PD).\n* Previous intensive pelvic floor muscle exercise training\n* Clinically significant depression as measured by a Geriatric Depression Scale-Short Form score of 10 or higher which could affect motivation to fully engage in the intervention\n* Use of an indwelling urinary catheter\n* Post-void residual urine measurement by bladder ultrasound of \\> 150 milliliters (mL)\n* Severe uterine prolapse past the vaginal introitus\n* Poorly controlled diabetes defined by a hemoglobin A1c (HgbA1c) of \\>9.0% within the last 3 months. Participants with poorly controlled diabetes will be offered enrollment if the overactive bladder (OAB) symptoms persist after improvement in diabetes control\n* Chronic renal failure and on hemodialysis\n* Genitourinary cancer with ongoing surgical or external beam radiation treatment\n* Previous artificial urinary sphincter, sling procedure or implanted sacral neuromodulation device\n* History of bladder-injection of botulinum toxin in the last 12 months\n* Any unstable health condition expected to result in hospitalization or death within in the next 3 months as determined by principal investigator.\n* Hypersensitivity to drug class\n* Contraindication to the study drug (mirabegron) including history of acute urinary retention requiring catheterization\n* Current use of a bladder relaxant - permitted to enroll after one-week washout\n* Hematuria on microscopic examination in the absence of infection. A urologic consultation will be recommended, and enrollment will depend on clearance by a urologist and agreement by the site PI that entry into the treatment protocol is not contraindicated\n* If on diuretic, dose should be stable for at least 4 weeks\n* If taking an alpha-blocker, dose should be stable for at least 4 weeks\n* If taking dutasteride or finasteride, dose should be stable for at least 6 months",
+      "criteria": "Inclusion Criteria:\n\n* Clinical diagnosis of Parkinson's Disease (PD) determined by a board-certified neurologist with specialty training in movement disorders\n* An Incontinence Questionnaire-Overactive Bladder module (ICIQ-OAB)Symptom Score of 7 or higher, which indicates clinically significant symptoms of overactive bladder (OAB), defined as presence of urinary urgency with or without urgency incontinence usually with increased daytime frequency and nocturia in the absence of infection or other obvious pathology\n\nExclusion Criteria:\n\n* Significant cognitive impairment, as indicated by a Montreal Cognitive Assessment (MoCA) score of \\< 18 or a telephone-MoCA score \\< 13, which is the recommended diagnostic cut point for dementia in Parkinson's Disease (PD).\n* Previous intensive pelvic floor muscle exercise training\n* Clinically significant depression as measured by a Geriatric Depression Scale-Short Form score of 10 or higher which could affect motivation to fully engage in the intervention\n* Use of an indwelling urinary catheter\n* Post-void residual urine measurement by bladder ultrasound of \\> 150 milliliters (mL)\n* Severe uterine prolapse past the vaginal introitus\n* Poorly controlled diabetes defined by a hemoglobin A1c (HgbA1c) of \\>9.0% within the last 3 months. Participants with poorly controlled diabetes will be offered enrollment if the overactive bladder (OAB) symptoms persist after improvement in diabetes control\n* Chronic renal failure and on hemodialysis\n* Genitourinary cancer with ongoing surgical or external beam radiation treatment\n* Previous artificial urinary sphincter, sling procedure or implanted sacral neuromodulation device\n* History of bladder-injection of botulinum toxin in the last 12 months\n* Any unstable health condition expected to result in hospitalization or death within in the next 3 months as determined by principal investigator\n* Hypersensitivity to drug class\n* Contraindication to the study drug (mirabegron) including history of acute urinary retention requiring catheterization\n* Current use of a bladder relaxant - permitted to enroll after one-week washout\n* Hematuria on microscopic examination in the absence of infection. A urologic consultation will be recommended, and enrollment will depend on clearance by a urologist and agreement by the site PI that entry into the treatment protocol is not contraindicated\n* If on diuretic, dose should be stable for at least 4 weeks\n* If taking an alpha-blocker, dose should be stable for at least 4 weeks\n* If taking dutasteride or finasteride, dose should be stable for at least 6 months",
       "id": "NCT07187466",
       "phase": "Phase 4",
       "results": false,
@@ -22780,7 +22780,7 @@
           "lat": 39.95238,
           "lon": -75.16362,
           "state": "Pennsylvania",
-          "status": "NOT_YET_RECRUITING",
+          "status": "RECRUITING",
           "zip": "19104-4551"
         },
         {
@@ -22797,7 +22797,7 @@
           "lat": 40.76078,
           "lon": -111.89105,
           "state": "Utah",
-          "status": "NOT_YET_RECRUITING",
+          "status": "RECRUITING",
           "zip": "84148-0001"
         }
       ],
@@ -22813,7 +22813,7 @@
         ]
       },
       "title": "Behavioral and/or Mirabegron to Treat Urinary Symptoms in Parkinson Disease",
-      "updated": "2026-11-17"
+      "updated": "2026-12-21"
     },
     {
       "age": [
@@ -26033,83 +26033,6 @@
     {
       "age": [
         50.0,
-        65.0
-      ],
-      "ageText": [
-        "50 Years",
-        "65 Years"
-      ],
-      "contacts": [
-        {
-          "email": "maryamfayyazawan@gmail.com",
-          "name": "Maryam Fayyaz",
-          "phone": "03374677916",
-          "role": "CONTACT"
-        },
-        {
-          "name": "Salwa Atta",
-          "phone": "03084579229",
-          "role": "CONTACT"
-        }
-      ],
-      "criteria": "Inclusion Criteria:\n\n* Diagnosis of PD based on the Hoehn \\& Yahr staging system (Stages I).\n* Male or female patients aged between 50-65 years.\n* Currently receiving stable anti-Parkinsonian medication, with no changes in the treatment regimen for at least 3 months.\n* Basic self-care ability with no severe cognitive impairment (Mini-Mental State Examination \\[MMSE\\] score ≥24).\n\nExclusion Criteria:\n\n* Depression, as assessed based on a score of \\>16 for the Beck Depression Inventory-II (BDI-II).\n* Recent deep brain stimulation (DBS) treatment.\n* Use of medication that interferes with cognition, alertness, or attention.\n* Current participation in an exercise training program.",
-      "id": "NCT07662837",
-      "phase": "N/A",
-      "results": false,
-      "sex": "ALL",
-      "sites": [
-        {
-          "city": "Lahore",
-          "contacts": [
-            {
-              "name": "Dr. Mir Shakeel Ahmad",
-              "role": "CONTACT"
-            }
-          ],
-          "country": "Pakistan",
-          "facility": "Ghurki Trust and Teaching Hospital",
-          "lat": 31.558,
-          "lon": 74.35071,
-          "state": "Punjab Province",
-          "status": "RECRUITING",
-          "zip": ""
-        },
-        {
-          "city": "Lahore",
-          "contacts": [
-            {
-              "email": "salwa.atta@ubas.edu.pk",
-              "name": "Salwa Atta",
-              "phone": "03084579229",
-              "role": "CONTACT"
-            }
-          ],
-          "country": "Pakistan",
-          "facility": "The Meer's Physiotherapy and Rehabilitation",
-          "lat": 31.558,
-          "lon": 74.35071,
-          "state": "",
-          "status": "RECRUITING",
-          "zip": ""
-        }
-      ],
-      "sponsor": "Lahore University of Biological and Applied Sciences",
-      "status": "RECRUITING",
-      "stopped": "",
-      "study": "INTERVENTIONAL",
-      "summary": "This study has important clinical, academic, and practical relevance in neuromuscular rehabilitation. Clinically, it aims to identify effective and tolerable rehabilitation strategies for individuals with Parkinson's disease by comparing Tai Chi Therapy with Qi-Gong there by supporting evidence-based physiotherapy practice and improving patient adherence. Academically, it contributes to the limited literature on comparative effectiveness of these interventions and incorporates patient-centered outcomes such as exercise perception, which are often underreported. From a practical and societal perspective, identifying a more acceptable and effective approach may enhance long-term participation in rehabilitation, potentially slow disease progression, and reduce the overall healthcare burden associated with Parkinson's disease.",
-      "tags": {
-        "symptomatic": [
-          "physiotherapy",
-          "exercise"
-        ]
-      },
-      "title": "Effects of Tai Chi Therapy Versus Qi-Gong in Stage-I Parkinson's Patients.",
-      "updated": "2026-08-26"
-    },
-    {
-      "age": [
-        50.0,
         80.0
       ],
       "ageText": [
@@ -26752,7 +26675,7 @@
       ],
       "criteria": "Inclusion Criteria:\n\n* Must be aged 40 to 85 years inclusive\n* Diagnosis of idiopathic PD\n* Has received stable doses of monotherapy treatment with levodopa for at least 2 months prior to baseline\n* Movement Disorder Society - Unified Parkinson's Disease Rating Scale (MDS-UPDRS) Part IV score of 0 at screening and prior to randomization at baseline\n* Hoehn and Yahr (H\\&Y) Stage ≤ 3 (assessed in off medication state) at screening and prior to randomization at baseline\n* Able to swallow whole capsules\n\nExclusion Criteria:\n\n* Medical history indicating a parkinsonian syndrome other than idiopathic PD\n* Diagnosis of PD dementia\n* Diagnosis of a significant neurologic disease other than PD\n* Within the last year, unstable or clinically significant cardiovascular disease\n* Chronic uncontrolled hypertension\n* History or presence of brain magnetic resonance imaging (MRI) scan showing evidence of structural abnormalities, other than related to PD\n\nNote: Other protocol-defined inclusion/exclusion criteria also apply",
       "id": "NCT07781644",
-      "phase": "Phase 2",
+      "phase": "Phase 1 / Phase 2",
       "results": false,
       "sex": "ALL",
       "sites": [
@@ -26768,6 +26691,17 @@
           "zip": "33486"
         },
         {
+          "city": "Fuzhou",
+          "contacts": [],
+          "country": "China",
+          "facility": "Fujian Medical University Union Hospital",
+          "lat": 26.06139,
+          "lon": 119.30611,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": "350001"
+        },
+        {
           "city": "Shanghai",
           "contacts": [],
           "country": "China",
@@ -26777,6 +26711,28 @@
           "state": "",
           "status": "RECRUITING",
           "zip": "200040"
+        },
+        {
+          "city": "Suzhou",
+          "contacts": [],
+          "country": "China",
+          "facility": "The Second Affiliated Hospital of Soochow University",
+          "lat": 31.30408,
+          "lon": 120.59538,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": "215004"
+        },
+        {
+          "city": "Erlangen",
+          "contacts": [],
+          "country": "Germany",
+          "facility": "Universitätsklinikum Erlangen, Abteilung Molekulare Neurologie",
+          "lat": 49.59099,
+          "lon": 11.00783,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": "91054"
         },
         {
           "city": "Cork",
@@ -26790,6 +26746,17 @@
           "zip": "T12 DC4A"
         },
         {
+          "city": "Bydgoszcz",
+          "contacts": [],
+          "country": "Poland",
+          "facility": "Centrum Medyczne Neuromed Sp. z.o.o.",
+          "lat": 53.1235,
+          "lon": 18.00762,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": "85-163"
+        },
+        {
           "city": "Warsaw",
           "contacts": [],
           "country": "Poland",
@@ -26799,6 +26766,39 @@
           "state": "",
           "status": "RECRUITING",
           "zip": "01-684"
+        },
+        {
+          "city": "Sant Cugat del Vallès",
+          "contacts": [],
+          "country": "Spain",
+          "facility": "Hospital General De Catalunya",
+          "lat": 41.47063,
+          "lon": 2.08611,
+          "state": "Barcelona",
+          "status": "RECRUITING",
+          "zip": "8195"
+        },
+        {
+          "city": "Madrid",
+          "contacts": [],
+          "country": "Spain",
+          "facility": "Hospital Universitario de la Princesa",
+          "lat": 40.4165,
+          "lon": -3.70256,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": "28006"
+        },
+        {
+          "city": "Madrid",
+          "contacts": [],
+          "country": "Spain",
+          "facility": "Hospital Universitario 12 de Octubre",
+          "lat": 40.4165,
+          "lon": -3.70256,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": "28041"
         },
         {
           "city": "Dundee",
@@ -26821,6 +26821,17 @@
           "state": "",
           "status": "RECRUITING",
           "zip": "E1 1FR"
+        },
+        {
+          "city": "Newcastle",
+          "contacts": [],
+          "country": "United Kingdom",
+          "facility": "Campus for Ageing and Vitality",
+          "lat": 54.21804,
+          "lon": -5.88979,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": "NE4 5PL"
         }
       ],
       "sponsor": "Hoffmann-La Roche",
@@ -26834,7 +26845,7 @@
         ]
       },
       "title": "Study to Test Effects and Safety of RO7568282 in Early Parkinson's Disease",
-      "updated": "2026-11-16"
+      "updated": "2026-12-21"
     },
     {
       "age": [
@@ -27005,6 +27016,318 @@
       },
       "title": "Noninvasive Neuromodulation in Essential Tremor and Parkinson's Disease",
       "updated": "2026-12-09"
+    },
+    {
+      "age": [
+        40.0,
+        null
+      ],
+      "ageText": [
+        "40 Years",
+        null
+      ],
+      "contacts": [
+        {
+          "email": "RS-Advisor-Support@medpace.com",
+          "name": "Contera Study Contact",
+          "phone": "0034917900565",
+          "role": "CONTACT"
+        }
+      ],
+      "criteria": "Inclusion Criteria:\n\n* Female or male participant with an established diagnosis of PD as per Movement Disorder Society criteria, previously confirmed by a neurologist, and treated with a stable regimen of CD/LD or benserazide/LD;\n* Has PD symptoms assessed by the Investigator as Hoehn and Yahr Stage 1-3 during the ON state;\n* Is responsive to LD therapy as determined by the Investigator;\n* Has unsatisfactory control of early morning motor symptoms based on history and Investigator assessment prior to Screening, and by waking up in an OFF state on at least 8 out of 14 mornings, as recorded in the participant diary 2 weeks prior to randomization\n* Has time-to-ON ≥ 30 min on ≥ 8 of 14 mornings as recorded in the participant diary during the 2 weeks prior to randomization\n* Is on a stable regimen of anti-PD medications as defined in the protocol, with no anticipated need to change anti-PD medications during the study. NOTE: Entacapone, opicapone, and controlled-release benserazide formulations are not allowed during the study\n* Has Montreal Cognitive Assessment (MoCA) score of ≥24 out of a possible 30 assessed at Screening and has sufficient cognitive ability to independently complete the eDiary, as determined by the Investigator;\n* Other protocol-defined criteria apply\n\nExclusion Criteria:\n\n* Atypical or secondary parkinsonism\n* Current or recurrent disease that, in the opinion of the Investigator, could affect study conduct, safety of the participant, or participant ability to complete the study (including, but not limited to, severe dyskinesia, hepatic disorders, renal insufficiency, congestive heart failure, conditions known to impact gastric emptying and oral absorption, and chronic wide angle glaucoma) prior to Screening;\n* Current or relevant previous history of serious, severe, or unstable psychiatric illness, including substance abuse, dementia, major depressive disorder, clinically significant cognitive impairment, or drug induced psychosis that may interfere with reliable eDiary completion or study requirements prior to Screening;\n* Sleep disorder or sleep patterns that, in the Investigator's judgement, would confound the assessment of the primary endpoint, including uncontrolled sleep apnea, severe insomnia, or irregular sleep-wake patterns (eg, shift work) that prevent consistent morning wake-up assessment prior to Screening;\n* Receiving subcutaneous LD infusion, enteral LD infusion, continuous apomorphine infusion, or deep brain stimulation therapy within 12 weeks prior to Screening;\n* Receiving any subcutaneous or sublingual apomorphine or inhaled LD within 4 weeks prior to Screening;\n* Use of overnight anti-PD rescue medication\n* Unable to reliably identify ON versus OFF motor state at wake-up, based on Screening eDiary training/qualification, or inability to understand the study definitions of ON and OFF in the opinion of the Investigator\n* Other protocol-defined criteria apply",
+      "id": "NCT08005452",
+      "phase": "Phase 2",
+      "results": false,
+      "sex": "ALL",
+      "sites": [
+        {
+          "city": "Hallandale",
+          "contacts": [],
+          "country": "United States",
+          "facility": "Velocity Clinical Research - Hallandale Beach",
+          "lat": 25.9812,
+          "lon": -80.14838,
+          "state": "Florida",
+          "status": "NOT_YET_RECRUITING",
+          "zip": "33009"
+        },
+        {
+          "city": "Orlando",
+          "contacts": [],
+          "country": "United States",
+          "facility": "AdventHealth Medical Group Neurology",
+          "lat": 28.53834,
+          "lon": -81.37924,
+          "state": "Florida",
+          "status": "NOT_YET_RECRUITING",
+          "zip": "32803"
+        },
+        {
+          "city": "Tampa",
+          "contacts": [],
+          "country": "United States",
+          "facility": "University of South Florida",
+          "lat": 27.94752,
+          "lon": -82.45843,
+          "state": "Florida",
+          "status": "NOT_YET_RECRUITING",
+          "zip": "33620"
+        },
+        {
+          "city": "Winter Park",
+          "contacts": [],
+          "country": "United States",
+          "facility": "Conquest Research",
+          "lat": 28.6,
+          "lon": -81.33924,
+          "state": "Florida",
+          "status": "NOT_YET_RECRUITING",
+          "zip": "32789"
+        },
+        {
+          "city": "Atlanta",
+          "contacts": [],
+          "country": "United States",
+          "facility": "Conquest Research",
+          "lat": 33.749,
+          "lon": -84.38798,
+          "state": "Georgia",
+          "status": "NOT_YET_RECRUITING",
+          "zip": "30328"
+        },
+        {
+          "city": "Chicago",
+          "contacts": [],
+          "country": "United States",
+          "facility": "Rush University Medical Center",
+          "lat": 41.85003,
+          "lon": -87.65005,
+          "state": "Illinois",
+          "status": "NOT_YET_RECRUITING",
+          "zip": "60612"
+        },
+        {
+          "city": "Beavercreek",
+          "contacts": [],
+          "country": "United States",
+          "facility": "American Clinical Research Institute, LLC",
+          "lat": 39.70923,
+          "lon": -84.06327,
+          "state": "Ohio",
+          "status": "NOT_YET_RECRUITING",
+          "zip": "45432"
+        },
+        {
+          "city": "Cassino",
+          "contacts": [],
+          "country": "Italy",
+          "facility": "San Raffaele Cassino",
+          "lat": 41.48581,
+          "lon": 13.82835,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Milan",
+          "contacts": [],
+          "country": "Italy",
+          "facility": "ASST Gaetano Pini-Presidio Ospedaliero CTO",
+          "lat": 42.78235,
+          "lon": 12.59836,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Milan",
+          "contacts": [],
+          "country": "Italy",
+          "facility": "Fondazione IRCCS Ca' Granda Ospedale Maggiore Policlinico di Milano",
+          "lat": 42.78235,
+          "lon": 12.59836,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Milan",
+          "contacts": [],
+          "country": "Italy",
+          "facility": "Fondazione IRCCS Istituto Neurologico Carlo Besta",
+          "lat": 42.78235,
+          "lon": 12.59836,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Naples",
+          "contacts": [],
+          "country": "Italy",
+          "facility": "Azienda Ospedaliera Universitaria - Universita degli Studi della Campania Luigi Vanvitelli",
+          "lat": 40.85216,
+          "lon": 14.26811,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Pavia",
+          "contacts": [],
+          "country": "Italy",
+          "facility": "Istituto Neurologico Nazionale a Carattere Scientifico IRCCS Fondazione Mondino",
+          "lat": 45.19205,
+          "lon": 9.15917,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Verona",
+          "contacts": [],
+          "country": "Italy",
+          "facility": "Centro Ricerche Cliniche di Verona s.r.l.",
+          "lat": 45.43854,
+          "lon": 10.9938,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Katowice",
+          "contacts": [],
+          "country": "Poland",
+          "facility": "Uniwersyteckie Centrum Kliniczne im. Prof. K. Gibinskiego Slaskiego Uniwersytetu Medycznego w Katowicach",
+          "lat": 50.2597,
+          "lon": 19.02173,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Krakow",
+          "contacts": [],
+          "country": "Poland",
+          "facility": "Krakowska Akademia Neurologii Sp. z o.o.",
+          "lat": 50.06143,
+          "lon": 19.93658,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Krakow",
+          "contacts": [],
+          "country": "Poland",
+          "facility": "Linden spólka z ograniczona odpowiedzialnoscia spólka komandytow",
+          "lat": 50.06143,
+          "lon": 19.93658,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Lublin",
+          "contacts": [],
+          "country": "Poland",
+          "facility": "NZOZ Neuromed M. i M. Nastaj Sp. Partnerska",
+          "lat": 51.25058,
+          "lon": 22.57009,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Warsaw",
+          "contacts": [],
+          "country": "Poland",
+          "facility": "Centrum Medyczne NeuroProtect Sp z o.o.",
+          "lat": 52.22977,
+          "lon": 21.01178,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Warsaw",
+          "contacts": [],
+          "country": "Poland",
+          "facility": "ETG Neuroscience Sp. z o.o",
+          "lat": 52.22977,
+          "lon": 21.01178,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Wroclaw",
+          "contacts": [],
+          "country": "Poland",
+          "facility": "Pratia Wroclaw",
+          "lat": 51.10286,
+          "lon": 17.03006,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "A Coruña",
+          "contacts": [],
+          "country": "Spain",
+          "facility": "Hospital Universitario de A Coruna",
+          "lat": 43.37135,
+          "lon": -8.396,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Elche",
+          "contacts": [],
+          "country": "Spain",
+          "facility": "Hospital General Universitario de Elche",
+          "lat": 38.26218,
+          "lon": -0.70107,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Madrid",
+          "contacts": [],
+          "country": "Spain",
+          "facility": "Clinica Universidad de Navarra",
+          "lat": 40.4165,
+          "lon": -3.70256,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Madrid",
+          "contacts": [],
+          "country": "Spain",
+          "facility": "Hospital Universitario HM Puerta del Sur",
+          "lat": 40.4165,
+          "lon": -3.70256,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        }
+      ],
+      "sponsor": "Contera Pharma A/S",
+      "status": "RECRUITING",
+      "stopped": "",
+      "study": "INTERVENTIONAL",
+      "summary": "The goal of this clinical trial is to learn whether CP-012B, a carbidopa/levodopa (CD/LD) formulation, can reduce early morning OFF episodes in adults with Parkinson's disease (PD) when taken at bedtime in addition to their current anti-PD treatment.\n\nThe main questions it aims to answer are:\n\nDoes CP-012B reduce the frequency of mornings in which participants wake up in an OFF state compared with placebo? Does CP-012B improve morning motor symptom control, including time-to-ON after waking, compared with placebo?\n\nResearchers will compare CP-012B to placebo to see if bedtime administration of CP-012B improves early morning OFF symptoms and morning motor function in adults with Parkinson's disease.\n\nParticipants will:\n\nComplete a screening and baseline run-in period of up to 4 weeks. Record daily morning assessments in an electronic diary (eDiary), including ON/OFF status upon waking, morning time-to-ON, medication administration time, meal timing, and sleep/wake times.\n\nBe randomly assigned to receive either CP-012B or placebo. Take study drug at bedtime each day for 6 weeks in addition to their usual Parkinson's disease medications.\n\nAttend study visits and telephone follow-up assessments, including evaluations of Parkinson's disease symptoms, safety, and study drug tolerability.\n\nComplete a follow-up telephone visit approximately 2 weeks after the end of treatment.",
+      "tags": {
+        "symptomatic": [
+          "levodopa"
+        ]
+      },
+      "title": "A Study of CP-012B for Early Morning OFF Episodes in Participants With Parkinson's Disease",
+      "updated": "2026-12-21"
     }
   ],
   "years": [
@@ -28046,7 +28369,7 @@
     [
       2026,
       "general_pd",
-      10201
+      10204
     ],
     [
       2026,
