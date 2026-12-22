@@ -1,23 +1,23 @@
 {
   "evidence": {
-    "animal": 24190,
+    "animal": 24191,
     "clinical": 9481,
     "human_observational": 52953,
     "in_vitro": 5181,
     "other": 32048,
     "postmortem": 2013,
-    "review": 41021
+    "review": 41022
   },
   "funnel": {
     "Europe PMC": 146805,
     "In both (counted once)": 144765,
     "Parkinson's studies kept (after filtering)": 4182,
-    "PubMed": 164847,
+    "PubMed": 164849,
     "Studies found": 5130
   },
   "research": [
     {
-      "articles": 35122,
+      "articles": 35123,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29210
+        "unclear": 29211
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -699,7 +699,7 @@
       "trials": 8
     },
     {
-      "articles": 3744,
+      "articles": 3745,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 3,
@@ -716,7 +716,7 @@
         "positive": 4,
         "reading only": 46,
         "safety": 13,
-        "unclear": 996
+        "unclear": 997
       },
       "labExplanation": "4 positive, 0 negative, 0 mixed lab results → 57.33 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -3189,7 +3189,7 @@
       "trials": 0
     },
     {
-      "articles": 23272,
+      "articles": 23273,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
@@ -3206,12 +3206,12 @@
       "lab": {
         "reading only": 357,
         "safety": 44,
-        "unclear": 5876
+        "unclear": 5877
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
-      "momentum": 1.26,
-      "momentumText": "26% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.27,
+      "momentumText": "27% more papers in the latest three calendar years compared with the three before.",
       "name": "Genetics",
       "papers": [
         {
@@ -27801,12 +27801,12 @@
     [
       2026,
       "general_pd",
-      10230
+      10231
     ],
     [
       2026,
       "genetic_pd",
-      784
+      785
     ],
     [
       2026,
