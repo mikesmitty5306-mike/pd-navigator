@@ -1,23 +1,23 @@
 {
   "evidence": {
-    "animal": 24189,
-    "clinical": 9479,
-    "human_observational": 52947,
+    "animal": 24190,
+    "clinical": 9481,
+    "human_observational": 52949,
     "in_vitro": 5180,
-    "other": 32039,
+    "other": 32040,
     "postmortem": 2013,
-    "review": 41013
+    "review": 41018
   },
   "funnel": {
     "Europe PMC": 146768,
     "In both (counted once)": 144738,
     "Parkinson's studies kept (after filtering)": 4181,
-    "PubMed": 164830,
+    "PubMed": 164841,
     "Studies found": 5129
   },
   "research": [
     {
-      "articles": 35118,
+      "articles": 35121,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29207
+        "unclear": 29209
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -37,7 +37,7 @@
         "positive": 14,
         "reading only": 531,
         "safety": 27,
-        "unclear": 4193
+        "unclear": 4194
       },
       "labExplanation": "14 positive, 0 negative, 0 mixed lab results → 93.75 (40 is neutral, full weight).",
       "limited": false,
@@ -1377,13 +1377,13 @@
       "trials": 4
     },
     {
-      "articles": 2606,
+      "articles": 2608,
       "clinSupport": 34.0,
       "clinical": {
         "negative": 3,
         "reading only": 13,
         "safety": 6,
-        "unclear": 2027
+        "unclear": 2029
       },
       "clinicalExplanation": "0 positive, 3 negative, 0 mixed human results → 34 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies explore how microbes in the gut interact with the brain.",
@@ -1610,12 +1610,12 @@
       "trials": 7
     },
     {
-      "articles": 11225,
+      "articles": 11227,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6637
+        "unclear": 6639
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13858,
+      "articles": 13859,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8885
+        "unclear": 8886
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8747,
+      "articles": 8751,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5114
+        "unclear": 5117
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -2986,7 +2986,7 @@
         "positive": 1,
         "reading only": 512,
         "safety": 17,
-        "unclear": 3084
+        "unclear": 3085
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11944,
+      "articles": 11945,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10316
+        "unclear": 10317
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -28369,7 +28369,7 @@
     [
       2026,
       "general_pd",
-      10204
+      10215
     ],
     [
       2026,
