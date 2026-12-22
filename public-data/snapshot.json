@@ -2,22 +2,22 @@
   "evidence": {
     "animal": 24190,
     "clinical": 9481,
-    "human_observational": 52949,
-    "in_vitro": 5180,
-    "other": 32040,
+    "human_observational": 52953,
+    "in_vitro": 5181,
+    "other": 32048,
     "postmortem": 2013,
-    "review": 41018
+    "review": 41021
   },
   "funnel": {
-    "Europe PMC": 146768,
-    "In both (counted once)": 144738,
-    "Parkinson's studies kept (after filtering)": 4181,
-    "PubMed": 164841,
-    "Studies found": 5129
+    "Europe PMC": 146805,
+    "In both (counted once)": 144765,
+    "Parkinson's studies kept (after filtering)": 4182,
+    "PubMed": 164847,
+    "Studies found": 5130
   },
   "research": [
     {
-      "articles": 35121,
+      "articles": 35122,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29209
+        "unclear": 29210
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7118,
+      "articles": 7119,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4850
+        "unclear": 4851
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -1829,13 +1829,13 @@
       "trials": 5
     },
     {
-      "articles": 4420,
+      "articles": 4421,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 18,
         "safety": 22,
-        "unclear": 2380
+        "unclear": 2381
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are testing ways to deliver genes or growth signals to support brain cells.",
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13859,
+      "articles": 13860,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8886
+        "unclear": 8887
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8751,
+      "articles": 8752,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5117
+        "unclear": 5118
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23270,
+      "articles": 23272,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16941
+        "unclear": 16943
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11945,
+      "articles": 11949,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10317
+        "unclear": 10321
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -3814,17 +3814,6 @@
       "title": "A Study of CREXONT (Carbidopa and Levodopa) Extended-Release Capsules in Participants With Parkinson's Disease"
     },
     {
-      "id": "NCT07284784",
-      "parts": {
-        "design": 5.0,
-        "mechanism": 28.8,
-        "phase": 25,
-        "target": 7.5
-      },
-      "score": 66.3,
-      "title": "A Study of Buntanetap in Participants With PD"
-    },
-    {
       "id": "NCT07370532",
       "parts": {
         "design": 13.0,
@@ -3900,6 +3889,17 @@
       },
       "score": 56.63,
       "title": "SAD Study in Patients With Parkinson's Disease and Motor Fluctuations"
+    },
+    {
+      "id": "NCT07662837",
+      "parts": {
+        "design": 12.5,
+        "mechanism": 28.8,
+        "phase": 0.0,
+        "target": 15
+      },
+      "score": 56.3,
+      "title": "Effects of Tai Chi Therapy Versus Qi-Gong in Stage-I Parkinson's Patients."
     },
     {
       "id": "NCT07299279",
@@ -13596,6 +13596,51 @@
       },
       "title": "Posiphen® Dose-Finding, Biomarker Study in Early Alzheimer's and Parkinson's Patients",
       "updated": "2023-02-28"
+    },
+    {
+      "age": [
+        50.0,
+        75.0
+      ],
+      "ageText": [
+        "50 Years",
+        "75 Years"
+      ],
+      "contacts": [],
+      "criteria": "For early PD patients\n\nInclusion criteria:\n\n* Clinical diagnosis of \"probable PD\" by two neurologists specializing in movement disorders according to the International Parkinson and Movement Disorder Society (MDS) Clinical Diagnostic Criteria for PD (2015);\n* Age 50-75, disease duration is less than 1 year, and Hoehn \\& Yahr Stage I;\n* the dopamine reuptake transporter (DAT) is significantly reduced in striatum on PET imaging;\n* Metabolic brain network detected by fluorine-18-labelled-fluorodeoxyglucose-PET(18F-FDG PET) is consistent with Parkinson's disease-related pattern (PDRP), with FDG hypermetabolism being in basal ganglia and cerebellum;\n* Good response to anti-PD medications;\n* Ability of completing questionnaires;\n* Ability of providing informed consent;\n* Willingness of being assessed by neurologists during off-medication state defined as discontinuing anti-PD medications for at least 12 hours before assessment.\n\nExclusion criteria:\n\n* Secondary parkinsonism (ie. drug induced);\n* Atypical parkinsonisms like MSA or PSP etc;\n* Presence of any item in 10 red flags of the MDS Clinical Diagnostic Criteria for PD (2015) in the comprehensive assessments during follow-up;\n* History of being diagnosed as any cancer within 5 years;\n* Presence of any condition risking the procedure of performing lumbar puncture (LP);\n* Pregnancy;\n* Inability to comply with study procedures.\n\nFor early MSA patients\n\nInclusion criteria:\n\n* Clinical diagnosis of \"probable MSA\" by two neurologists specializing in movement disorders according to the International Parkinson and Movement Disorder Society (MDS) second consensus criteria for MSA (2019);\n* Age 50-75, and disease duration is less than 1 year;\n* Metabolic brain network detected by fluorine-18-labelled-fluorodeoxyglucose-PET(18F-FDG PET) is consistent with MSA related pattern;\n* Ability of completing questionnaires;\n* Ability of providing informed consent;\n* Willingness of being assessed by neurologists during off-medication state defined as discontinuing anti-PD medications for at least 12 hours before assessment.\n\nExclusion criteria:\n\n* Secondary parkinsonism (ie. drug induced);\n* History of being diagnosed as any cancer within 5 years;\n* Presence of any condition risking the procedure of performing lumbar puncture (LP);\n* Pregnancy;\n* Inability to comply with study procedures.\n\nFor PSP patients\n\nInclusion criteria:\n\n* Clinical diagnosis of \"probable PSP\" by two neurologists specializing in movement disorders according to MDS Clinical Diagnostic Criteria for PSP (2017);\n* Age 50-75, disease duration is less than 1 year;\n* Metabolic brain network detected by fluorine-18-labelled-fluorodeoxyglucose-PET(18F-FDG PET) is consistent with PSP related pattern;\n* Ability of completing questionnaires;\n* Ability of providing informed consent;\n* Willingness of being assessed by neurologists during off-medication state defined as discontinuing anti-PD medications for at least 12 hours before assessment.\n\nExclusion criteria:\n\n* Secondary parkinsonism (ie. drug induced);\n* History of being diagnosed as any cancer within 5 years;\n* Presence of any condition risking the procedure of performing lumbar puncture (LP);\n* Pregnancy;\n* Inability to comply with study procedures.\n\nFor controls without diagnosis of neurodegenerative disorders\n\nInclusion criteria:\n\n* Age 50-75;\n* No history of neurodegenerative disease of the central nervous system;\n* No history of infective disease of the central system;\n* Ability of completing questionnaires;\n* Ability of providing informed consent.\n\nExclusion criteria:\n\n* With prodromal symptoms of PD, such as rapid eye movement sleep behavior disorder (RBD);\n* History of being diagnosed as any cancer within 5 years;\n* Presence of any condition increasing the risk of the procedure of performing lumbar puncture (LP);\n* Pregnancy;\n* Inability to comply with study procedures.",
+      "id": "NCT04536857",
+      "phase": "Observational",
+      "results": false,
+      "sex": "ALL",
+      "sites": [
+        {
+          "city": "Shanghai",
+          "contacts": [],
+          "country": "China",
+          "facility": "Huashan Hospital Affiliated to Fudan University",
+          "lat": 31.22222,
+          "lon": 121.45806,
+          "state": "Shanghai Municipality",
+          "status": "",
+          "zip": "200040"
+        }
+      ],
+      "sponsor": "Huashan Hospital",
+      "status": "WITHDRAWN",
+      "stopped": "Our applied project did not receive funding support, so it cannot proceed, leading to the withdrawal of the study.",
+      "study": "OBSERVATIONAL",
+      "summary": "The study will investigate the biomarker of a-synuclein aggregate in CSF detected by protein misfolding cyclic amplification (PMCA) and its sensitivity and specificity in diagnosing Parkinson's disease at H-Y stage I and disease duration less than 1 year, compared with that from age-matched controls without neurodegeneration, those with Multiple System Atrophy (MSA) as a disease control with a-synucleinopathy, and those with Progressive Supranuclear Palsy (PSP) as a control with non-a-synucleinopathy neurodegeneration.",
+      "tags": {
+        "asyn_aggregation": [
+          "alpha-synuclein aggregates"
+        ],
+        "biomarkers": [
+          "Biomarker",
+          "biomarker"
+        ]
+      },
+      "title": "Detection of A-synuclein Aggregate as Biomarker in Diagnosing Parkinson's Disease at Early Stage by Using Protein Misfolding Cyclic Amplification (PMCA)",
+      "updated": "2025-03-19"
     },
     {
       "age": [
@@ -23461,696 +23506,6 @@
     },
     {
       "age": [
-        40.0,
-        85.0
-      ],
-      "ageText": [
-        "40 Years",
-        "85 Years"
-      ],
-      "contacts": [
-        {
-          "email": "maccallum@annovisbio.com",
-          "name": "Sarah MacCallum, BSN RN",
-          "phone": "484-875-3192",
-          "role": "CONTACT"
-        },
-        {
-          "email": "morin@annovisbio.com",
-          "name": "Alexander Morin, PhD",
-          "role": "CONTACT"
-        }
-      ],
-      "criteria": "Inclusion Criteria:\n\n1. Diagnosis of idiopathic PD according to MDS Clinical Diagnostic Criteria for Parkinson's Disease (Postuma et al., 2015) and\n\n   a. Cohort 1: Participated in a prior PD clinical trial with buntanetap. i. A legally authorized representative is required for any participant whose MMSE \\<21 at screening.\n\n   b. Cohort 2: Has been receiving DBS treatment in either 1) the subthalamic nucleus or 2) the globus pallidus internus for at least 12 months after a successful DBS surgery that achieved the goal.\n\n   i. Female or male adults aged 40 to 85 years. ii. H\\&Y stage 1-3 in ON state. iii. MMSE 21-30 at screening and baseline.\n2. Have a support person who will accompany the participant on study visits at designated times.\n3. Female participants of childbearing potential\\* must have a negative urine pregnancy test at screening, must be non-lactating, and must agree to use a highly effective method of contraception (i.e., a method resulting in a failure rate of less than 1% per year when used consistently and correctly) during the trial and for one month after the last dose of trial treatment, such as:\n\n   1. Oral, intravaginal, or transdermal combined (estrogen plus progestogen) hormonal contraception associated with inhibition of ovulation,\n   2. Oral, injectable, or implantable progestogen-only hormonal contraception associated with inhibition of ovulation,\n   3. Intrauterine device (IUD),\n   4. Intrauterine hormone-releasing system (IUS),\n   5. Bilateral tubal occlusion,\n   6. Vasectomized partner (a vasectomized partner is a highly effective contraception method provided that the partner is the sole male sexual partner of the participant, and the absence of sperm has been confirmed. If not, an additional highly effective method of contraception should be used),\n   7. Sexual abstinence (sexual abstinence is considered a highly effective method only if defined as refraining from heterosexual intercourse during the entire period of risk associated with the study treatment. The reliability of sexual abstinence needs to be evaluated in relation to the duration of the study and the preferred and usual lifestyle of the participant).\n\n      * Non-childbearing potential includes surgically sterilized or postmenopausal with no menstrual bleeding for at least one year prior to study start.\n\n   Protocol ANVS-25002 Ver. 2.1; 09-23-2025 Confidential Page 30 of 54\n4. Male participants must be sterile or sexually inactive or agree not to father a child during the study and one month after the last dose of study medication and must agree to use a barrier method for contraception. Female partners of male participants must adopt a highly effective method of contraception with a failure rate of less than 1% per year when used consistently and correctly such as:\n\n   1. Oral, intravaginal, or transdermal combined (estrogen plus progestogen) hormonal contraception associated with inhibition of ovulation,\n   2. Oral, injectable, or implantable progestogen-only hormonal contraception associated with inhibition of ovulation,\n   3. IUD,\n   4. IUS,\n   5. Bilateral tubal occlusion.\n5. No evidence of current suicidal ideation or previous suicide attempt in the past month as evaluated in the C-SSRS.\n6. Stability of permitted medications for at least 4 weeks prior to screening. Refer to Concomitant Medications section above for details on prohibited and permitted medications.\n\n   1. Standard of care anti-parkinsonian medication,\n   2. Cholinesterase inhibitors and/or memantine medication,\n   3. Anticonvulsant medications used for epilepsy or mood stabilization, or neuropathic pain indications, and have not had a breakthrough seizure 3 years prior to screening,\n   4. Mood-stabilizing psychotropic agents including, but not limited to, lithium,\n7. Adequate visual and hearing ability (physical ability to perform all the study assessments).\n8. Good general health with no disease expected to interfere with the study.\n\nExclusion Criteria:\n\n1. Cohort 1 only: Is currently receiving DBS treatment. (Participant may enroll in Cohort 2 if they meet the corresponding inclusion/exclusion criteria).\n2. A history of psychiatric disorder such as schizophrenia, bipolar disorder, or major depression according to the criteria of the most current version of the Diagnostic and Statistical Manual of Mental Disorders (DSM), unless their symptoms have been mild, and they are stable on treatment or no longer need treatment. Mild depression or history of depression that is stable on treatment with selective serotonin reuptake inhibitors (SSRI) or serotonin and norepinephrine reuptake inhibitors (SNRI) medication at a stable dose is acceptable. Refer to Concomitant Medications section above for details on prohibited and permitted medications.\n3. A history of seizure disorder. If stable on medication, it is acceptable. Refer to Concomitant Medications section above for details on prohibited and permitted medications.\n4. A history or current evidence of long QT syndrome, Fridericia's formula corrected QT (QTcF) interval ≥ 450 ms for men and ≥ 460 ms for women, or torsades de pointes.\n5. Bradycardia (\\<50 bpm) or tachycardia (\\>100 bpm) on the ECG at screening and deemed medically significant by the PI.\n\n   Protocol ANVS-25002 Ver. 2.1; 09-23-2025 Confidential Page 31 of 54\n6. Uncontrolled Type-1 or Type-2 diabetes. A participant with hemoglobin subunit alpha 1c (HbA1c) levels up to 7.5% can be enrolled if the investigator believes the participant's diabetes is under control.\n7. Clinically significant renal (Chronic Kidney Disease Epidemiology Collaboration \\[CKD-EPI\\] \\<50 mL/min/BSA \\[body surface area\\]) or hepatic impairment (Alkaline phosphatase \\[ALP\\] \\> 2.0X the upper limit of normal \\[ULN\\] and/or total bilirubin \\> 2.0X ULN).\n8. Any clinically significant abnormal laboratory values. Participants with liver function tests (aspartate aminotransferase \\[AST\\] or alanine aminotransferase \\[ALT\\]) greater than twice ULN will be excluded.\n9. Is at imminent risk of self-harm, based on clinical interview and responses on the C-SSRS, or of harm to others in the opinion of the investigators. Participants must be excluded if they report suicidal ideation with intent, with or without a plan or method (e.g., positive response to Items 4 or 5 in assessment of suicidal ideation on C-SSRS) in the past 2 months, or suicidal behavior in the past 6 months.\n10. Cancer or has had a malignant tumor within the past year, except participants who underwent potentially curative therapy with no evidence of recurrence (participants with stable untreated cancer are not excluded).\n11. Alcohol / Substance use disorder, moderate to severe, in the last 5 years according to the most current version of the DSM.\n12. Participation in another clinical trial with an investigational agent and have taken at least one dose of study medication, unless unblinded on placebo, within 4 weeks prior to the start of screening, or five half-lives of the investigational drug, whichever is greater. The end of a previous investigational trial is the date the last dose of an investigational agent was taken.\n13. A learning disability or developmental delay.\n14. Participants whom the site PI deems to be otherwise ineligible.\n15. A known allergy to the investigational drug or any of its components.\n\n    Inactive ingredients of the investigational medicinal product:\n    * Silicified microcrystalline cellulose\n    * Dibasic calcium phosphate dihydrate\n    * Mannitol\n    * Stearic acid\n    * Hypromellose (capsule shells structure)\n    * Titanium dioxide (opacifier of the capsule shells)\n16. Is currently pregnant, breast-feeding, and/or lactating.\n17. Uncontrolled hypertension (systolic \\>160mmHg and/or diastolic \\>95mmHg) or hypotension (systolic \\<90mmHg and/or diastolic \\<60 mmHg) and deemed medically significant by the PI.",
-      "id": "NCT07284784",
-      "phase": "Phase 2 / Phase 3",
-      "results": false,
-      "sex": "ALL",
-      "sites": [
-        {
-          "city": "Birmingham",
-          "contacts": [
-            {
-              "email": "candacecromer@uabmc.edu",
-              "name": "Candace Cromer",
-              "phone": "205-996-4034",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Natividad Stover, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "University of Alabama at Birmingham",
-          "lat": 33.52066,
-          "lon": -86.80249,
-          "state": "Alabama",
-          "status": "RECRUITING",
-          "zip": "35233"
-        },
-        {
-          "city": "Sun City",
-          "contacts": [
-            {
-              "email": "serena.lowery@bannerhealth.com",
-              "name": "Serena Lowery",
-              "phone": "623-832-6500",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Sara Dhanani, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Banner Sun Health Research Institute - Cleo Roberts Center for Clinical Research",
-          "lat": 33.59754,
-          "lon": -112.27182,
-          "state": "Arizona",
-          "status": "RECRUITING",
-          "zip": "85351"
-        },
-        {
-          "city": "Fountain Valley",
-          "contacts": [
-            {
-              "email": "evan@pmdi.org",
-              "name": "Evan Moreno-Davis",
-              "phone": "714-378-5074",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Daniel Truong, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Parkinson's & Movement Disorder Institute (PMDI) - Orange County Office",
-          "lat": 33.70918,
-          "lon": -117.95367,
-          "state": "California",
-          "status": "RECRUITING",
-          "zip": "92708"
-        },
-        {
-          "city": "Englewood",
-          "contacts": [
-            {
-              "email": "s.modzelewski@cenexel.com",
-              "name": "Sally Modzelewski",
-              "phone": "720-776-0092",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Meagen Salinas, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Cenexel Rocky Mountain Clinical Research",
-          "lat": 39.64777,
-          "lon": -104.98776,
-          "state": "Colorado",
-          "status": "RECRUITING",
-          "zip": "80113"
-        },
-        {
-          "city": "Stamford",
-          "contacts": [
-            {
-              "email": "Valerija@neinh.com",
-              "name": "Valerija Misev",
-              "phone": "203-914-1903",
-              "phoneExt": "125",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Peter McAllister, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "New England Institute for Clinical Research (Ki Health Partners)",
-          "lat": 41.05343,
-          "lon": -73.53873,
-          "state": "Connecticut",
-          "status": "RECRUITING",
-          "zip": "06824"
-        },
-        {
-          "city": "Aventura",
-          "contacts": [
-            {
-              "email": "jpalmquist@vintrials.com",
-              "name": "Jonathan Palmquist",
-              "phone": "786-744-5596",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Jonathan Cross, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "First Choice Neurology - Aventura Neurologic Associates",
-          "lat": 25.95648,
-          "lon": -80.13921,
-          "state": "Florida",
-          "status": "RECRUITING",
-          "zip": "33180"
-        },
-        {
-          "city": "Daytona Beach",
-          "contacts": [
-            {
-              "email": "vmoluguri@arrowtrials.com",
-              "name": "Vinoothna Moluguri",
-              "phone": "386-316-6152",
-              "role": "CONTACT"
-            },
-            {
-              "name": "David Billmeier, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Arrow Clinical Trials",
-          "lat": 29.21081,
-          "lon": -81.02283,
-          "state": "Florida",
-          "status": "RECRUITING",
-          "zip": "32117"
-        },
-        {
-          "city": "DeLand",
-          "contacts": [
-            {
-              "email": "erica.santoni@accelclinical.com",
-              "name": "Erica Santoni",
-              "phone": "1-386-785-2400",
-              "phoneExt": "4608",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Bruce Rankin, D.O.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Accel Clinical Sites-Georgia LLC dba Accel Research Sites-Lake Oconee CRU",
-          "lat": 29.02832,
-          "lon": -81.30312,
-          "state": "Florida",
-          "status": "RECRUITING",
-          "zip": "32720"
-        },
-        {
-          "city": "Miami",
-          "contacts": [
-            {
-              "email": "phernandez@ezytrials.com",
-              "name": "Priscilla Hernandez",
-              "phone": "786-483-8162",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Manuel Fernandez, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Ezy Medical Research Co.",
-          "lat": 25.77427,
-          "lon": -80.19366,
-          "state": "Florida",
-          "status": "RECRUITING",
-          "zip": "33015"
-        },
-        {
-          "city": "Miami",
-          "contacts": [
-            {
-              "email": "RamirezMD@professionalresearchcenter.com",
-              "name": "Saylet Corbera",
-              "phone": "786-359-4091",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Ramirez Calderon, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Professional Research Center",
-          "lat": 25.77427,
-          "lon": -80.19366,
-          "state": "Florida",
-          "status": "RECRUITING",
-          "zip": "33172"
-        },
-        {
-          "city": "Ocala",
-          "contacts": [
-            {
-              "email": "sebastian.mesa@renstar.net",
-              "name": "Sebastian Mesa",
-              "phone": "352-629-5800",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Annette Nieves, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Renstar Medical Research",
-          "lat": 29.1872,
-          "lon": -82.14009,
-          "state": "Florida",
-          "status": "RECRUITING",
-          "zip": "34470"
-        },
-        {
-          "city": "Tampa",
-          "contacts": [
-            {
-              "email": "ericabotting@usf.edu",
-              "name": "Erica Botting",
-              "phone": "813-974-8026",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Robert Hauser, M.D., MBA",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "University of South Florida (USF) - University of South Florida College of Medicine - Parkinson's Di",
-          "lat": 27.94752,
-          "lon": -82.45843,
-          "state": "Florida",
-          "status": "RECRUITING",
-          "zip": "33613"
-        },
-        {
-          "city": "Winter Park",
-          "contacts": [
-            {
-              "email": "fabiola.perez@conquestresearch.com",
-              "name": "Fabiola Perez",
-              "phone": "407-916-0060",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Melisa Agard, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Conquest Research",
-          "lat": 28.6,
-          "lon": -81.33924,
-          "state": "Florida",
-          "status": "RECRUITING",
-          "zip": "32789"
-        },
-        {
-          "city": "Decatur",
-          "contacts": [
-            {
-              "email": "e.davis@cenexel.com",
-              "name": "Elizabeth Davis",
-              "phone": "404-537-1281",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Kimball Johnson, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "iResearch Atlanta",
-          "lat": 33.77483,
-          "lon": -84.29631,
-          "state": "Georgia",
-          "status": "RECRUITING",
-          "zip": "30030"
-        },
-        {
-          "city": "Indianapolis",
-          "contacts": [
-            {
-              "email": "troot@jwmneuro.com",
-              "name": "Tammy Root",
-              "phone": "1-317-573-6061",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Kristi George, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Josephson Wallack Munshower Neurology, P.C.",
-          "lat": 39.76838,
-          "lon": -86.15804,
-          "state": "Indiana",
-          "status": "RECRUITING",
-          "zip": "46256"
-        },
-        {
-          "city": "Kansas City",
-          "contacts": [
-            {
-              "email": "klyons@kumc.edu",
-              "name": "Kelly Lyons",
-              "phone": "913-588-7159",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Rajesh Pahwa, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "University of Kansas Medical Center (KUMC) - School of Medicine - Parkinson's Disease and Movement D",
-          "lat": 39.11417,
-          "lon": -94.62746,
-          "state": "Kansas",
-          "status": "RECRUITING",
-          "zip": "66160"
-        },
-        {
-          "city": "Farmington Hills",
-          "contacts": [
-            {
-              "email": "savannah.carra@questri.com",
-              "name": "Savannah Carra",
-              "phone": "248-957-8940",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Aaron Ellenbogen, D.O.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Quest Research Institute",
-          "lat": 42.48531,
-          "lon": -83.37716,
-          "state": "Michigan",
-          "status": "RECRUITING",
-          "zip": "48334"
-        },
-        {
-          "city": "New York",
-          "contacts": [
-            {
-              "email": "sofya.glazman@mountsinai.org",
-              "name": "Sofya Glazman",
-              "phone": "646-493-1862",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Joohi Jimenez-Shahed, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Mount Sinai Hospital",
-          "lat": 40.71427,
-          "lon": -74.00597,
-          "state": "New York",
-          "status": "RECRUITING",
-          "zip": "10019"
-        },
-        {
-          "city": "Durham",
-          "contacts": [
-            {
-              "email": "vera.george@duke.edu",
-              "name": "Vera George",
-              "phone": "919-668-3885",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Kyle Mitchell, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Duke Department of Neurosurgery",
-          "lat": 35.99403,
-          "lon": -78.89862,
-          "state": "North Carolina",
-          "status": "RECRUITING",
-          "zip": "27710"
-        },
-        {
-          "city": "Columbus",
-          "contacts": [
-            {
-              "email": "victoria.miller@osumc.edu",
-              "name": "Victoria Miller",
-              "phone": "614-688-8672",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Zachary Jordan, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "The Ohio State University Wexner Medical Center",
-          "lat": 39.96118,
-          "lon": -82.99879,
-          "state": "Ohio",
-          "status": "RECRUITING",
-          "zip": "43210"
-        },
-        {
-          "city": "Tulsa",
-          "contacts": [
-            {
-              "email": "mdcclinicaltrials@gmail.com",
-              "name": "Elise Gibson",
-              "phone": "918-392-4530",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Kevin Klos, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "The Movement Disorder Clinic of Oklahoma",
-          "lat": 36.15398,
-          "lon": -95.99277,
-          "state": "Oklahoma",
-          "status": "RECRUITING",
-          "zip": "74136"
-        },
-        {
-          "city": "Willow Grove",
-          "contacts": [
-            {
-              "email": "brian.weingartner.ana@gmail.com",
-              "name": "Brian Weingartner",
-              "phone": "215-957-9250",
-              "phoneExt": "130",
-              "role": "CONTACT"
-            },
-            {
-              "name": "John Khoury, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Abington Neurology",
-          "lat": 40.144,
-          "lon": -75.11573,
-          "state": "Pennsylvania",
-          "status": "RECRUITING",
-          "zip": "19090"
-        },
-        {
-          "city": "Charleston",
-          "contacts": [
-            {
-              "email": "wilsosan@musc.edu",
-              "name": "Sandra Wilson",
-              "phone": "843-792-3223",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Vanessa Hinson, M.D., PhD",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Medical University of South Carolina (MUSC) - The Murray Center for Research on Parkinson's Disease",
-          "lat": 32.77632,
-          "lon": -79.93275,
-          "state": "South Carolina",
-          "status": "RECRUITING",
-          "zip": "29401"
-        },
-        {
-          "city": "Cordova",
-          "contacts": [
-            {
-              "email": "yliu@neuroclinic.org",
-              "name": "Ye Liu",
-              "phone": "901-747-1111",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Kendrick Henderson, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Neurology Clinic, P.C.",
-          "lat": 35.15565,
-          "lon": -89.7762,
-          "state": "Tennessee",
-          "status": "RECRUITING",
-          "zip": "38018"
-        },
-        {
-          "city": "Memphis",
-          "contacts": [
-            {
-              "email": "hannah@veracityneuroscience.com",
-              "name": "Hannah Touliatos",
-              "phone": "901-604-0345",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Mark LeDoux, M.D., PhD",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Veracity Neuroscience LLC",
-          "lat": 35.14953,
-          "lon": -90.04898,
-          "state": "Tennessee",
-          "status": "RECRUITING",
-          "zip": "38157"
-        },
-        {
-          "city": "Round Rock",
-          "contacts": [
-            {
-              "email": "k.lopez@ctncpa.org",
-              "name": "Koni Lopez",
-              "phone": "512-218-1222",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Elizabeth Peckham, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Central Texas Neurology",
-          "lat": 30.50826,
-          "lon": -97.6789,
-          "state": "Texas",
-          "status": "RECRUITING",
-          "zip": "78681"
-        },
-        {
-          "city": "Charlottesville",
-          "contacts": [
-            {
-              "email": "fdk5dn@uvahealth.org",
-              "name": "Lauren Miller",
-              "phone": "434-982-6599",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Binit Shah, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "University of Virginia Health System (UVAHS) - Adult Neurology Clinic",
-          "lat": 38.02931,
-          "lon": -78.47668,
-          "state": "Virginia",
-          "status": "RECRUITING",
-          "zip": "22903"
-        },
-        {
-          "city": "Spokane",
-          "contacts": [
-            {
-              "email": "adahl@inwresearch.com",
-              "name": "Aaron Dahl",
-              "phone": "509-960-2818",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Jason Aldred, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Inland Northwest Research",
-          "lat": 47.65966,
-          "lon": -117.42908,
-          "state": "Washington",
-          "status": "RECRUITING",
-          "zip": "99202"
-        },
-        {
-          "city": "Milwaukee",
-          "contacts": [
-            {
-              "email": "sschold@mcw.edu",
-              "name": "Shelby Schold",
-              "phone": "414-955-0698",
-              "role": "CONTACT"
-            },
-            {
-              "name": "Karen Blindauer, M.D.",
-              "role": "PRINCIPAL_INVESTIGATOR"
-            }
-          ],
-          "country": "United States",
-          "facility": "Medical College of Wisconsin",
-          "lat": 43.0389,
-          "lon": -87.90647,
-          "state": "Wisconsin",
-          "status": "RECRUITING",
-          "zip": "53226"
-        }
-      ],
-      "sponsor": "Annovis Bio Inc.",
-      "status": "RECRUITING",
-      "stopped": "",
-      "study": "INTERVENTIONAL",
-      "summary": "This study will examine the long-term safety of buntanetap in participants with PD. This will be a 36-month open-label safety study. This study will be conducted with two cohorts. Cohort 1 will enroll via invitation only for PD participants who have previously participated in buntanetap clinical trials. Cohort 2 will be for PD participants who are receiving deep brain stimulation (DBS) treatment. Qualified participants will receive buntanetap 30mg QD after a screening period of up to 42 days.",
-      "tags": {
-        "asyn_aggregation": [
-          "Buntanetap",
-          "buntanetap",
-          "posiphen"
-        ],
-        "symptomatic": [
-          "deep brain stimulation",
-          "DBS",
-          "Deep Brain Stimulation"
-        ]
-      },
-      "title": "A Study of Buntanetap in Participants With PD",
-      "updated": "2026-12-03"
-    },
-    {
-      "age": [
         30.0,
         80.0
       ],
@@ -26029,6 +25384,83 @@
       },
       "title": "Striatal and Extra-Striatal Cholinergic Terminal Density in LRRK2-PD Mutation",
       "updated": "2026-11-06"
+    },
+    {
+      "age": [
+        50.0,
+        65.0
+      ],
+      "ageText": [
+        "50 Years",
+        "65 Years"
+      ],
+      "contacts": [
+        {
+          "email": "maryamfayyazawan@gmail.com",
+          "name": "Maryam Fayyaz",
+          "phone": "03374677916",
+          "role": "CONTACT"
+        },
+        {
+          "name": "Salwa Atta",
+          "phone": "03084579229",
+          "role": "CONTACT"
+        }
+      ],
+      "criteria": "Inclusion Criteria:\n\n* Diagnosis of PD based on the Hoehn \\& Yahr staging system (Stages I).\n* Male or female patients aged between 50-65 years.\n* Currently receiving stable anti-Parkinsonian medication, with no changes in the treatment regimen for at least 3 months.\n* Basic self-care ability with no severe cognitive impairment (Mini-Mental State Examination \\[MMSE\\] score ≥24).\n\nExclusion Criteria:\n\n* Depression, as assessed based on a score of \\>16 for the Beck Depression Inventory-II (BDI-II).\n* Recent deep brain stimulation (DBS) treatment.\n* Use of medication that interferes with cognition, alertness, or attention.\n* Current participation in an exercise training program.",
+      "id": "NCT07662837",
+      "phase": "N/A",
+      "results": false,
+      "sex": "ALL",
+      "sites": [
+        {
+          "city": "Lahore",
+          "contacts": [
+            {
+              "name": "Dr. Mir Shakeel Ahmad",
+              "role": "CONTACT"
+            }
+          ],
+          "country": "Pakistan",
+          "facility": "Ghurki Trust and Teaching Hospital",
+          "lat": 31.558,
+          "lon": 74.35071,
+          "state": "Punjab Province",
+          "status": "RECRUITING",
+          "zip": ""
+        },
+        {
+          "city": "Lahore",
+          "contacts": [
+            {
+              "email": "salwa.atta@ubas.edu.pk",
+              "name": "Salwa Atta",
+              "phone": "03084579229",
+              "role": "CONTACT"
+            }
+          ],
+          "country": "Pakistan",
+          "facility": "The Meer's Physiotherapy and Rehabilitation",
+          "lat": 31.558,
+          "lon": 74.35071,
+          "state": "",
+          "status": "RECRUITING",
+          "zip": ""
+        }
+      ],
+      "sponsor": "Lahore University of Biological and Applied Sciences",
+      "status": "RECRUITING",
+      "stopped": "",
+      "study": "INTERVENTIONAL",
+      "summary": "This study has important clinical, academic, and practical relevance in neuromuscular rehabilitation. Clinically, it aims to identify effective and tolerable rehabilitation strategies for individuals with Parkinson's disease by comparing Tai Chi Therapy with Qi-Gong there by supporting evidence-based physiotherapy practice and improving patient adherence. Academically, it contributes to the limited literature on comparative effectiveness of these interventions and incorporates patient-centered outcomes such as exercise perception, which are often underreported. From a practical and societal perspective, identifying a more acceptable and effective approach may enhance long-term participation in rehabilitation, potentially slow disease progression, and reduce the overall healthcare burden associated with Parkinson's disease.",
+      "tags": {
+        "symptomatic": [
+          "physiotherapy",
+          "exercise"
+        ]
+      },
+      "title": "Effects of Tai Chi Therapy Versus Qi-Gong in Stage-I Parkinson's Patients.",
+      "updated": "2026-08-26"
     },
     {
       "age": [
@@ -28369,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10215
+      10230
     ],
     [
       2026,
@@ -28379,7 +27811,7 @@
     [
       2026,
       "prodromal",
-      554
+      555
     ],
     [
       2027,
