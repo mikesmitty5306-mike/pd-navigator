@@ -2,22 +2,22 @@
   "evidence": {
     "animal": 24192,
     "clinical": 9481,
-    "human_observational": 52956,
-    "in_vitro": 5181,
-    "other": 32050,
+    "human_observational": 52964,
+    "in_vitro": 5182,
+    "other": 32053,
     "postmortem": 2013,
-    "review": 41022
+    "review": 41024
   },
   "funnel": {
-    "Europe PMC": 146807,
-    "In both (counted once)": 144767,
+    "Europe PMC": 146828,
+    "In both (counted once)": 144788,
     "Parkinson's studies kept (after filtering)": 4182,
-    "PubMed": 164855,
+    "PubMed": 164869,
     "Studies found": 5130
   },
   "research": [
     {
-      "articles": 35124,
+      "articles": 35125,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29212
+        "unclear": 29213
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -1610,7 +1610,7 @@
       "trials": 7
     },
     {
-      "articles": 11228,
+      "articles": 11229,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
@@ -1625,7 +1625,7 @@
       "kind": "mechanism",
       "lab": {
         "positive": 1,
-        "reading only": 505,
+        "reading only": 506,
         "safety": 38,
         "unclear": 4021
       },
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23273,
+      "articles": 23275,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16943
+        "unclear": 16945
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11950,
+      "articles": 11954,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10322
+        "unclear": 10325
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -3425,7 +3425,7 @@
       "id": "biomarkers",
       "kind": "biomarker",
       "lab": {
-        "reading only": 89,
+        "reading only": 90,
         "safety": 7,
         "unclear": 1464
       },
@@ -27796,12 +27796,12 @@
     [
       2026,
       "early_onset",
-      111
+      112
     ],
     [
       2026,
       "general_pd",
-      10237
+      10248
     ],
     [
       2026,
@@ -27811,7 +27811,7 @@
     [
       2026,
       "prodromal",
-      555
+      557
     ],
     [
       2027,
