@@ -1,23 +1,23 @@
 {
   "evidence": {
-    "animal": 24192,
-    "clinical": 9481,
-    "human_observational": 52964,
+    "animal": 24193,
+    "clinical": 9483,
+    "human_observational": 52981,
     "in_vitro": 5182,
-    "other": 32053,
+    "other": 32062,
     "postmortem": 2013,
-    "review": 41025
+    "review": 41026
   },
   "funnel": {
     "Europe PMC": 146829,
     "In both (counted once)": 144788,
     "Parkinson's studies kept (after filtering)": 4182,
-    "PubMed": 164869,
+    "PubMed": 164899,
     "Studies found": 5130
   },
   "research": [
     {
-      "articles": 35125,
+      "articles": 35128,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29213
+        "unclear": 29215
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -37,7 +37,7 @@
         "positive": 14,
         "reading only": 531,
         "safety": 27,
-        "unclear": 4194
+        "unclear": 4195
       },
       "labExplanation": "14 positive, 0 negative, 0 mixed lab results → 93.75 (40 is neutral, full weight).",
       "limited": false,
@@ -1165,12 +1165,12 @@
       "trials": 8
     },
     {
-      "articles": 5225,
+      "articles": 5226,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
         "safety": 6,
-        "unclear": 2914
+        "unclear": 2915
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying ways to stop a protein called alpha-synuclein from clumping together and spreading between cells.",
@@ -1610,12 +1610,12 @@
       "trials": 7
     },
     {
-      "articles": 11229,
+      "articles": 11230,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6640
+        "unclear": 6641
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13861,
+      "articles": 13862,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8888
+        "unclear": 8889
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23275,
+      "articles": 23277,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16945
+        "unclear": 16946
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3206,7 +3206,7 @@
       "lab": {
         "reading only": 357,
         "safety": 44,
-        "unclear": 5877
+        "unclear": 5878
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11954,
+      "articles": 11958,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10325
+        "unclear": 10329
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -3431,8 +3431,8 @@
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": false,
-      "momentum": 1.8,
-      "momentumText": "80% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.81,
+      "momentumText": "81% more papers in the latest three calendar years compared with the three before.",
       "name": "Biomarkers & early diagnosis",
       "papers": [
         {
@@ -27801,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10249
+      10277
     ],
     [
       2026,
@@ -27811,7 +27811,7 @@
     [
       2026,
       "prodromal",
-      557
+      559
     ],
     [
       2027,
