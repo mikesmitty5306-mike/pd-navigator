@@ -1,23 +1,23 @@
 {
   "evidence": {
     "animal": 24195,
-    "clinical": 9483,
-    "human_observational": 52982,
+    "clinical": 9484,
+    "human_observational": 52985,
     "in_vitro": 5182,
-    "other": 32064,
+    "other": 32067,
     "postmortem": 2013,
-    "review": 41027
+    "review": 41043
   },
   "funnel": {
-    "Europe PMC": 146831,
-    "In both (counted once)": 144788,
+    "Europe PMC": 146879,
+    "In both (counted once)": 144833,
     "Parkinson's studies kept (after filtering)": 4182,
-    "PubMed": 164903,
+    "PubMed": 164923,
     "Studies found": 5130
   },
   "research": [
     {
-      "articles": 35130,
+      "articles": 35142,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29216
+        "unclear": 29228
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -699,12 +699,12 @@
       "trials": 8
     },
     {
-      "articles": 3745,
+      "articles": 3746,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 3,
         "safety": 1,
-        "unclear": 2681
+        "unclear": 2682
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are testing whether reducing the amount or activity of a protein called LRRK2 can help people with Parkinson’s.",
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7120,
+      "articles": 7121,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4852
+        "unclear": 4853
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -2296,13 +2296,13 @@
       "trials": 8
     },
     {
-      "articles": 729,
+      "articles": 730,
       "clinSupport": 37.0,
       "clinical": {
         "negative": 2,
         "reading only": 7,
         "safety": 2,
-        "unclear": 500
+        "unclear": 501
       },
       "clinicalExplanation": "0 positive, 2 negative, 0 mixed human results → 37 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies test ways to change how calcium enters cells or how the body handles a substance called urate.",
@@ -2317,8 +2317,8 @@
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
-      "momentum": 1.35,
-      "momentumText": "35% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.36,
+      "momentumText": "36% more papers in the latest three calendar years compared with the three before.",
       "name": "Calcium channels & urate",
       "papers": [
         {
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13862,
+      "articles": 13866,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8889
+        "unclear": 8893
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8754,
+      "articles": 8756,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5119
+        "unclear": 5121
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23279,
+      "articles": 23282,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16947
+        "unclear": 16950
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11958,
+      "articles": 11961,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10329
+        "unclear": 10332
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -27801,12 +27801,12 @@
     [
       2026,
       "general_pd",
-      10282
+      10300
     ],
     [
       2026,
       "genetic_pd",
-      785
+      788
     ],
     [
       2026,
