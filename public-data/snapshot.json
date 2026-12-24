@@ -1,23 +1,23 @@
 {
   "evidence": {
-    "animal": 24193,
+    "animal": 24195,
     "clinical": 9483,
-    "human_observational": 52981,
+    "human_observational": 52982,
     "in_vitro": 5182,
-    "other": 32062,
+    "other": 32064,
     "postmortem": 2013,
-    "review": 41026
+    "review": 41027
   },
   "funnel": {
-    "Europe PMC": 146829,
+    "Europe PMC": 146831,
     "In both (counted once)": 144788,
     "Parkinson's studies kept (after filtering)": 4182,
-    "PubMed": 164899,
+    "PubMed": 164903,
     "Studies found": 5130
   },
   "research": [
     {
-      "articles": 35128,
+      "articles": 35130,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29215
+        "unclear": 29216
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -37,7 +37,7 @@
         "positive": 14,
         "reading only": 531,
         "safety": 27,
-        "unclear": 4195
+        "unclear": 4196
       },
       "labExplanation": "14 positive, 0 negative, 0 mixed lab results → 93.75 (40 is neutral, full weight).",
       "limited": false,
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8752,
+      "articles": 8754,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5118
+        "unclear": 5119
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -2986,7 +2986,7 @@
         "positive": 1,
         "reading only": 512,
         "safety": 17,
-        "unclear": 3085
+        "unclear": 3086
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23277,
+      "articles": 23279,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16946
+        "unclear": 16947
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3206,7 +3206,7 @@
       "lab": {
         "reading only": 357,
         "safety": 44,
-        "unclear": 5878
+        "unclear": 5879
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -27801,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10277
+      10282
     ],
     [
       2026,
@@ -27811,7 +27811,7 @@
     [
       2026,
       "prodromal",
-      559
+      560
     ],
     [
       2027,
