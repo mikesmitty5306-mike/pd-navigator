@@ -1,18 +1,18 @@
 {
   "evidence": {
-    "animal": 24200,
+    "animal": 24201,
     "clinical": 9484,
-    "human_observational": 52991,
-    "in_vitro": 5182,
+    "human_observational": 52993,
+    "in_vitro": 5183,
     "other": 32072,
     "postmortem": 2013,
-    "review": 41052
+    "review": 41053
   },
   "funnel": {
-    "Europe PMC": 146909,
+    "Europe PMC": 146911,
     "In both (counted once)": 144861,
     "Parkinson's studies kept (after filtering)": 4182,
-    "PubMed": 164946,
+    "PubMed": 164949,
     "Studies found": 5130
   },
   "research": [
@@ -1377,13 +1377,13 @@
       "trials": 4
     },
     {
-      "articles": 2611,
+      "articles": 2612,
       "clinSupport": 34.0,
       "clinical": {
         "negative": 3,
         "reading only": 13,
         "safety": 6,
-        "unclear": 2031
+        "unclear": 2032
       },
       "clinicalExplanation": "0 positive, 3 negative, 0 mixed human results → 34 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies explore how microbes in the gut interact with the brain.",
@@ -2296,7 +2296,7 @@
       "trials": 8
     },
     {
-      "articles": 731,
+      "articles": 732,
       "clinSupport": 37.0,
       "clinical": {
         "negative": 2,
@@ -2313,12 +2313,12 @@
       "lab": {
         "reading only": 20,
         "safety": 3,
-        "unclear": 195
+        "unclear": 196
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
-      "momentum": 1.38,
-      "momentumText": "38% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.39,
+      "momentumText": "39% more papers in the latest three calendar years compared with the three before.",
       "name": "Calcium channels & urate",
       "papers": [
         {
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8761,
+      "articles": 8762,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5125
+        "unclear": 5126
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3189,7 +3189,7 @@
       "trials": 0
     },
     {
-      "articles": 23286,
+      "articles": 23287,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
@@ -3206,7 +3206,7 @@
       "lab": {
         "reading only": 358,
         "safety": 44,
-        "unclear": 5879
+        "unclear": 5880
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11966,
+      "articles": 11967,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10336
+        "unclear": 10337
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -27801,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10323
+      10328
     ],
     [
       2026,
