@@ -1,6 +1,6 @@
 {
   "evidence": {
-    "animal": 24201,
+    "animal": 24202,
     "clinical": 9484,
     "human_observational": 52993,
     "in_vitro": 5183,
@@ -12,7 +12,7 @@
     "Europe PMC": 146911,
     "In both (counted once)": 144861,
     "Parkinson's studies kept (after filtering)": 4182,
-    "PubMed": 164949,
+    "PubMed": 164950,
     "Studies found": 5130
   },
   "research": [
@@ -1165,7 +1165,7 @@
       "trials": 8
     },
     {
-      "articles": 5227,
+      "articles": 5228,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
@@ -1181,7 +1181,7 @@
       "lab": {
         "reading only": 144,
         "safety": 17,
-        "unclear": 2143
+        "unclear": 2144
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -2745,7 +2745,7 @@
       "trials": 3
     },
     {
-      "articles": 13867,
+      "articles": 13868,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
@@ -2762,7 +2762,7 @@
         "positive": 2,
         "reading only": 383,
         "safety": 36,
-        "unclear": 4538
+        "unclear": 4539
       },
       "labExplanation": "2 positive, 0 negative, 0 mixed lab results → 47 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
@@ -2968,7 +2968,7 @@
       "trials": 0
     },
     {
-      "articles": 8762,
+      "articles": 8763,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
@@ -2986,12 +2986,12 @@
         "positive": 1,
         "reading only": 512,
         "safety": 17,
-        "unclear": 3087
+        "unclear": 3088
       },
       "labExplanation": "1 positive, 0 negative, 0 mixed lab result → 42.67 (40 is neutral, few results, so pulled toward neutral).",
       "limited": true,
-      "momentum": 1.91,
-      "momentumText": "91% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.92,
+      "momentumText": "92% more papers in the latest three calendar years compared with the three before.",
       "name": "Neuroinflammation & immune modulation",
       "papers": [
         {
@@ -27801,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10328
+      10329
     ],
     [
       2026,
