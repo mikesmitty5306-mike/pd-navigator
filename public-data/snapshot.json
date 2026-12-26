@@ -4,7 +4,7 @@
     "clinical": 9484,
     "human_observational": 52993,
     "in_vitro": 5183,
-    "other": 32072,
+    "other": 32073,
     "postmortem": 2013,
     "review": 41053
   },
@@ -12,7 +12,7 @@
     "Europe PMC": 146911,
     "In both (counted once)": 144861,
     "Parkinson's studies kept (after filtering)": 4182,
-    "PubMed": 164950,
+    "PubMed": 164951,
     "Studies found": 5130
   },
   "research": [
@@ -27801,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10329
+      10330
     ],
     [
       2026,
