@@ -2,17 +2,17 @@
   "evidence": {
     "animal": 24202,
     "clinical": 9484,
-    "human_observational": 52993,
+    "human_observational": 52994,
     "in_vitro": 5183,
-    "other": 32073,
+    "other": 32074,
     "postmortem": 2013,
-    "review": 41053
+    "review": 41054
   },
   "funnel": {
     "Europe PMC": 146916,
     "In both (counted once)": 144866,
     "Parkinson's studies kept (after filtering)": 4182,
-    "PubMed": 164951,
+    "PubMed": 164954,
     "Studies found": 5130
   },
   "research": [
@@ -480,13 +480,13 @@
       "trials": 6
     },
     {
-      "articles": 327,
+      "articles": 328,
       "clinSupport": 39.33,
       "clinical": {
         "negative": 1,
         "reading only": 2,
         "safety": 8,
-        "unclear": 211
+        "unclear": 212
       },
       "clinicalExplanation": "0 positive, 1 negative, 0 mixed human result → 39.33 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies use antibodies or vaccines to help the immune system recognise a protein called alpha-synuclein.",
@@ -500,8 +500,8 @@
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
-      "momentum": 1.12,
-      "momentumText": "12% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.13,
+      "momentumText": "13% more papers in the latest three calendar years compared with the three before.",
       "name": "α-Synuclein immunotherapy",
       "papers": [
         {
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8763,
+      "articles": 8765,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5126
+        "unclear": 5128
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23287,
+      "articles": 23288,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16953
+        "unclear": 16954
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -27801,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10330
+      10332
     ],
     [
       2026,
@@ -27821,7 +27821,7 @@
     [
       2027,
       "general_pd",
-      121
+      122
     ],
     [
       2027,
