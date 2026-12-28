@@ -1,7 +1,7 @@
 {
   "evidence": {
     "animal": 24202,
-    "clinical": 9484,
+    "clinical": 9485,
     "human_observational": 52994,
     "in_vitro": 5183,
     "other": 32074,
@@ -9,10 +9,10 @@
     "review": 41054
   },
   "funnel": {
-    "Europe PMC": 146919,
-    "In both (counted once)": 144869,
+    "Europe PMC": 146920,
+    "In both (counted once)": 144870,
     "Parkinson's studies kept (after filtering)": 4182,
-    "PubMed": 164954,
+    "PubMed": 164955,
     "Studies found": 5130
   },
   "research": [
@@ -27801,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10332
+      10333
     ],
     [
       2026,
