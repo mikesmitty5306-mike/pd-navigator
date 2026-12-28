@@ -1,23 +1,23 @@
 {
   "evidence": {
-    "animal": 24202,
+    "animal": 24203,
     "clinical": 9485,
-    "human_observational": 52994,
+    "human_observational": 52996,
     "in_vitro": 5183,
-    "other": 32074,
+    "other": 32076,
     "postmortem": 2013,
     "review": 41054
   },
   "funnel": {
     "Europe PMC": 146920,
     "In both (counted once)": 144870,
-    "Parkinson's studies kept (after filtering)": 4182,
-    "PubMed": 164955,
-    "Studies found": 5130
+    "Parkinson's studies kept (after filtering)": 4184,
+    "PubMed": 164960,
+    "Studies found": 5133
   },
   "research": [
     {
-      "articles": 35144,
+      "articles": 35147,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29230
+        "unclear": 29233
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -1165,7 +1165,7 @@
       "trials": 8
     },
     {
-      "articles": 5228,
+      "articles": 5229,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
@@ -1181,7 +1181,7 @@
       "lab": {
         "reading only": 144,
         "safety": 17,
-        "unclear": 2144
+        "unclear": 2145
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": true,
@@ -27801,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10333
+      10336
     ],
     [
       2026,
@@ -27821,7 +27821,7 @@
     [
       2027,
       "general_pd",
-      122
+      124
     ],
     [
       2027,
