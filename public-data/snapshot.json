@@ -1,18 +1,18 @@
 {
   "evidence": {
     "animal": 24210,
-    "clinical": 9488,
-    "human_observational": 53019,
+    "clinical": 9489,
+    "human_observational": 53021,
     "in_vitro": 5183,
-    "other": 32093,
+    "other": 32096,
     "postmortem": 2013,
-    "review": 41071
+    "review": 41072
   },
   "funnel": {
-    "Europe PMC": 146986,
-    "In both (counted once)": 144932,
+    "Europe PMC": 146996,
+    "In both (counted once)": 144940,
     "Parkinson's studies kept (after filtering)": 4187,
-    "PubMed": 165023,
+    "PubMed": 165028,
     "Studies found": 5135
   },
   "research": [
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7130,
+      "articles": 7131,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4860
+        "unclear": 4861
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -1610,12 +1610,12 @@
       "trials": 7
     },
     {
-      "articles": 11238,
+      "articles": 11241,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6647
+        "unclear": 6650
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8775,
+      "articles": 8778,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5136
+        "unclear": 5139
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23298,
+      "articles": 23300,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16963
+        "unclear": 16965
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11974,
+      "articles": 11976,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10344
+        "unclear": 10346
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -27801,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10395
+      10401
     ],
     [
       2026,
@@ -27821,7 +27821,7 @@
     [
       2027,
       "general_pd",
-      127
+      128
     ],
     [
       2027,
