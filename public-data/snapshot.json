@@ -2,22 +2,22 @@
   "evidence": {
     "animal": 24213,
     "clinical": 9490,
-    "human_observational": 53036,
+    "human_observational": 53040,
     "in_vitro": 5185,
-    "other": 32105,
+    "other": 32106,
     "postmortem": 2014,
-    "review": 41082
+    "review": 41085
   },
   "funnel": {
-    "Europe PMC": 147031,
+    "Europe PMC": 147034,
     "In both (counted once)": 144970,
     "Parkinson's studies kept (after filtering)": 4187,
-    "PubMed": 165064,
+    "PubMed": 165069,
     "Studies found": 5135
   },
   "research": [
     {
-      "articles": 35167,
+      "articles": 35168,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29250
+        "unclear": 29251
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -920,13 +920,13 @@
       "trials": 2
     },
     {
-      "articles": 7136,
+      "articles": 7137,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 6,
         "safety": 8,
-        "unclear": 4866
+        "unclear": 4867
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at ways to help cells break down and clear waste.",
@@ -1165,12 +1165,12 @@
       "trials": 8
     },
     {
-      "articles": 5234,
+      "articles": 5235,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 1,
         "safety": 6,
-        "unclear": 2918
+        "unclear": 2919
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying ways to stop a protein called alpha-synuclein from clumping together and spreading between cells.",
@@ -1377,13 +1377,13 @@
       "trials": 4
     },
     {
-      "articles": 2618,
+      "articles": 2620,
       "clinSupport": 34.0,
       "clinical": {
         "negative": 3,
         "reading only": 13,
         "safety": 6,
-        "unclear": 2037
+        "unclear": 2039
       },
       "clinicalExplanation": "0 positive, 3 negative, 0 mixed human results → 34 (40 is neutral, few results, so pulled toward neutral).",
       "description": "These studies explore how microbes in the gut interact with the brain.",
@@ -1610,12 +1610,12 @@
       "trials": 7
     },
     {
-      "articles": 11245,
+      "articles": 11246,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6653
+        "unclear": 6654
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13879,
+      "articles": 13880,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8901
+        "unclear": 8902
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8781,
+      "articles": 8782,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5141
+        "unclear": 5142
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3189,13 +3189,13 @@
       "trials": 0
     },
     {
-      "articles": 23307,
+      "articles": 23308,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 28,
         "safety": 23,
-        "unclear": 16971
+        "unclear": 16972
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are studying how inherited differences in genes affect Parkinson’s.",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11985,
+      "articles": 11989,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10355
+        "unclear": 10359
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -27801,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10431
+      10437
     ],
     [
       2026,
@@ -27811,7 +27811,7 @@
     [
       2026,
       "prodromal",
-      564
+      565
     ],
     [
       2027,
@@ -27821,7 +27821,7 @@
     [
       2027,
       "general_pd",
-      133
+      134
     ],
     [
       2027,
