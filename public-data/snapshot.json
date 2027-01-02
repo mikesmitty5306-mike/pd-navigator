@@ -2,22 +2,22 @@
   "evidence": {
     "animal": 24214,
     "clinical": 9493,
-    "human_observational": 53044,
+    "human_observational": 53047,
     "in_vitro": 5185,
     "other": 32109,
     "postmortem": 2014,
-    "review": 41088
+    "review": 41089
   },
   "funnel": {
     "Europe PMC": 147053,
     "In both (counted once)": 144985,
     "Parkinson's studies kept (after filtering)": 4187,
-    "PubMed": 165079,
+    "PubMed": 165083,
     "Studies found": 5135
   },
   "research": [
     {
-      "articles": 35173,
+      "articles": 35174,
       "clinSupport": 85.71,
       "clinical": {
         "healthy volunteers": 12,
@@ -25,7 +25,7 @@
         "positive": 23,
         "reading only": 774,
         "safety": 334,
-        "unclear": 29256
+        "unclear": 29257
       },
       "clinicalExplanation": "23 positive, 3 negative, 0 mixed human results → 85.71 (40 is neutral, full weight).",
       "description": "These studies test medicines, devices and rehabilitation. The score counts findings about symptoms, such as changes in walking or tremor.",
@@ -1610,12 +1610,12 @@
       "trials": 7
     },
     {
-      "articles": 11246,
+      "articles": 11247,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 14,
         "safety": 9,
-        "unclear": 6654
+        "unclear": 6655
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies explore whether changing how cells handle iron can protect them from damage.",
@@ -2745,12 +2745,12 @@
       "trials": 3
     },
     {
-      "articles": 13881,
+      "articles": 13882,
       "clinSupport": 40.0,
       "clinical": {
         "reading only": 6,
         "safety": 8,
-        "unclear": 8903
+        "unclear": 8904
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look at how cells care for and replace the tiny structures that supply their energy.",
@@ -2968,13 +2968,13 @@
       "trials": 0
     },
     {
-      "articles": 8784,
+      "articles": 8785,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 1,
         "reading only": 12,
         "safety": 6,
-        "unclear": 5143
+        "unclear": 5144
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "Researchers are exploring how inflammation in the brain affects the cells involved in Parkinson’s.",
@@ -3410,13 +3410,13 @@
       "trials": 0
     },
     {
-      "articles": 11992,
+      "articles": 11995,
       "clinSupport": 40.0,
       "clinical": {
         "healthy volunteers": 2,
         "reading only": 45,
         "safety": 21,
-        "unclear": 10362
+        "unclear": 10365
       },
       "clinicalExplanation": "0 positive, 0 negative, 0 mixed human results → 40 (40 is neutral, no results counted).",
       "description": "These studies look for signs that can help detect Parkinson’s or track changes over time.",
@@ -3431,8 +3431,8 @@
       },
       "labExplanation": "0 positive, 0 negative, 0 mixed lab results → 40 (40 is neutral, no results counted).",
       "limited": false,
-      "momentum": 1.33,
-      "momentumText": "33% more papers in the latest three calendar years compared with the three before.",
+      "momentum": 1.34,
+      "momentumText": "34% more papers in the latest three calendar years compared with the three before.",
       "name": "Biomarkers & early diagnosis",
       "papers": [
         {
@@ -27801,7 +27801,7 @@
     [
       2026,
       "general_pd",
-      10446
+      10449
     ],
     [
       2026,
@@ -27821,7 +27821,7 @@
     [
       2027,
       "general_pd",
-      137
+      138
     ],
     [
       2027,
